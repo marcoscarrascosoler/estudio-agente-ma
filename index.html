@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudio Agente MA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercano y animoso, libreta de campo de un agente.
+   IDEA: el cuaderno de patrulla con su paisaje de sierra; cada día de estudio es una salida al monte.
+   PICTURE: sierras en capas en la cabecera; el anillo de la meta diaria y la propia pregunta.
+   COLOUR and TYPE: tierra y monte: marrón tierra, verde oliva, ocre como acento. Barlow Condensed + Barlow.
+   LAYOUT: una columna de 720px, pestañas bajo el paisaje, el trabajo debajo. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f3ea,#1b1912);--ink:light-dark(#2b2619,#efe8d6);--mute:light-dark(#6e6450,#a99f86);--olive:light-dark(#5b6430,#9aa65a);--earth:light-dark(#4a3b26,#2a2216);--ochre:#d1902a;--card:light-dark(#fffdf8,#24211a);--soft:light-dark(#ece4d3,#2c281e);--line:light-dark(#ddd2bc,#3a3427);--ok:light-dark(#5b7a2a,#a5c46a);--ko:light-dark(#b0472b,#f08a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:10px 16px}
+button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4a3b26">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Estudio AMA">
+<script src="data.js"></script>
+</head>
+<body>
+<style>
+header{background:var(--earth);color:#f7f0de;position:relative;padding-top:18px}
+header h1{font-size:32px}
+.sub{opacity:.8;font-size:15px;margin-top:2px}
+.land{display:block;width:100%;height:70px;margin-top:-6px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 4px;position:relative;z-index:1}
+.stat{background:rgba(255,248,230,.1);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font:700 clamp(22px,6vw,30px)/1 "Barlow Condensed",sans-serif}
+.stat b.hot{color:var(--ochre)}
+.stat span{font-size:13px;opacity:.85}
+nav{display:flex;gap:2px;overflow-x:auto;background:var(--olive)}
+nav .wrap{display:flex;gap:2px;width:100%}
+nav button{background:transparent;border:0;border-radius:0;color:#fff;opacity:.8;font-weight:600;padding:10px 12px;flex:none;border-bottom:3px solid transparent}
+nav button[aria-selected=true]{opacity:1;border-bottom-color:var(--ochre)}
+@media(max-width:420px){.stat span{font-size:12px}nav button{padding:10px 9px}}
+</style>
+<header>
+<div class="wrap">
+<h1>Libreta de estudio</h1>
+<div class="sub">Agente de Medio Ambiente · Junta de Andalucía · temas 1 a 3</div>
+<div class="stats">
+<div class="stat"><b id="sStreak" class="hot">0</b><span>de racha</span></div>
+<div class="stat"><b id="sDue">0</b><span>para hoy</span></div>
+<div class="stat"><b id="sMas">0 %</b><span>dominado</span></div>
+<div class="stat"><b id="sDays">–</b><span>días a abril</span></div>
+</div>
+</div>
+<svg class="land" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true">
+<circle cx="322" cy="30" r="13" fill="#d1902a" opacity=".85"/>
+<path d="M0 46 L40 30 L78 40 L120 18 L165 38 L205 24 L250 40 L292 22 L340 38 L400 26 V70 H0Z" fill="#8a6a3a" opacity=".55"/>
+<path d="M0 56 L34 44 L70 52 L112 36 L150 50 L196 40 L236 54 L280 42 L322 52 L362 40 L400 50 V70 H0Z" fill="#6f7a3a"/>
+<path d="M0 64 L60 56 L120 62 L190 54 L260 63 L330 56 L400 62 V70 H0Z" fill="#5b6430"/>
+</svg>
+<nav role="tablist"><div class="wrap">
+<button role="tab" data-v="hoy" aria-selected="true">Hoy</button>
+<button role="tab" data-v="test" aria-selected="false">Test</button>
+<button role="tab" data-v="sim" aria-selected="false">Simulacro</button>
+<button role="tab" data-v="tarj" aria-selected="false">Tarjetas</button>
+<button role="tab" data-v="prog" aria-selected="false">Progreso</button>
+</div></nav>
+</header>
+
+<style>
+main{padding:8px 0 48px}
+#sync{font-size:13px;color:var(--mute);margin:10px 0 0;min-height:20px}
+.panel{display:none}.panel.on{display:block}
+.lead{color:var(--mute);margin:12px 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chip{border-radius:999px;padding:8px 16px}
+.chip[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:#fff}
+.go{background:var(--ochre);border-color:var(--ochre);color:#241703;font-weight:700;width:100%;font-size:17px}
+.go:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.label{font-size:14px;font-weight:600;color:var(--mute);margin-top:12px}
+.today{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
+.ring{position:relative;width:132px;height:132px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .bgc{stroke:var(--soft)}
+.ring .fg{stroke:var(--olive);stroke-linecap:round;transition:stroke-dashoffset .8s ease}
+.ring.done .fg{stroke:var(--ochre)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font:700 34px/1 "Barlow Condensed",sans-serif}
+.ring span{font-size:13px;color:var(--mute)}
+.today h2{font-size:26px}
+.today p{margin:6px 0 12px;color:var(--mute)}
+.strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin:8px 0 4px}
+.strip i{aspect-ratio:1;border-radius:4px;background:var(--soft)}
+.strip i.l1{background:color-mix(in srgb,var(--olive) 45%,var(--soft))}
+.strip i.l2{background:var(--olive)}
+.strip i.now{outline:2px solid var(--ochre);outline-offset:1px}
+.cap{font-size:13px;color:var(--mute);display:flex;justify-content:space-between}
+.cheer{background:color-mix(in srgb,var(--ochre) 18%,var(--card));border:1px solid var(--ochre);border-radius:12px;padding:12px 14px;margin:12px 0;font-weight:600;animation:pop .5s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:480px){.today{grid-template-columns:1fr;justify-items:center;text-align:center}}
+</style>
+<main class="wrap">
+<p id="sync"></p>
+
+<section class="panel on" id="v-hoy">
+<div id="cheer"></div>
+<div class="today">
+<div class="ring" id="ring"><svg viewBox="0 0 132 132"><circle class="bgc" cx="66" cy="66" r="56"/><circle class="fg" id="ringFg" cx="66" cy="66" r="56" stroke-dasharray="351.9" stroke-dashoffset="351.9"/></svg><div><b id="ringN">0</b><span>de 20 hoy</span></div></div>
+<div>
+<h2 id="hoyTit">Salida de hoy</h2>
+<p id="hoyTxt"></p>
+<button class="go" id="hoyGo">Empezar repaso</button>
+</div>
+</div>
+<div class="label">Últimos 14 días</div>
+<div class="strip" id="strip"></div>
+<div class="cap"><span>hace 2 semanas</span><span>hoy</span></div>
+<p class="lead">Meta: 20 respuestas al día, unos 15 minutos. Lo que fallas vuelve mañana; lo que aciertas se espacia a 1, 2, 4, 8 y 16 días.</p>
+</section>
+
+<section class="panel" id="v-test">
+<p class="lead">Preguntas de tres opciones, como en el examen, con la explicación de la respuesta correcta.</p>
+<div class="label">Tema</div><div class="chips" id="tTema"></div>
+<div class="label">Número de preguntas</div><div class="chips" id="tNum"></div>
+<div class="label">Qué preguntas</div><div class="chips" id="tModo"></div>
+<button class="go" id="tGo">Empezar test</button>
+</section>
+
+<section class="panel" id="v-sim">
+<p class="lead">Como el día del examen: tiempo límite, puedes dejar en blanco y cada error resta un quinto de un acierto. No ves las soluciones hasta entregar.</p>
+<div class="label">Número de preguntas</div><div class="chips" id="sNum"></div>
+<p id="simInfo" class="lead" style="margin-top:0"></p>
+<button class="go" id="sGo">Empezar simulacro</button>
+<p class="lead" style="font-size:14px">Formato según la convocatoria del BOJA de 5 de marzo de 2026 (Cuerpo Operativo de Agentes Medioambientales): 100 preguntas evaluables, 3 opciones, 120 minutos, 1,2 puntos por acierto, cada error resta 1/5 de acierto, nota sobre 120 y se aprueba con 60.</p>
+</section>
+
+<section class="panel" id="v-tarj">
+<p class="lead">Cifras, plazos, listas y órganos que conviene saber de memoria. Piensa la respuesta y dale la vuelta.</p>
+<div class="label">Tema</div><div class="chips" id="cTema"></div>
+<button class="go" id="cGo">Repasar tarjetas</button>
+</section>
+
+<style>
+.ph{font-size:24px;margin:18px 0 6px}
+.bars{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px;align-items:end;height:110px;border-bottom:1px solid var(--line)}
+.bars i{display:block;background:var(--olive);border-radius:3px 3px 0 0;min-height:2px}
+.bars i.now{background:var(--ochre)}
+.prow{padding:14px 0;border-bottom:1px solid var(--line)}
+.prow h3{font-size:20px}
+.pbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--soft);margin:8px 0}
+.pbar i{display:block;height:100%}
+.leg{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+textarea{width:100%;font:14px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink)}
+.filebtn{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer}
+.pass{color:var(--ok);font-weight:700}.nopass{color:var(--ko);font-weight:700}
+</style>
+<section class="panel" id="v-prog">
+<h2 class="ph">Actividad · últimos 30 días</h2>
+<div class="bars" id="bars"></div>
+<div class="cap"><span>hace 30 días</span><span id="totAct"></span><span>hoy</span></div>
+<h2 class="ph">Por tema</h2>
+<div id="progList"></div>
+<div class="leg" style="margin-top:8px"><span><i class="dot" style="background:var(--ok)"></i>dominadas (4 aciertos seguidos)</span><span><i class="dot" style="background:var(--ochre)"></i>aprendiendo</span><span><i class="dot" style="background:var(--ko)"></i>por reforzar</span></div>
+<h2 class="ph">Simulacros</h2>
+<div id="exHist"></div>
+<h2 class="ph">Copia de seguridad</h2>
+<p class="lead" style="margin-top:4px">Guarda tu progreso o pásalo a otro dispositivo: copia el código y pégalo en la otra app con «Importar».</p>
+<div class="row"><button id="expC" class="go" style="flex:1">Copiar mi progreso</button><button id="expF" style="flex:1" hidden>Descargar archivo</button></div>
+<p id="expMsg" class="lead" style="font-size:14px;margin:8px 0"></p>
+<textarea id="expT" readonly hidden rows="3"></textarea>
+<div class="label">Importar progreso</div>
+<textarea id="impT" rows="3" placeholder="Pega aquí el código de tu progreso"></textarea>
+<div class="row" style="margin-top:8px"><button id="impB" style="flex:1">Importar código</button><label class="filebtn" style="flex:1">Abrir archivo<input type="file" id="impF" accept=".json,application/json,text/plain" hidden></label></div>
+<p id="impMsg" class="lead" style="font-size:14px;margin:8px 0"></p>
+<div class="row" style="margin-top:24px"><button id="rst">Borrar mi progreso</button><span id="rstAsk" hidden>¿Seguro? <button id="rstY">Sí, borrar</button> <button id="rstN">No</button></span></div>
+</section>
+
+<style>
+#ses{display:none}#ses.on{display:block}
+.bar{height:6px;background:var(--soft);border-radius:6px;overflow:hidden;margin:14px 0 6px}
+.bar i{display:block;height:100%;background:var(--ochre);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute);gap:8px}
+.timer{font:700 22px/1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.timer.low{color:var(--ko)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0;box-shadow:0 3px 0 var(--line)}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--soft);color:var(--olive);border-radius:6px;padding:2px 8px;margin-bottom:10px}
+.q h3{font-size:clamp(21px,5vw,25px);margin-bottom:14px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;width:100%;padding:12px 14px;display:flex;gap:10px;align-items:baseline}
+.opt b{flex:none;font-family:"Barlow Condensed",sans-serif;color:var(--olive)}
+.opt.sel{border-color:var(--olive);background:color-mix(in srgb,var(--olive) 14%,var(--card))}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.opt.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 14%,var(--card))}
+.exp{margin-top:14px;padding:12px 14px;border-left:4px solid var(--ochre);background:var(--soft);border-radius:6px}
+.back{font-size:19px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.rate button{font-weight:600}
+.big{font:700 clamp(56px,14vw,88px)/1 "Barlow Condensed",sans-serif;color:var(--olive)}
+.fail{margin:6px 0;padding:10px 12px;border-radius:8px;background:var(--soft);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin:12px 0}
+.grid button{min-height:40px;padding:0;font-weight:600}
+.grid button.ans{background:var(--olive);border-color:var(--olive);color:#fff}
+.grid button.cur{outline:3px solid var(--ochre);outline-offset:1px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.kpis div{background:var(--soft);border-radius:10px;padding:10px;text-align:center}
+.kpis b{display:block;font:700 26px/1 "Barlow Condensed",sans-serif}
+.kpis span{font-size:13px;color:var(--mute)}
+</style>
+<section id="ses">
+<div class="bar"><i id="pb"></i></div>
+<div class="meta"><span id="pTxt"></span><span class="timer" id="tmr"></span><button id="quit" style="min-height:36px;padding:4px 12px">Salir</button></div>
+<div id="stage"></div>
+</section>
+</main>
+
+<script>
+{
+const INT=[0,1,2,4,8,16],DAY=864e5,GOAL=20,L="ABC";
+const today=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY)};
+let st={},log={},ex=[],db=null,uid=null,saveT=null,saving=false,dirty=false;
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=n=>n.toLocaleString("es-ES",{maximumFractionDigits:2});
+const syncMsg=t=>$("#sync").textContent=t;
+const TN=Object.keys(TEMAS).map(Number);
+
+try{const r=JSON.parse(localStorage.getItem("amaStudy2")||"null")||{items:JSON.parse(localStorage.getItem("amaStudy")||"{}")};st=r.items||{};log=r.log||{};ex=r.ex||[]}catch(e){}
+const pack=()=>({items:st,log,ex,t:Date.now()});
+function persist(){try{localStorage.setItem("amaStudy2",JSON.stringify(pack()))}catch(e){}dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,1500)}
+async function flush(){if(!db||!uid||saving||!dirty)return;saving=true;dirty=false;
+ try{await db.doc("data/users/"+uid+"/progreso").set(pack());syncMsg("Progreso guardado en tu cuenta.")}catch(e){syncMsg("No se pudo guardar en tu cuenta; queda guardado en este navegador.")}
+ saving=false;if(dirty)flush()}
+function merge(r){if(!r||typeof r!=="object")return;
+ const it=r.items||{};for(const k in it){const a=it[k],b=st[k];if(a&&(!b||(a.n||0)>=(b.n||0)))st[k]=a}
+ const lg=r.log||{};for(const k in lg)log[k]=Math.max(log[k]||0,+lg[k]||0);
+ const seen=new Set(ex.map(e=>e.t));(r.ex||[]).forEach(e=>{if(e&&!seen.has(e.t))ex.push(e)});ex.sort((a,b)=>a.t-b.t)}
+const inClaude=!(/github\.io$/.test(location.hostname)||location.protocol==="file:"||location.hostname==="localhost");
+async function connect(){
+ if(!inClaude){syncMsg("Tu progreso se guarda en este dispositivo. Haz copias desde Progreso.");try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}return}
+ try{const u=await claude.use("user");db=await claude.use("db");uid=u?await u.id():null}catch(e){db=null}
+ if(!db||!uid){syncMsg("Tu progreso se guarda en este navegador.");return}
+ const tm=setTimeout(()=>syncMsg("Aún no se puede leer tu progreso guardado; sigues en local."),10000);
+ try{const s=await db.doc("data/users/"+uid+"/progreso").get();clearTimeout(tm);
+  if(s.exists)merge(s.data());try{localStorage.setItem("amaStudy2",JSON.stringify(pack()))}catch(e){}
+  syncMsg("Progreso sincronizado: lo verás igual en el móvil y en el ordenador.");refresh();
+  if(Object.keys(st).length){dirty=true;flush()}
+ }catch(e){clearTimeout(tm);syncMsg("Tu progreso se guarda en este navegador.")}
+}
+
+const due=id=>{const s=st[id];return s&&s.d<=today()};
+function grade(id,ok,half){const s=st[id]||{b:0,ok:0,ko:0,n:0};
+ if(half){s.b=Math.max(1,s.b);s.d=today()+1}else if(ok){s.b=Math.min(5,s.b+1);s.ok++;s.d=today()+INT[s.b]}else{s.b=1;s.ko++;s.d=today()+1}
+ s.n++;st[id]=s;const t=today();log[t]=(log[t]||0)+1;persist()}
+function streak(){let t=today(),n=0;if(!log[t])t--;while(log[t]>0){n++;t--}return n}
+
+let cheerShown=false;
+function refresh(){
+ const all=[...Q,...C],nDue=all.filter(x=>due(x[0])).length,mas=all.filter(x=>(st[x[0]]||{}).b>=4).length,t=today(),done=log[t]||0,sk=streak();
+ $("#sStreak").textContent=sk;$("#sDue").textContent=nDue;$("#sMas").textContent=Math.round(mas*100/all.length)+" %";
+ const d=Math.ceil((new Date(2027,3,1)-new Date())/DAY);$("#sDays").textContent=d>0?"≈ "+d:"–";
+ $("#ringN").textContent=done;$("#ringFg").style.strokeDashoffset=351.9*(1-Math.min(1,done/GOAL));$("#ring").classList.toggle("done",done>=GOAL);
+ const nNew=all.filter(x=>!st[x[0]]).length;
+ $("#hoyTit").textContent=done>=GOAL?"Meta cumplida":done?"Vas por buen camino":"Salida de hoy";
+ $("#hoyTxt").textContent=done>=GOAL?`Hoy llevas ${done}. Puedes parar aquí o seguir con un test.`:nDue?`${nDue} pendientes de repaso y ${nNew} sin ver. Te faltan ${GOAL-done} para la meta.`:nNew?`Nada pendiente: hoy toca material nuevo (${nNew} sin ver).`:"Todo al día. Haz un simulacro o vuelve mañana.";
+ $("#hoyGo").disabled=!nDue&&!nNew;$("#hoyGo").textContent=done>=GOAL?"Seguir repasando":"Empezar repaso";
+ $("#strip").innerHTML=Array.from({length:14},(_,i)=>{const k=t-13+i,v=log[k]||0;return `<i class="${v>=GOAL?"l2":v?"l1":""}${k===t?" now":""}" title="${v} respuestas"></i>`}).join("");
+ let msg="";if(done>=GOAL)msg=sk>=7?`${sk} días seguidos estudiando. Esa constancia es la que saca la plaza.`:sk>=3?`Meta del día cumplida y ${sk} días de racha.`:"Meta del día cumplida. Mañana, otra salida.";
+ $("#cheer").innerHTML=msg?`<div class="cheer">${esc(msg)}</div>`:"";
+ const mx=Math.max(GOAL,...Array.from({length:30},(_,i)=>log[t-29+i]||0));let tot=0;
+ $("#bars").innerHTML=Array.from({length:30},(_,i)=>{const v=log[t-29+i]||0;tot+=v;return `<i class="${i===29?"now":""}" style="height:${v*100/mx}%" title="${v}"></i>`}).join("");
+ $("#totAct").textContent=tot+" respuestas";
+ $("#progList").innerHTML=TN.map(tm=>{const it=all.filter(x=>x[1]===tm),n=it.length;
+  const rf=s=>s&&s.b<=1&&s.ko>0,m=it.filter(x=>(st[x[0]]||{}).b>=4).length,f=it.filter(x=>rf(st[x[0]])).length,l=it.filter(x=>st[x[0]]&&st[x[0]].b<4&&!rf(st[x[0]])).length;
+  let ok=0,ko=0;it.forEach(x=>{const s=st[x[0]];if(s){ok+=s.ok;ko+=s.ko}});
+  return `<div class="prow"><h3>${esc(TEMAS[tm])}</h3><div class="pbar"><i style="width:${m*100/n}%;background:var(--ok)"></i><i style="width:${l*100/n}%;background:var(--ochre)"></i><i style="width:${f*100/n}%;background:var(--ko)"></i></div><div class="leg"><span>${m} dominadas · ${l} aprendiendo · ${f} por reforzar · ${n-m-l-f} sin ver</span><span>${ok+ko?Math.round(ok*100/(ok+ko))+" % de aciertos":"sin respuestas aún"}</span></div></div>`}).join("");
+ $("#exHist").innerHTML=ex.length?`<div class="scroll"><table><tr><th>Fecha</th><th>Preg.</th><th>Bien</th><th>Mal</th><th>Blanco</th><th>Nota /120</th></tr>${ex.slice(-10).reverse().map(e=>`<tr><td>${new Date(e.t).toLocaleDateString("es-ES",{day:"numeric",month:"short"})}</td><td>${e.n}</td><td>${e.a}</td><td>${e.e}</td><td>${e.b}</td><td class="${e.s>=60?"pass":"nopass"}">${fmt(e.s)}</td></tr>`).join("")}</table></div>`:`<p class="lead">Aún no has hecho ningún simulacro.</p>`;
+}
+
+/* chips */
+const sel={tT:0,tN:10,tM:"all",cT:0,sN:30};
+const temaOpts=[[0,"Todos"],...TN.map(n=>[n,"Tema "+n])];
+function chips(el,key,opts){$(el).innerHTML=opts.map(([v,l])=>`<button class="chip" data-k="${key}" data-v="${v}" aria-pressed="${sel[key]==v}">${esc(l)}</button>`).join("")}
+function drawChips(){chips("#tTema","tT",temaOpts);chips("#tNum","tN",[[10,"10"],[20,"20"],[999,"Todas"]]);chips("#tModo","tM",[["all","Todas"],["new","Sin ver"],["bad","Falladas"]]);chips("#cTema","cT",temaOpts);
+ chips("#sNum","sN",[[30,"30"],[50,"50"],[999,`Todas (${Q.length})`]]);const n=Math.min(sel.sN,Q.length);$("#simInfo").textContent=`${n} preguntas de todos los temas · ${Math.round(n*1.2)} minutos (1,2 min por pregunta, como en el examen).`}
+document.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){const k=b.dataset.k,v=b.dataset.v;sel[k]=isNaN(v)?v:+v;drawChips()}});
+
+/* tabs */
+function tab(v){endSes();document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x.dataset.v===v));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="v-"+v));refresh()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>tab(b.dataset.v));
+const curTab=()=>document.querySelector('nav button[aria-selected=true]').dataset.v;
+
+/* sesión de estudio */
+let ses=null,exam=null,tick=null;
+function openSes(){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("on"));$("#ses").classList.add("on");scrollTo({top:0})}
+function startSes(items){if(!items.length){syncMsg("No hay preguntas con ese filtro.");return}ses={items,i:0,ok:0,fails:[]};exam=null;$("#tmr").textContent="";openSes();show()}
+function endSes(){ses=null;exam=null;clearInterval(tick);$("#ses").classList.remove("on");$("#stage").innerHTML=""}
+$("#quit").onclick=()=>tab(curTab());
+function show(){const it=ses.items[ses.i],n=ses.items.length;
+ $("#pb").style.width=(ses.i*100/n)+"%";$("#pTxt").textContent=`${ses.i+1} de ${n}`;
+ const isQ=it.length===5,tag=`<span class="tag">Tema ${it[1]} · ${isQ?"test":"tarjeta"}</span>`;
+ if(isQ){const ops=shuf(it[3].map((t,k)=>({t,k})));
+  $("#stage").innerHTML=`<div class="q">${tag}<h3>${esc(it[2])}</h3><div class="opts">${ops.map((o,j)=>`<button class="opt" data-k="${o.k}"><b>${L[j]}</b><span>${esc(o.t)}</span></button>`).join("")}</div><div id="fb"></div></div>`;
+  $("#stage").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=b.dataset.k==="0";
+   $("#stage").querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.k==="0")x.classList.add("ok")});if(!ok)b.classList.add("ko");
+   grade(it[0],ok);if(ok)ses.ok++;else ses.fails.push(it);
+   $("#fb").innerHTML=`<div class="exp"><b>${ok?"Correcto.":"No es esa."}</b> ${esc(it[4])}</div><button class="go" id="nx" style="margin-top:14px">Siguiente</button>`;$("#nx").onclick=next;$("#nx").focus()})}
+ else{$("#stage").innerHTML=`<div class="q">${tag}<h3>${esc(it[2])}</h3><div id="fb"><button class="go" id="flip">Ver respuesta</button></div></div>`;
+  $("#flip").onclick=()=>{$("#fb").innerHTML=`<div class="back">${esc(it[3])}</div><div class="rate"><button data-r="ko">No lo sabía</button><button data-r="half">A medias</button><button data-r="ok">Lo sabía</button></div>`;
+   $("#fb").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const r=b.dataset.r;grade(it[0],r==="ok",r==="half");if(r==="ok")ses.ok++;else ses.fails.push(it);next()})}}
+}
+function next(){ses.i++;if(ses.i<ses.items.length){show();return}
+ const n=ses.items.length,p=Math.round(ses.ok*100/n),done=log[today()]||0;$("#pb").style.width="100%";$("#pTxt").textContent="Terminado";
+ const goal=done>=GOAL&&done-n<GOAL?`<div class="cheer">Meta del día cumplida: ${done} respuestas hoy. Racha de ${streak()} ${streak()===1?"día":"días"}.</div>`:"";
+ $("#stage").innerHTML=`${goal}<div class="q"><div class="big">${ses.ok}/${n}</div><p>${p>=80?"Muy bien: esto ya lo llevas.":p>=50?"Vas bien; lo fallado vuelve mañana.":"Normal al principio: lo fallado vuelve mañana para reforzarlo."}</p>${ses.fails.length?`<div class="label">Para repasar</div>${ses.fails.map(f=>`<div class="fail"><b>${esc(f[2])}</b><br>${esc(f.length===5?f[3][0]:f[3])}</div>`).join("")}`:""}<div class="row" style="margin-top:14px">${ses.fails.length?'<button class="go" id="rep" style="flex:1">Repetir las falladas</button>':""}<button id="fin" style="flex:1">Volver</button></div></div>`;
+ const fl=ses.fails;if($("#rep"))$("#rep").onclick=()=>startSes(shuf(fl));$("#fin").onclick=()=>tab(curTab());refresh()}
+
+$("#hoyGo").onclick=()=>{const all=[...Q,...C],d=shuf(all.filter(x=>due(x[0]))).slice(0,GOAL),nw=shuf(all.filter(x=>!st[x[0]])).slice(0,Math.max(0,GOAL-d.length));startSes(shuf([...d,...nw]))};
+$("#tGo").onclick=()=>{let it=Q.filter(x=>!sel.tT||x[1]===sel.tT);if(sel.tM==="new")it=it.filter(x=>!st[x[0]]);if(sel.tM==="bad")it=it.filter(x=>st[x[0]]&&st[x[0]].ko>0&&st[x[0]].b<4);startSes(shuf(it).slice(0,sel.tN))};
+$("#cGo").onclick=()=>{const it=C.filter(x=>!sel.cT||x[1]===sel.cT);const d=it.filter(x=>due(x[0])||!st[x[0]]);startSes(shuf(d.length?d:it))};
+
+/* simulacro */
+$("#sGo").onclick=()=>{const n=Math.min(sel.sN,Q.length);
+ exam={items:shuf(Q).slice(0,n).map(q=>({q,o:shuf([0,1,2]),a:null})),i:0,end:Date.now()+n*72e3};ses=null;openSes();
+ clearInterval(tick);tick=setInterval(()=>{const r=exam&&exam.end-Date.now();if(!exam)return clearInterval(tick);if(r<=0){submitExam();return}clock(r)},1000);clock(n*72e3);showEx()};
+function clock(r){const m=Math.floor(r/6e4),s=Math.floor(r%6e4/1e3);$("#tmr").textContent=`${m}:${String(s).padStart(2,"0")}`;$("#tmr").classList.toggle("low",r<3e5)}
+function showEx(){const e=exam,it=e.items[e.i],n=e.items.length,ans=e.items.filter(x=>x.a!==null).length;
+ $("#pb").style.width=(ans*100/n)+"%";$("#pTxt").textContent=`Pregunta ${e.i+1} de ${n} · ${ans} respondidas`;
+ $("#stage").innerHTML=`<div class="q"><span class="tag">Simulacro · tema ${it.q[1]}</span><h3>${esc(it.q[2])}</h3><div class="opts">${it.o.map((k,j)=>`<button class="opt${it.a===k?" sel":""}" data-k="${k}"><b>${L[j]}</b><span>${esc(it.q[3][k])}</span></button>`).join("")}</div>
+ <p class="lead" style="font-size:14px;margin:10px 0 0">Toca otra vez tu respuesta para dejarla en blanco.</p>
+ <div class="row" style="margin-top:12px"><button id="prv" style="flex:1" ${e.i?"":"disabled"}>Anterior</button><button id="nxt" style="flex:1" ${e.i<n-1?"":"disabled"}>Siguiente</button></div></div>
+ <div class="grid">${e.items.map((x,j)=>`<button data-j="${j}" class="${x.a!==null?"ans":""}${j===e.i?" cur":""}">${j+1}</button>`).join("")}</div>
+ <div id="sub"><button class="go" id="ent">Entregar</button></div>`;
+ $("#stage").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;it.a=it.a===k?null:k;if(it.a!==null&&e.i<n-1){e.i++}showEx()});
+ $("#prv").onclick=()=>{e.i--;showEx()};$("#nxt").onclick=()=>{e.i++;showEx()};
+ $("#stage").querySelectorAll(".grid button").forEach(b=>b.onclick=()=>{e.i=+b.dataset.j;showEx()});
+ $("#ent").onclick=()=>{const bl=n-ans;$("#sub").innerHTML=`<div class="exp">${bl?`Te quedan ${bl} en blanco. `:""}¿Entregar el simulacro?</div><div class="row" style="margin-top:8px"><button class="go" id="entY" style="flex:1">Sí, entregar</button><button id="entN" style="flex:1">Seguir</button></div>`;$("#entY").onclick=submitExam;$("#entN").onclick=showEx}}
+function submitExam(){clearInterval(tick);const e=exam;if(!e)return;const n=e.items.length;let a=0,er=0;
+ e.items.forEach(x=>{if(x.a===null)return;const ok=x.a===0;ok?a++:er++;grade(x.q[0],ok)});
+ const raw=1.2*(a-er/5),s=Math.max(0,raw*100/n),r={t:Date.now(),n,a,e:er,b:n-a-er,s:Math.round(s*10)/10};ex.push(r);if(ex.length>50)ex.shift();persist();
+ $("#tmr").textContent="";$("#pb").style.width="100%";$("#pTxt").textContent="Simulacro entregado";
+ const wrong=e.items.filter(x=>x.a!==0);
+ $("#stage").innerHTML=`<div class="q"><div class="label" style="margin:0">Nota sobre 120</div><div class="big">${fmt(r.s)}</div><p class="${r.s>=60?"pass":"nopass"}">${r.s>=60?"Aprobarías: la nota de corte es 60.":`Te faltan ${fmt(60-r.s)} puntos para el 60.`}</p>
+ <div class="kpis"><div><b>${a}</b><span>aciertos</span></div><div><b>${er}</b><span>errores (−${fmt(er*0.24)})</span></div><div><b>${n-a-er}</b><span>en blanco</span></div></div>
+ <p class="lead" style="font-size:14px">${n<100?`Con ${n} preguntas, la nota se escala a 100 preguntas: 1,2 × (aciertos − errores/5) × 100/${n}.`:"1,2 × (aciertos − errores/5)."} Ojo a la estrategia: con 3 opciones y −1/5 por error, contestar al azar suma de media +0,24 puntos por pregunta, y más si descartas una opción. Dejar en blanco casi nunca compensa.</p>
+ ${wrong.length?`<div class="label">Revisa (${wrong.length})</div>${wrong.map(x=>`<div class="fail"><b>${esc(x.q[2])}</b><br>${x.a===null?"En blanco":"Marcaste: "+esc(x.q[3][x.a])}<br>Correcta: ${esc(x.q[3][0])}<br><span style="color:var(--mute)">${esc(x.q[4])}</span></div>`).join("")}`:""}
+ <button class="go" id="fin" style="margin-top:14px">Volver</button></div>`;
+ $("#fin").onclick=()=>tab("prog");exam=null;refresh()}
+
+const code=()=>btoa(unescape(encodeURIComponent(JSON.stringify(pack()))));
+$("#expC").onclick=async()=>{const c=code();$("#expT").value=c;$("#expT").hidden=false;
+ try{await navigator.clipboard.writeText(c);$("#expMsg").textContent="Copiado. Pégalo en la otra app, en Progreso → Importar."}catch(e){$("#expT").select();$("#expMsg").textContent="Selecciona el código de abajo y cópialo a mano."}};
+if(!inClaude){$("#expF").hidden=false;$("#expF").onclick=()=>{const b=new Blob([JSON.stringify(pack())],{type:"application/json"}),a=document.createElement("a"),d=new Date();a.href=URL.createObjectURL(b);a.download=`progreso-agente-ma-${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}}
+function doImport(txt){txt=(txt||"").trim();if(!txt){$("#impMsg").textContent="No hay nada que importar.";return}
+ let r=null;try{r=JSON.parse(txt)}catch(e){try{r=JSON.parse(decodeURIComponent(escape(atob(txt))))}catch(e2){}}
+ if(!r||typeof r!=="object"||!r.items){$("#impMsg").textContent="Ese código no parece un progreso válido.";return}
+ const before=Object.keys(st).length;merge(r);persist();refresh();$("#impT").value="";
+ $("#impMsg").textContent=`Importado. Ahora tienes ${Object.keys(st).length} preguntas y tarjetas con historial (antes ${before}).`}
+$("#impB").onclick=()=>doImport($("#impT").value);
+$("#impF").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(doImport);e.target.value=""};
+$("#rst").onclick=()=>$("#rstAsk").hidden=false;$("#rstN").onclick=()=>$("#rstAsk").hidden=true;
+$("#rstY").onclick=()=>{st={};log={};ex=[];persist();$("#rstAsk").hidden=true;refresh()};
+document.addEventListener("keydown",e=>{if(!ses&&!exam)return;if(e.key>="1"&&e.key<="3"){const o=[...document.querySelectorAll(".opt:not(:disabled)")];o[+e.key-1]?.click()}});
+
+drawChips();refresh();connect();
+if(!inClaude&&"serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
