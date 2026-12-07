@@ -51,7 +51,7 @@ nav button[aria-selected=true]{opacity:1;border-bottom-color:var(--ochre)}
 <header>
 <div class="wrap">
 <h1>Libreta de estudio</h1>
-<div class="sub">Agente de Medio Ambiente · Junta de Andalucía · temas 1 a 3</div>
+<div class="sub" id="subT">Agente de Medio Ambiente · Junta de Andalucía</div>
 <div class="stats">
 <div class="stat"><b id="sStreak" class="hot">0</b><span>de racha</span></div>
 <div class="stat"><b id="sDue">0</b><span>para hoy</span></div>
@@ -148,6 +148,8 @@ main{padding:8px 0 48px}
 <section class="panel" id="v-tarj">
 <p class="lead">Cifras, plazos, listas y órganos que conviene saber de memoria. Piensa la respuesta y dale la vuelta.</p>
 <div class="label">Tema</div><div class="chips" id="cTema"></div>
+<div class="label">Modo</div><div class="chips" id="cModo"></div>
+<p class="lead" id="cInfo" style="font-size:14px;margin:0 0 12px"></p>
 <button class="go" id="cGo">Repasar tarjetas</button>
 </section>
 
@@ -223,6 +225,61 @@ textarea{width:100%;font:14px/1.4 ui-monospace,monospace;border:1px solid var(--
 .kpis b{display:block;font:700 26px/1 "Barlow Condensed",sans-serif}
 .kpis span{font-size:13px;color:var(--mute)}
 </style>
+<style>
+/* tarjetas visuales */
+.tm{--tc:var(--olive)}
+.tag.tm{background:color-mix(in srgb,var(--tc) 16%,var(--card));color:var(--tc);display:inline-flex;align-items:center;gap:6px}
+.tag.tm svg{width:16px;height:16px;flex:none}
+.fc{perspective:1400px;margin:12px 0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.fc-in{position:relative;display:grid;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.fc.on .fc-in{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 3px 0 var(--line);min-height:300px;display:flex;flex-direction:column;border-top:6px solid var(--tc)}
+.face.b{transform:rotateY(180deg)}
+.face .tag{align-self:flex-start}
+.face .ico{width:64px;height:64px;color:var(--tc);opacity:.9;margin:auto auto 14px}
+.face h3{font-size:26px;text-align:center}
+.face .hint{margin-top:auto;text-align:center;font-size:14px;color:var(--mute);padding-top:16px}
+.face.b h4{font:700 18px/1.1 "Barlow Condensed",sans-serif;color:var(--tc);margin:0 0 10px}
+.fc.drag .fc-in{transition:none}
+.swipe-l,.swipe-r{position:absolute;top:14px;font:700 15px "Barlow Condensed",sans-serif;padding:3px 10px;border-radius:8px;opacity:0;z-index:3;pointer-events:none;transform:rotateY(180deg)}
+.swipe-l{right:14px;color:var(--ko);border:2px solid var(--ko)}.swipe-r{left:14px;color:var(--ok);border:2px solid var(--ok)}
+.vl{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:6px}
+.vl li{counter-increment:n;display:flex;gap:10px;align-items:baseline;background:var(--soft);border-radius:10px;padding:7px 10px}
+.vl li::before{content:counter(n);font:700 15px "Barlow Condensed";background:var(--tc);color:#fff;border-radius:50%;min-width:24px;height:24px;display:inline-grid;place-content:center;flex:none}
+.vc{display:flex;flex-wrap:wrap;gap:6px}
+.vc span{background:color-mix(in srgb,var(--tc) 14%,var(--card));border:1px solid color-mix(in srgb,var(--tc) 40%,var(--line));border-radius:999px;padding:4px 12px;font-size:15px}
+.vg{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.vg div{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--soft)}
+.vg b{display:block;font:700 16px "Barlow Condensed";color:var(--tc);margin-bottom:6px}
+.vg div:nth-child(2){--tc:var(--ochre)}.vg div:nth-child(3){--tc:var(--ko)}
+.vg i{font-style:normal;display:block;font-size:15px;padding:2px 0;border-bottom:1px dashed var(--line)}.vg i:last-child{border:0}
+.vk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vk b,.vk span{padding:7px 10px;border-bottom:1px solid var(--line);font-size:15px}
+.vk b{background:color-mix(in srgb,var(--tc) 14%,var(--card));color:var(--tc);font-weight:700}
+.vk b:nth-last-child(2),.vk span:last-child{border-bottom:0}
+.vb{display:grid;gap:8px}.vb .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px;align-items:center;font-size:15px}
+.vb .t{height:26px;background:var(--soft);border-radius:7px;overflow:hidden}
+.vb .t i{display:flex;align-items:center;height:100%;background:var(--tc);color:#fff;font:700 14px "Barlow Condensed";padding:0 8px;white-space:nowrap;border-radius:7px;transform-origin:left;animation:grow .7s ease both}
+@keyframes grow{from{transform:scaleX(.05)}to{transform:none}}
+.vt{position:relative;padding-left:22px;display:grid;gap:10px}
+.vt::before{content:"";position:absolute;left:7px;top:4px;bottom:4px;width:3px;background:var(--tc);border-radius:3px}
+.vt div{position:relative}.vt div::before{content:"";position:absolute;left:-20px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--card);border:3px solid var(--tc)}
+.vt b{font:700 16px "Barlow Condensed";color:var(--tc);margin-right:8px}
+.vs{display:grid;gap:4px}.vs div{display:flex;align-items:center;gap:10px;border-radius:8px;padding:5px 10px;color:#fff;font-size:15px}
+.vs b{font:700 17px "Barlow Condensed";min-width:30px}
+.vbig{text-align:center}.vbig .n{font:700 56px/1 "Barlow Condensed";color:var(--tc)}.vbig .s{color:var(--mute);margin-bottom:12px}
+.vbig .k{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}.vbig .k div{background:var(--soft);border-radius:10px;padding:8px}.vbig .k b{display:block;font:700 26px "Barlow Condensed";color:var(--tc)}
+.vstep{display:grid;gap:6px}.vstep div{background:var(--soft);border-radius:10px;padding:8px 12px;position:relative}.vstep div+div::before{content:"↓";position:absolute;top:-15px;left:50%;color:var(--tc);font-weight:700}
+.vfoot{font-size:14px;color:var(--mute);margin-top:10px}
+/* emparejar */
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mg button{min-height:52px;text-align:left;font-size:15px;line-height:1.25;padding:8px 10px;transition:transform .15s,background .2s}
+.mg button.sel{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 18%,var(--card));transform:scale(1.02)}
+.mg button.done{background:color-mix(in srgb,var(--ok) 18%,var(--card));border-color:var(--ok);opacity:.65}
+.mg button.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.mstat{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-top:6px}
+</style>
 <section id="ses">
 <div class="bar"><i id="pb"></i></div>
 <div class="meta"><span id="pTxt"></span><span class="timer" id="tmr"></span><button id="quit" style="min-height:36px;padding:4px 12px">Salir</button></div>
@@ -236,10 +293,32 @@ const INT=[0,1,2,4,8,16],DAY=864e5,GOAL=20,L="ABC";
 const today=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY)};
 let st={},log={},ex=[],db=null,uid=null,saveT=null,saving=false,dirty=false;
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICO={escudo:'<path d="M32 6 52 13v16c0 13-9 23-20 29C21 52 12 42 12 29V13z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M24 31l6 6 11-13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+balanza:'<path d="M32 8v46M18 54h28M12 18h40M32 12v6" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M12 18 5 34h14zM52 18l-7 16h14z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>',
+hoja:'<path d="M12 52C12 26 28 10 54 10c0 26-16 42-42 42z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M12 52 38 26" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+ave:'<path d="M6 34c10-2 16-10 26-10 6 0 10 3 14 8l12-2-8 7c-2 10-12 17-24 17-8 0-14-3-18-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="42" cy="31" r="2.5" fill="currentColor"/><path d="M24 36c4 6 10 8 16 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>',
+arbol:'<path d="M32 6 14 32h10L12 48h40L40 32h10z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M32 48v10" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>'};
+const thC=t=>(THEME[t]||["var(--olive)","hoja"])[0];
+const icon=(t,cls="")=>`<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">${ICO[(THEME[t]||[0,"hoja"])[1]]||""}</svg>`;
+const tTag=(t,txt)=>`<span class="tag tm" style="--tc:${thC(t)}">${icon(t)}Tema ${t} · ${esc(txt)}</span>`;
+const SC=["#5a1f16","#7a2a1c","#b0472b","#d1652b","#d1902a","#9aa65a","#5b7a2a","#7d7666","#a7a08f"];
+function vis(v,txt){if(!v)return `<div class="back" style="border:0;margin:0;padding:0">${esc(txt)}</div>`;
+ const E=esc;switch(v.t){
+ case"list":return `<ol class="vl">${v.items.map(i=>`<li><span>${E(i)}</span></li>`).join("")}</ol>`;
+ case"chips":return `<div class="vc">${v.items.map(i=>`<span>${E(i)}</span>`).join("")}</div>`;
+ case"groups":return `<div class="vg">${v.g.map(([h,it])=>`<div><b>${E(h)}</b>${it.map(i=>`<i>${E(i)}</i>`).join("")}</div>`).join("")}</div>`;
+ case"kv":return `<div class="vk">${v.rows.map(([k,x])=>`<b>${E(k)}</b><span>${E(x)}</span>`).join("")}</div>`;
+ case"bars":{const mx=Math.max(...v.rows.map(r=>r[2]));return `<div class="vb">${v.rows.map(([l,x,n],j)=>`<div class="r"><span>${E(l)}</span><div class="t"><i style="width:${Math.max(18,n*100/mx)}%;animation-delay:${j*.08}s">${E(x)}</i></div></div>`).join("")}</div>${v.foot?`<p class="vfoot">${E(v.foot)}</p>`:""}`}
+ case"timeline":return `<div class="vt">${v.rows.map(([d,x])=>`<div><b>${E(d)}</b>${E(x)}</div>`).join("")}</div>`;
+ case"scale":return `<div class="vs">${v.items.map(([c,x],j)=>`<div style="background:${SC[j%SC.length]}"><b>${E(c)}</b>${E(x)}</div>`).join("")}</div>`;
+ case"big":return `<div class="vbig"><div class="n">${E(v.n)}</div><div class="s">${E(v.sub||"")}</div>${v.rows?`<div class="k">${v.rows.map(([n,l])=>`<div><b>${E(n)}</b>${E(l)}</div>`).join("")}</div>`:""}</div>`;
+ case"steps":return `<div class="vstep">${v.items.map(i=>`<div>${E(i)}</div>`).join("")}</div>`;
+ default:return `<div>${E(txt)}</div>`}}
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const fmt=n=>n.toLocaleString("es-ES",{maximumFractionDigits:2});
 const syncMsg=t=>$("#sync").textContent=t;
 const TN=Object.keys(TEMAS).map(Number);
+try{document.getElementById('subT').textContent=`Agente de Medio Ambiente · Junta de Andalucía · temas ${Math.min(...TN)} a ${Math.max(...TN)}`}catch(e){}
 
 try{const r=JSON.parse(localStorage.getItem("amaStudy2")||"null")||{items:JSON.parse(localStorage.getItem("amaStudy")||"{}")};st=r.items||{};log=r.log||{};ex=r.ex||[]}catch(e){}
 const pack=()=>({items:st,log,ex,t:Date.now()});
@@ -295,12 +374,13 @@ function refresh(){
 }
 
 /* chips */
-const sel={tT:0,tN:10,tM:"all",cT:0,sN:30};
+const sel={tT:0,tN:10,tM:"all",cT:0,cM:"card",sN:30};
 let simT=new Set(TN);try{const v=JSON.parse(localStorage.getItem("amaSimTemas")||"null");if(Array.isArray(v)&&v.length)simT=new Set(v.filter(n=>TN.includes(n)))}catch(e){}
 const simPool=()=>Q.filter(x=>simT.has(x[1]));
 const temaOpts=[[0,"Todos"],...TN.map(n=>[n,"Tema "+n])];
 function chips(el,key,opts){$(el).innerHTML=opts.map(([v,l])=>`<button class="chip" data-k="${key}" data-v="${v}" aria-pressed="${sel[key]==v}">${esc(l)}</button>`).join("")}
-function drawChips(){chips("#tTema","tT",temaOpts);chips("#tNum","tN",[[10,"10"],[20,"20"],[999,"Todas"]]);chips("#tModo","tM",[["all","Todas"],["new","Sin ver"],["bad","Fallos y dudas"]]);chips("#cTema","cT",temaOpts);
+function drawChips(){chips("#tTema","tT",temaOpts);chips("#tNum","tN",[[10,"10"],[20,"20"],[999,"Todas"]]);chips("#tModo","tM",[["all","Todas"],["new","Sin ver"],["bad","Fallos y dudas"]]);chips("#cTema","cT",temaOpts);chips("#cModo","cM",[["card","Tarjetas"],["match","Emparejar"]]);
+ {const nC=C.filter(x=>!sel.cT||x[1]===sel.cT).length,nM=M.filter(x=>!sel.cT||x[1]===sel.cT).length;$("#cInfo").textContent=sel.cM==="card"?`${nC} tarjetas con esquema visual. Gira la tarjeta y desliza: → lo sabías, ← no.`:`${nM} juegos: une cada elemento con su pareja lo más rápido que puedas. Sin errores cuenta como sabido.`;$("#cGo").textContent=sel.cM==="card"?"Repasar tarjetas":"Jugar a emparejar"}
  $("#sTemas").innerHTML=TN.map(n=>`<button class="chip st" data-t="${n}" aria-pressed="${simT.has(n)}">Tema ${n}</button>`).join("");
  const P=simPool();chips("#sNum","sN",[[30,"30"],[50,"50"],[100,"100 (examen)"],[999,`Todas (${P.length})`]]);const n=Math.min(sel.sN,P.length);
  $("#simInfo").textContent=P.length?`${n} preguntas de ${simT.size===TN.length?"todos los temas":"los temas "+[...simT].sort((a,b)=>a-b).join(", ")} · ${Math.round(n*1.2)} minutos (1,2 min por pregunta, como en el examen).`:"Elige al menos un tema.";$("#sGo").disabled=!P.length}
@@ -315,11 +395,11 @@ const curTab=()=>document.querySelector('nav button[aria-selected=true]').datase
 let ses=null,exam=null,tick=null;
 function openSes(){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("on"));$("#ses").classList.add("on");scrollTo({top:0})}
 function startSes(items){if(!items.length){syncMsg("No hay preguntas con ese filtro.");return}ses={items,i:0,ok:0,fails:[]};exam=null;$("#tmr").textContent="";openSes();show()}
-function endSes(){ses=null;exam=null;clearInterval(tick);$("#ses").classList.remove("on");$("#stage").innerHTML=""}
+function endSes(){ses=null;exam=null;mt=null;clearInterval(tick);$("#ses").classList.remove("on");$("#stage").innerHTML=""}
 $("#quit").onclick=()=>tab(curTab());
 function show(){const it=ses.items[ses.i],n=ses.items.length;
  $("#pb").style.width=(ses.i*100/n)+"%";$("#pTxt").textContent=`${ses.i+1} de ${n}`;
- const isQ=it.length===5,tag=`<span class="tag">Tema ${it[1]} · ${isQ?"test":"tarjeta"}</span>`;
+ const isQ=Array.isArray(it[3]),tag=tTag(it[1],isQ?"test":"tarjeta");
  if(isQ){const ops=shuf(it[3].map((t,k)=>({t,k})));
   $("#stage").innerHTML=`<div class="q">${tag}<h3>${esc(it[2])}</h3><div class="opts">${ops.map((o,j)=>`<button class="opt" data-k="${o.k}"><b>${L[j]}</b><span>${esc(o.t)}</span></button>`).join("")}</div><div id="fb"></div></div>`;
   $("#stage").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=b.dataset.k==="0";
@@ -328,20 +408,48 @@ function show(){const it=ses.items[ses.i],n=ses.items.length;
    $("#fb").innerHTML=`<div class="exp"><b>${ok?"Correcto.":"No es esa."}</b> ${esc(it[4])}</div>${ok?`<div class="row" style="margin-top:14px"><button id="dz" style="flex:1">Acerté, pero dudaba</button><button class="go" id="nx" style="flex:1">Lo sabía · siguiente</button></div>`:`<button class="go" id="nx" style="margin-top:14px">Siguiente</button>`}`;
    $("#nx").onclick=()=>{if(ok){grade(it[0],true);ses.ok++}next()};$("#nx").focus();
    if(ok)$("#dz").onclick=()=>{grade(it[0],false,true);ses.ok++;ses.dz=(ses.dz||0)+1;ses.fails.push(it);next()}})}
- else{$("#stage").innerHTML=`<div class="q">${tag}<h3>${esc(it[2])}</h3><div id="fb"><button class="go" id="flip">Ver respuesta</button></div></div>`;
-  $("#flip").onclick=()=>{$("#fb").innerHTML=`<div class="back">${esc(it[3])}</div><div class="rate"><button data-r="ko">No lo sabía</button><button data-r="half">A medias</button><button data-r="ok">Lo sabía</button></div>`;
-   $("#fb").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const r=b.dataset.r;grade(it[0],r==="ok",r==="half");if(r==="ok")ses.ok++;else ses.fails.push(it);next()})}}
+ else{const c=thC(it[1]);
+  $("#stage").innerHTML=`<div class="fc tm" id="fc" style="--tc:${c}"><div class="fc-in" id="fcIn"><div class="face f">${tag}${icon(it[1],"ico")}<h3>${esc(it[2])}</h3><div class="hint">Piensa la respuesta y toca la tarjeta para girarla</div></div><div class="face b"><span class="swipe-r" id="swR">LO SABÍA</span><span class="swipe-l" id="swL">NO LO SABÍA</span><h4>${esc(it[2])}</h4>${vis(it[4],it[3])}<div class="hint">Desliza → si lo sabías, ← si no</div></div></div></div><div id="fb"><button class="go" id="flip">Girar tarjeta</button></div>`;
+  const fc=$("#fc"),inr=$("#fcIn");let flipped=false;
+  const rate=r=>{grade(it[0],r==="ok",r==="half");if(r==="ok")ses.ok++;else ses.fails.push(it);next()};
+  const doFlip=()=>{if(flipped)return;flipped=true;fc.classList.add("on");$("#fb").innerHTML=`<div class="rate"><button data-r="ko">No lo sabía</button><button data-r="half">A medias</button><button data-r="ok">Lo sabía</button></div>`;
+   $("#fb").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>rate(b.dataset.r))};
+  $("#flip").onclick=doFlip;
+  let x0=null,dx=0;fc.addEventListener("pointerdown",e=>{x0=e.clientX;dx=0});
+  fc.addEventListener("pointermove",e=>{if(x0===null||!flipped)return;dx=e.clientX-x0;if(Math.abs(dx)<8)return;fc.classList.add("drag");inr.style.transform=`rotateY(180deg) translateX(${-dx}px) rotate(${-dx/25}deg)`;$("#swR").style.opacity=Math.max(0,dx/120);$("#swL").style.opacity=Math.max(0,-dx/120)});
+  const up=()=>{if(x0===null)return;const d=dx;x0=null;fc.classList.remove("drag");
+   if(!flipped){if(Math.abs(d)<8)doFlip();return}
+   if(Math.abs(d)>90){inr.style.transition="transform .25s";inr.style.transform=`rotateY(180deg) translateX(${-Math.sign(d)*600}px) rotate(${-Math.sign(d)*20}deg)`;setTimeout(()=>rate(d>0?"ok":"ko"),220)}else{inr.style.transform="";$("#swR").style.opacity=0;$("#swL").style.opacity=0}};
+  fc.addEventListener("pointerup",up);fc.addEventListener("pointercancel",up);fc.addEventListener("pointerleave",()=>{if(x0!==null&&flipped&&Math.abs(dx)>8)up()})}
 }
 function next(){ses.i++;if(ses.i<ses.items.length){show();return}
  const n=ses.items.length,p=Math.round(ses.ok*100/n),done=log[today()]||0;$("#pb").style.width="100%";$("#pTxt").textContent="Terminado";
  const goal=done>=GOAL&&done-n<GOAL?`<div class="cheer">Meta del día cumplida: ${done} respuestas hoy. Racha de ${streak()} ${streak()===1?"día":"días"}.</div>`:"";
- $("#stage").innerHTML=`${goal}<div class="q"><div class="big">${ses.ok}/${n}</div><p>${p>=80?"Muy bien: esto ya lo llevas.":p>=50?"Vas bien; lo fallado vuelve mañana.":"Normal al principio: lo fallado vuelve mañana para reforzarlo."}</p>${ses.fails.length?`<div class="label">Para repasar</div>${ses.fails.map(f=>`<div class="fail"><b>${esc(f[2])}</b><br>${esc(f.length===5?f[3][0]:f[3])}</div>`).join("")}`:""}<div class="row" style="margin-top:14px">${ses.fails.length?'<button class="go" id="rep" style="flex:1">Repetir las falladas</button>':""}<button id="fin" style="flex:1">Volver</button></div></div>`;
+ $("#stage").innerHTML=`${goal}<div class="q"><div class="big">${ses.ok}/${n}</div><p>${p>=80?"Muy bien: esto ya lo llevas.":p>=50?"Vas bien; lo fallado vuelve mañana.":"Normal al principio: lo fallado vuelve mañana para reforzarlo."}</p>${ses.fails.length?`<div class="label">Para repasar</div>${ses.fails.map(f=>`<div class="fail"><b>${esc(f[2])}</b><br>${esc(Array.isArray(f[3])?f[3][0]:f[3])}</div>`).join("")}`:""}<div class="row" style="margin-top:14px">${ses.fails.length?'<button class="go" id="rep" style="flex:1">Repetir las falladas</button>':""}<button id="fin" style="flex:1">Volver</button></div></div>`;
  const fl=ses.fails;if($("#rep"))$("#rep").onclick=()=>startSes(shuf(fl));$("#fin").onclick=()=>tab(curTab());refresh()}
 
 $("#hoyFail").onclick=()=>{const it=Q.filter(x=>weak(x[0]));startSes(shuf(it).slice(0,GOAL))};
 $("#hoyGo").onclick=()=>{const all=[...Q,...C],d=shuf(all.filter(x=>due(x[0]))).slice(0,GOAL),nw=shuf(all.filter(x=>!st[x[0]])).slice(0,Math.max(0,GOAL-d.length));startSes(shuf([...d,...nw]))};
 $("#tGo").onclick=()=>{let it=Q.filter(x=>!sel.tT||x[1]===sel.tT);if(sel.tM==="new")it=it.filter(x=>!st[x[0]]);if(sel.tM==="bad")it=it.filter(x=>weak(x[0]));startSes(shuf(it).slice(0,sel.tN))};
-$("#cGo").onclick=()=>{const it=C.filter(x=>!sel.cT||x[1]===sel.cT);const d=it.filter(x=>due(x[0])||!st[x[0]]);startSes(shuf(d.length?d:it))};
+$("#cGo").onclick=()=>{if(sel.cM==="match"){const it=M.filter(x=>!sel.cT||x[1]===sel.cT);const d=it.filter(x=>due(x[0])||!st[x[0]]);startMatch(shuf(d.length?d:it).slice(0,5));return}
+ const it=C.filter(x=>!sel.cT||x[1]===sel.cT);const d=it.filter(x=>due(x[0])||!st[x[0]]);startSes(shuf(d.length?d:it))};
+/* emparejar */
+let mt=null;
+function startMatch(sets){if(!sets.length){syncMsg("No hay juegos con ese filtro.");return}mt={sets,i:0,err:0,tot:0,t0:Date.now(),perfect:0};ses=null;exam=null;$("#tmr").textContent="";openSes();showMatch()}
+function showMatch(){const m=mt.sets[mt.i],c=thC(m[1]),pairs=m[3],L2=shuf(pairs.map((p,k)=>({k,t:p[0]}))),R2=shuf(pairs.map((p,k)=>({k,t:p[1]})));
+ let pick=null,left=pairs.length,err=0;const t0=Date.now();
+ $("#pb").style.width=(mt.i*100/mt.sets.length)+"%";$("#pTxt").textContent=`Juego ${mt.i+1} de ${mt.sets.length}`;
+ $("#stage").innerHTML=`<div class="q tm" style="--tc:${c};border-top:6px solid ${c}">${tTag(m[1],"emparejar")}<h3>${esc(m[2])}</h3><div class="mstat"><span id="mLeft">${left} parejas</span><span id="mErr">0 errores</span></div><div class="mg">${L2.map((o,j)=>`<button data-s="L" data-k="${o.k}" style="grid-column:1;grid-row:${j+1}">${esc(o.t)}</button>`).join("")}${R2.map((o,j)=>`<button data-s="R" data-k="${o.k}" style="grid-column:2;grid-row:${j+1}">${esc(o.t)}</button>`).join("")}</div><div id="fb"></div></div>`;
+ $("#stage").querySelectorAll(".mg button").forEach(b=>b.onclick=()=>{if(b.classList.contains("done"))return;
+  if(!pick||pick.dataset.s===b.dataset.s){if(pick)pick.classList.remove("sel");pick=b;b.classList.add("sel");return}
+  if(pick.dataset.k===b.dataset.k){[pick,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done");x.disabled=true});pick=null;left--;$("#mLeft").textContent=left?`${left} parejas`:"¡Completado!";
+   if(!left){const secs=Math.round((Date.now()-t0)/1000);grade(m[0],err===0,err===1);mt.err+=err;mt.tot+=pairs.length;if(!err)mt.perfect++;
+    $("#fb").innerHTML=`<div class="exp"><b>${err?err+(err===1?" error":" errores"):"¡Perfecto, sin errores!"}</b> · ${secs} s. ${err>1?"Vuelve mañana para reforzarlo.":err===1?"Casi: lo repasarás pronto.":"Este ya lo dominas."}</div><button class="go" id="nx" style="margin-top:14px">${mt.i<mt.sets.length-1?"Siguiente juego":"Ver resultado"}</button>`;$("#nx").onclick=nextMatch;$("#nx").focus()}}
+  else{err++;$("#mErr").textContent=err+(err===1?" error":" errores");[pick,b].forEach(x=>{x.classList.remove("sel");x.classList.add("bad");setTimeout(()=>x.classList.remove("bad"),400)});pick=null}})}
+function nextMatch(){mt.i++;if(mt.i<mt.sets.length){showMatch();return}
+ const secs=Math.round((Date.now()-mt.t0)/1000),n=mt.sets.length;$("#pb").style.width="100%";$("#pTxt").textContent="Terminado";
+ $("#stage").innerHTML=`<div class="q"><div class="big">${mt.perfect}/${n}</div><p>juegos sin errores · ${mt.tot} parejas en ${Math.floor(secs/60)} min ${secs%60} s · ${mt.err} ${mt.err===1?"error":"errores"}.</p><div class="row" style="margin-top:14px"><button class="go" id="again" style="flex:1">Otra ronda</button><button id="fin" style="flex:1">Volver</button></div></div>`;
+ $("#again").onclick=()=>$("#cGo").click();$("#fin").onclick=()=>tab(curTab());mt=null;refresh()}
 
 /* simulacro */
 $("#sGo").onclick=()=>{const P=simPool();const n=Math.min(sel.sN,P.length);if(!n)return;
@@ -350,7 +458,7 @@ $("#sGo").onclick=()=>{const P=simPool();const n=Math.min(sel.sN,P.length);if(!n
 function clock(r){const m=Math.floor(r/6e4),s=Math.floor(r%6e4/1e3);$("#tmr").textContent=`${m}:${String(s).padStart(2,"0")}`;$("#tmr").classList.toggle("low",r<3e5)}
 function showEx(){const e=exam,it=e.items[e.i],n=e.items.length,ans=e.items.filter(x=>x.a!==null).length;
  $("#pb").style.width=(ans*100/n)+"%";$("#pTxt").textContent=`Pregunta ${e.i+1} de ${n} · ${ans} respondidas`;
- $("#stage").innerHTML=`<div class="q"><span class="tag">Simulacro · tema ${it.q[1]}</span><h3>${esc(it.q[2])}</h3><div class="opts">${it.o.map((k,j)=>`<button class="opt${it.a===k?" sel":""}" data-k="${k}"><b>${L[j]}</b><span>${esc(it.q[3][k])}</span></button>`).join("")}</div>
+ $("#stage").innerHTML=`<div class="q">${tTag(it.q[1],"simulacro")}<h3>${esc(it.q[2])}</h3><div class="opts">${it.o.map((k,j)=>`<button class="opt${it.a===k?" sel":""}" data-k="${k}"><b>${L[j]}</b><span>${esc(it.q[3][k])}</span></button>`).join("")}</div>
  <div class="row" style="margin-top:10px;justify-content:space-between"><span class="lead" style="font-size:14px;margin:0">Toca otra vez tu respuesta para dejarla en blanco.</span><button id="dzT" aria-pressed="${it.dz}" class="chip">${it.dz?"✓ Con duda":"Marcar duda"}</button></div>
  <div class="row" style="margin-top:12px"><button id="prv" style="flex:1" ${e.i?"":"disabled"}>Anterior</button><button id="nxt" style="flex:1" ${e.i<n-1?"":"disabled"}>Siguiente</button></div></div>
  <div class="grid">${e.items.map((x,j)=>`<button data-j="${j}" class="${x.a!==null?"ans":""}${j===e.i?" cur":""}">${j+1}${x.dz?"?":""}</button>`).join("")}</div>
