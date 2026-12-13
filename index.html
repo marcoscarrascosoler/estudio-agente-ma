@@ -166,6 +166,7 @@ main{padding:8px 0 48px}
 <section class="panel" id="v-sim">
 <p class="lead">Como el día del examen: tiempo límite, puedes dejar en blanco y cada error resta un quinto de un acierto. No ves las soluciones hasta entregar.</p>
 <div class="label">Temas que entran (los que ya has estudiado)</div><div class="chips" id="sTemas"></div>
+<div class="label">Preguntas</div><div class="chips" id="sOpc"></div>
 <div class="label">Número de preguntas</div><div class="chips" id="sNum"></div>
 <p id="simInfo" class="lead" style="margin-top:0"></p>
 <button class="go" id="sGo">Empezar simulacro</button>
@@ -347,7 +348,8 @@ const syncMsg=t=>$("#sync").textContent=t;
 const TN=Object.keys(TEMAS).map(Number);
 /* Preguntas de la academia: [id, tema, enunciado, [a,b,c,d], explicación, índice de la correcta]. Se muestran en su orden original y la correcta pasa a la posición 0. */
 Q.forEach(q=>{if(typeof q[5]==="number"&&!q.fix){const c=q[5],o=q[3];{const [k,n]=q[0].split("_"),ts=(typeof TESTS!=="undefined"&&TESTS[k]);const src=`Pregunta ${n} del ${ts?ts[1]:"test de la academia"}.`;q[4]=q[4]?q[4]+" · "+src:src}q.fix=o.map((_,i)=>i===c?0:i<c?i+1:i);q[3]=[o[c],...o.filter((_,i)=>i!==c)]}});
-const isAc=x=>x[0].startsWith("ac");
+const tKey=id=>/^4a\d+$/.test(id)?"4a":id.split("_")[0];
+const isAc=x=>x[0].startsWith("ac")||/^4a\d+$/.test(x[0]);
 const optOrder=q=>q.fix?q.fix.slice():shuf(q[3].map((_,k)=>k));
 try{document.getElementById('subT').textContent=`Agente de Medio Ambiente · Junta de Andalucía · temas ${Math.min(...TN)} a ${Math.max(...TN)}`}catch(e){}
 
@@ -405,15 +407,15 @@ function refresh(){
 }
 
 /* chips */
-const sel={tT:0,tN:10,tM:"all",tO:"all",cT:0,cM:"card",sN:30,rT:1};
+const sel={tT:0,tN:10,tM:"all",tO:"all",cT:0,cM:"card",sN:30,sO:"3",rT:1};
 let simT=new Set(TN);try{const v=JSON.parse(localStorage.getItem("amaSimTemas")||"null");if(Array.isArray(v)&&v.length)simT=new Set(v.filter(n=>TN.includes(n)))}catch(e){}
-const simPool=()=>Q.filter(x=>simT.has(x[1]));
+const simPool=()=>Q.filter(x=>simT.has(x[1])&&(sel.sO==="all"||x[3].length===3));
 const temaOpts=[[0,"Todos"],...TN.map(n=>[n,"Tema "+n])];
 function chips(el,key,opts){$(el).innerHTML=opts.map(([v,l])=>`<button class="chip" data-k="${key}" data-v="${v}" aria-pressed="${sel[key]==v}">${esc(l)}</button>`).join("")}
 function drawChips(){chips("#tTema","tT",temaOpts);chips("#tNum","tN",[[10,"10"],[20,"20"],[999,"Todas"]]);chips("#tModo","tM",[["all","Todas"],["new","Sin ver"],["bad","Fallos y dudas"]]);chips("#tOrig","tO",[["all","Todas"],["ac","Tests de la academia"],["own","Propias"]]);chips("#rTema","rT",TN.map(n=>[n,"Tema "+n]));chips("#cTema","cT",temaOpts);chips("#cModo","cM",[["card","Tarjetas"],["match","Emparejar"]]);
  {const nC=C.filter(x=>!sel.cT||x[1]===sel.cT).length,nM=M.filter(x=>!sel.cT||x[1]===sel.cT).length;$("#cInfo").textContent=sel.cM==="card"?`${nC} tarjetas con esquema visual. Gira la tarjeta y desliza: → lo sabías, ← no.`:`${nM} juegos: une cada elemento con su pareja lo más rápido que puedas. Sin errores cuenta como sabido.`;$("#cGo").textContent=sel.cM==="card"?"Repasar tarjetas":"Jugar a emparejar"}
  $("#sTemas").innerHTML=TN.map(n=>`<button class="chip st" data-t="${n}" aria-pressed="${simT.has(n)}">Tema ${n}</button>`).join("");
- const P=simPool();chips("#sNum","sN",[[30,"30"],[50,"50"],[100,"100 (examen)"],[999,`Todas (${P.length})`]]);const n=Math.min(sel.sN,P.length);
+ chips("#sOpc","sO",[["3","Solo de 3 opciones (como el examen)"],["all","Todas (también las de 4 de la academia)"]]);const P=simPool();chips("#sNum","sN",[[30,"30"],[50,"50"],[100,"100 (examen)"],[999,`Todas (${P.length})`]]);const n=Math.min(sel.sN,P.length);
  drawTema();$("#simInfo").textContent=P.length?`${n} preguntas de ${simT.size===TN.length?"todos los temas":"los temas "+[...simT].sort((a,b)=>a-b).join(", ")} · ${Math.round(n*1.2)} minutos (1,2 min por pregunta, como en el examen).`:"Elige al menos un tema.";$("#sGo").disabled=!P.length}
 document.addEventListener("click",e=>{const t=e.target.closest(".chip.st");if(t){const n=+t.dataset.t;simT.has(n)?simT.delete(n):simT.add(n);try{localStorage.setItem("amaSimTemas",JSON.stringify([...simT]))}catch(_){}drawChips();return}const b=e.target.closest(".chip");if(b){const k=b.dataset.k,v=b.dataset.v;sel[k]=isNaN(v)?v:+v;drawChips()}});
 
@@ -428,9 +430,9 @@ function md(src){let h="",lv=0,tb=null;const close=to=>{while(lv>to){h+="</ul>";
 let rDrawn=null;
 function drawTema(){const t=sel.rT;if(rDrawn===t||!$("#rBody"))return;rDrawn=t;const r=(typeof R!=="undefined"&&R[t])||"Resumen en preparación.";
  const body=md(r);const toc=[...body.matchAll(/<h3 id="([^"]+)">(.*?)<\/h3>/g)].map(m=>`<a href="#${m[1]}">${m[2].replace(/<[^>]+>/g,"")}</a>`).join("");
- const ts=Object.entries(typeof TESTS!=="undefined"?TESTS:{}).filter(([k,v])=>v[0]===t).map(([k,v])=>{const n=Q.filter(q=>q[0].startsWith(k+"_")).length;return `<button data-ts="${k}"><span>${esc(v[1])}</span><small>${n} preguntas</small></button>`}).join("");
+ const ts=Object.entries(typeof TESTS!=="undefined"?TESTS:{}).filter(([k,v])=>v[0]===t).map(([k,v])=>{const n=Q.filter(q=>tKey(q[0])===k).length;return `<button data-ts="${k}"><span>${esc(v[1])}</span><small>${n} preguntas</small></button>`}).join("");
  $("#rBody").innerHTML=`<article class="rs" style="--tc:${thC(t)}">${tTag(t,"resumen")}<h2>${esc(TEMAS[t])}</h2><nav class="toc" aria-label="Apartados">${toc}</nav>${body}${ts?`<h3>Tests de la academia</h3><p>Hazlos en orden, como en clase. Cuentan para tu repaso espaciado.</p><div class="tests">${ts}</div>`:""}</article>`;
- $("#rBody").querySelectorAll("[data-ts]").forEach(b=>b.onclick=()=>startSes(Q.filter(q=>q[0].startsWith(b.dataset.ts+"_"))))}
+ $("#rBody").querySelectorAll("[data-ts]").forEach(b=>b.onclick=()=>startSes(Q.filter(q=>tKey(q[0])===b.dataset.ts)))}
 
 /* tabs */
 function tab(v){endSes();document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x.dataset.v===v));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="v-"+v));refresh()}
