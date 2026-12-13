@@ -147,6 +147,31 @@ main{padding:8px 0 48px}
 .tests{display:grid;gap:8px;margin:12px 0}
 .tests button{text-align:left;display:flex;justify-content:space-between;gap:10px}
 .tests small{color:var(--mute)}
+.lnk{display:block;width:100%;margin-top:10px;background:transparent;border:1px dashed var(--line);color:var(--ink);text-align:left;font-size:15px;min-height:44px}
+.spk{font-size:14px;min-height:36px;padding:4px 12px;margin:2px 0 6px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+.spk.big{font-size:16px;min-height:46px;width:100%;margin:8px 0 4px}
+#ovl{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+#ovl[hidden],#tts[hidden]{display:none}
+.ovl-in{background:var(--bg);width:min(760px,100%);max-height:90vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column}
+.ovl-h{display:flex;justify-content:flex-end;padding:8px 10px 2px}
+#ovlB{overflow:auto;padding:0 10px 24px;overscroll-behavior:contain}
+#tts{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.15);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.tts-in{max-width:760px;margin:0 auto}
+#ttsT{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+.ttsbar{height:4px;background:var(--soft);border-radius:4px;overflow:hidden;margin-bottom:6px}.ttsbar i{display:block;height:100%;background:var(--ochre)}
+.tts-b{display:flex;gap:6px}.tts-b button{flex:1;min-height:44px;padding:4px;font-size:17px}
+body.ttson main{padding-bottom:120px}
+.gap{display:inline-block;border-bottom:2px solid var(--tc,var(--ochre));height:1em;vertical-align:-2px;margin:0 2px}
+.ktxt{font:400 18px/1.6 inherit;font-family:inherit;margin:8px 0}
+.ktxt mark{background:color-mix(in srgb,var(--ochre) 32%,transparent);color:inherit;border-radius:4px;padding:0 3px;font-weight:700}
+.ktxt small,.fail small{color:var(--mute);font-size:14px}
+.kctx{font-size:14px;color:var(--mute);margin:-2px 0 4px}
+.srow{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.stit{grid-column:1/-1;font-weight:600;font-size:15px}.stit small{color:var(--mute);font-weight:400}
+.sbar{height:8px;background:var(--soft);border-radius:5px;overflow:hidden;align-self:center;grid-column:1}.sbar i{display:block;height:100%}
+.sinf{font-size:13px;color:var(--mute);grid-column:1}
+.sbt{grid-column:2;grid-row:2/4;display:flex;gap:6px;align-items:center}.sbt button{min-height:40px;padding:4px 10px;font-size:14px}
+details.sec summary{cursor:pointer;color:var(--olive);font-weight:600;margin-top:6px;min-height:40px;display:flex;align-items:center}
 </style>
 <section class="panel" id="v-tema">
 <p class="lead">Resúmenes completos de cada tema, hechos a partir de las presentaciones, los tests de la academia y la normativa. Al final de cada tema tienes sus tests para hacerlos tal cual.</p>
@@ -205,6 +230,9 @@ textarea{width:100%;font:14px/1.4 ui-monospace,monospace;border:1px solid var(--
 <h2 class="ph">Actividad · últimos 30 días</h2>
 <div class="bars" id="bars"></div>
 <div class="cap"><span>hace 30 días</span><span id="totAct"></span><span>hoy</span></div>
+<h2 class="ph">Puntos débiles</h2>
+<p class="lead" style="margin-top:0;font-size:15px">Los apartados de los resúmenes en los que más fallas o dudas. Léelos o escúchalos y practica solo sus preguntas.</p>
+<div id="weakList"></div>
 <h2 class="ph">Por tema</h2>
 <div id="progList"></div>
 <div class="leg" style="margin-top:8px"><span><i class="dot" style="background:var(--ok)"></i>dominadas (4 aciertos seguidos)</span><span><i class="dot" style="background:var(--ochre)"></i>aprendiendo</span><span><i class="dot" style="background:var(--ko)"></i>por reforzar</span></div>
@@ -308,6 +336,8 @@ textarea{width:100%;font:14px/1.4 ui-monospace,monospace;border:1px solid var(--
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .mstat{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-top:6px}
 </style>
+<div id="ovl" hidden><div class="ovl-in" role="dialog" aria-modal="true" aria-label="Apartado del resumen"><div class="ovl-h"><button id="ovlX" style="min-height:38px;padding:4px 14px">Cerrar</button></div><div id="ovlB"></div></div></div>
+<div id="tts" hidden><div class="tts-in"><div id="ttsT"></div><div class="ttsbar"><i id="ttsP"></i></div><div class="tts-b"><button id="ttsB" aria-label="Apartado anterior">⏮</button><button id="ttsPl" aria-label="Pausa">⏸</button><button id="ttsN" aria-label="Apartado siguiente">⏭</button><button id="ttsR" aria-label="Velocidad">1×</button><button id="ttsX" aria-label="Parar">✕</button></div></div></div>
 <section id="ses">
 <div class="bar"><i id="pb"></i></div>
 <div class="meta"><span id="pTxt"></span><span class="timer" id="tmr"></span><button id="quit" style="min-height:36px;padding:4px 12px">Salir</button></div>
@@ -385,7 +415,7 @@ function streak(){let t=today(),n=0;if(!log[t])t--;while(log[t]>0){n++;t--}retur
 
 let cheerShown=false;
 function refresh(){
- const all=[...Q,...C],nDue=all.filter(x=>due(x[0])).length,mas=all.filter(x=>(st[x[0]]||{}).b>=4).length,t=today(),done=log[t]||0,sk=streak();
+ const all=[...Q,...C],nDue=[...all,...K].filter(x=>due(x[0])).length,mas=all.filter(x=>(st[x[0]]||{}).b>=4).length,t=today(),done=log[t]||0,sk=streak();
  $("#sStreak").textContent=sk;$("#sDue").textContent=nDue;$("#sMas").textContent=Math.round(mas*100/all.length)+" %";
  const d=Math.ceil((new Date(2027,3,1)-new Date())/DAY);$("#sDays").textContent=d>0?"≈ "+d:"–";
  $("#ringN").textContent=done;$("#ringFg").style.strokeDashoffset=351.9*(1-Math.min(1,done/GOAL));$("#ring").classList.toggle("done",done>=GOAL);
@@ -404,6 +434,7 @@ function refresh(){
   let ok=0,ko=0;it.forEach(x=>{const s=st[x[0]];if(s){ok+=s.ok;ko+=s.ko}});
   return `<div class="prow"><h3>${esc(TEMAS[tm])}</h3><div class="pbar"><i style="width:${m*100/n}%;background:var(--ok)"></i><i style="width:${l*100/n}%;background:var(--ochre)"></i><i style="width:${f*100/n}%;background:var(--ko)"></i></div><div class="leg"><span>${m} dominadas · ${l} aprendiendo · ${f} por reforzar · ${n-m-l-f} sin ver</span><span>${ok+ko?Math.round(ok*100/(ok+ko))+" % de aciertos":"sin respuestas aún"}</span></div></div>`}).join("");
  $("#exHist").innerHTML=ex.length?`<div class="scroll"><table><tr><th>Fecha</th><th>Preg.</th><th>Bien</th><th>Mal</th><th>Blanco</th><th>Nota /120</th></tr>${ex.slice(-10).reverse().map(e=>`<tr><td>${new Date(e.t).toLocaleDateString("es-ES",{day:"numeric",month:"short"})}</td><td>${e.n}</td><td>${e.a}</td><td>${e.e}</td><td>${e.b}</td><td class="${e.s>=60?"pass":"nopass"}">${fmt(e.s)}</td></tr>`).join("")}</table></div>`:`<p class="lead">Aún no has hecho ningún simulacro.</p>`;
+ drawWeak();
 }
 
 /* chips */
@@ -412,8 +443,9 @@ let simT=new Set(TN);try{const v=JSON.parse(localStorage.getItem("amaSimTemas")|
 const simPool=()=>Q.filter(x=>simT.has(x[1])&&(sel.sO==="all"||x[3].length===3));
 const temaOpts=[[0,"Todos"],...TN.map(n=>[n,"Tema "+n])];
 function chips(el,key,opts){$(el).innerHTML=opts.map(([v,l])=>`<button class="chip" data-k="${key}" data-v="${v}" aria-pressed="${sel[key]==v}">${esc(l)}</button>`).join("")}
-function drawChips(){chips("#tTema","tT",temaOpts);chips("#tNum","tN",[[10,"10"],[20,"20"],[999,"Todas"]]);chips("#tModo","tM",[["all","Todas"],["new","Sin ver"],["bad","Fallos y dudas"]]);chips("#tOrig","tO",[["all","Todas"],["ac","Tests de la academia"],["own","Propias"]]);chips("#rTema","rT",TN.map(n=>[n,"Tema "+n]));chips("#cTema","cT",temaOpts);chips("#cModo","cM",[["card","Tarjetas"],["match","Emparejar"]]);
- {const nC=C.filter(x=>!sel.cT||x[1]===sel.cT).length,nM=M.filter(x=>!sel.cT||x[1]===sel.cT).length;$("#cInfo").textContent=sel.cM==="card"?`${nC} tarjetas con esquema visual. Gira la tarjeta y desliza: → lo sabías, ← no.`:`${nM} juegos: une cada elemento con su pareja lo más rápido que puedas. Sin errores cuenta como sabido.`;$("#cGo").textContent=sel.cM==="card"?"Repasar tarjetas":"Jugar a emparejar"}
+function drawChips(){chips("#tTema","tT",temaOpts);chips("#tNum","tN",[[10,"10"],[20,"20"],[999,"Todas"]]);chips("#tModo","tM",[["all","Todas"],["new","Sin ver"],["bad","Fallos y dudas"]]);chips("#tOrig","tO",[["all","Todas"],["ac","Tests de la academia"],["own","Propias"]]);chips("#rTema","rT",TN.map(n=>[n,"Tema "+n]));chips("#cTema","cT",temaOpts);chips("#cModo","cM",[["card","Tarjetas"],["cifra","Plazos y cifras"],["match","Emparejar"]]);
+ {const nC=C.filter(x=>!sel.cT||x[1]===sel.cT).length,nM=M.filter(x=>!sel.cT||x[1]===sel.cT).length;const nK=K.filter(x=>!sel.cT||x[1]===sel.cT),nKd=nK.filter(x=>due(x[0])).length,nKn=nK.filter(x=>!st[x[0]]).length;
+ $("#cInfo").textContent=sel.cM==="card"?`${nC} tarjetas con esquema visual. Gira la tarjeta y desliza: → lo sabías, ← no.`:sel.cM==="cifra"?`${nK.length} plazos, cifras y cuantías sacados de los resúmenes (${nKd} para repasar hoy, ${nKn} sin ver). Piensa qué va en cada hueco y mira la respuesta.`:`${nM} juegos: une cada elemento con su pareja lo más rápido que puedas. Sin errores cuenta como sabido.`;$("#cGo").textContent=sel.cM==="card"?"Repasar tarjetas":sel.cM==="cifra"?"Repasar plazos y cifras":"Jugar a emparejar"}
  $("#sTemas").innerHTML=TN.map(n=>`<button class="chip st" data-t="${n}" aria-pressed="${simT.has(n)}">Tema ${n}</button>`).join("");
  chips("#sOpc","sO",[["3","Solo de 3 opciones (como el examen)"],["all","Todas (también las de 4 de la academia)"]]);const P=simPool();chips("#sNum","sN",[[30,"30"],[50,"50"],[100,"100 (examen)"],[999,`Todas (${P.length})`]]);const n=Math.min(sel.sN,P.length);
  drawTema();$("#simInfo").textContent=P.length?`${n} preguntas de ${simT.size===TN.length?"todos los temas":"los temas "+[...simT].sort((a,b)=>a-b).join(", ")} · ${Math.round(n*1.2)} minutos (1,2 min por pregunta, como en el examen).`:"Elige al menos un tema.";$("#sGo").disabled=!P.length}
@@ -421,18 +453,130 @@ document.addEventListener("click",e=>{const t=e.target.closest(".chip.st");if(t)
 
 /* temario */
 const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>");
-function md(src){let h="",lv=0,tb=null;const close=to=>{while(lv>to){h+="</ul>";lv--}};const flushT=()=>{if(tb){h+=`<div class="scroll"><table>${tb.map((r,i)=>`<tr>${r.map(c=>i?`<td>${inl(c)}</td>`:`<th>${inl(c)}</th>`).join("")}</tr>`).join("")}</table></div>`;tb=null}};
+function md(src){let h="",lv=0,tb=null,hn=0;const close=to=>{while(lv>to){h+="</ul>";lv--}};const flushT=()=>{if(tb){h+=`<div class="scroll"><table>${tb.map((r,i)=>`<tr>${r.map(c=>i?`<td>${inl(c)}</td>`:`<th>${inl(c)}</th>`).join("")}</tr>`).join("")}</table></div>`;tb=null}};
  for(const raw of src.split("\n")){const l=raw.replace(/\s+$/,"");if(!l.trim()){close(0);flushT();continue}
   const m=l.match(/^(\s*)- (.*)/);if(m){flushT();const d=Math.floor(m[1].length/2)+1;while(lv<d){h+="<ul>";lv++}close(d);h+=`<li>${inl(m[2])}</li>`;continue}
   close(0);if(l.startsWith("|")){const cells=l.slice(1,-1).split("|").map(c=>c.trim());if(cells.every(c=>/^-+$/.test(c)))continue;(tb=tb||[]).push(cells);continue}flushT();
-  if(l.startsWith("### "))h+=`<h4>${inl(l.slice(4))}</h4>`;else if(l.startsWith("## "))h+=`<h3 id="r${sel.rT}-${h.length}">${inl(l.slice(3))}</h3>`;else if(l.startsWith("> "))h+=`<div class="ojo">${inl(l.slice(2))}</div>`;else h+=`<p>${inl(l)}</p>`}
+  if(l.startsWith("### "))h+=`<h4>${inl(l.slice(4))}</h4>`;else if(l.startsWith("## "))h+=`<h3 id="r${sel.rT}-${hn++}">${inl(l.slice(3))}</h3>`;else if(l.startsWith("> "))h+=`<div class="ojo">${inl(l.slice(2))}</div>`;else h+=`<p>${inl(l)}</p>`}
  close(0);flushT();return h}
 let rDrawn=null;
 function drawTema(){const t=sel.rT;if(rDrawn===t||!$("#rBody"))return;rDrawn=t;const r=(typeof R!=="undefined"&&R[t])||"Resumen en preparación.";
  const body=md(r);const toc=[...body.matchAll(/<h3 id="([^"]+)">(.*?)<\/h3>/g)].map(m=>`<a href="#${m[1]}">${m[2].replace(/<[^>]+>/g,"")}</a>`).join("");
  const ts=Object.entries(typeof TESTS!=="undefined"?TESTS:{}).filter(([k,v])=>v[0]===t).map(([k,v])=>{const n=Q.filter(q=>tKey(q[0])===k).length;return `<button data-ts="${k}"><span>${esc(v[1])}</span><small>${n} preguntas</small></button>`}).join("");
  $("#rBody").innerHTML=`<article class="rs" style="--tc:${thC(t)}">${tTag(t,"resumen")}<h2>${esc(TEMAS[t])}</h2><nav class="toc" aria-label="Apartados">${toc}</nav>${body}${ts?`<h3>Tests de la academia</h3><p>Hazlos en orden, como en clase. Cuentan para tu repaso espaciado.</p><div class="tests">${ts}</div>`:""}</article>`;
- $("#rBody").querySelectorAll("[data-ts]").forEach(b=>b.onclick=()=>startSes(Q.filter(q=>tKey(q[0])===b.dataset.ts)))}
+ $("#rBody").querySelectorAll("[data-ts]").forEach(b=>b.onclick=()=>startSes(Q.filter(q=>tKey(q[0])===b.dataset.ts)));
+ if(HAS_TTS){$("#rBody").querySelectorAll("article > h3[id]").forEach((h,k)=>h.insertAdjacentHTML("afterend",`<button class="spk" data-say="${t}:${k}:0">🔊 Escuchar desde aquí</button>`));$("#rBody .toc").insertAdjacentHTML("beforebegin",`<button class="spk big" data-say="${t}:0:0">🔊 Escuchar el tema completo</button>`)}}
+
+/* ===== Apartados de los resúmenes: cada pregunta se enlaza con su apartado ===== */
+const fold=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const STOP=new Set("para como desde sobre entre hasta segun cual cuales que con los las del por una uno unos unas sus este esta estos estas ese esa esos esas son ser sera estan cada todo todos toda todas otra otro otros otras puede pueden debe deben tiene tienen mas menos sin ante tras bajo cuando donde tambien solo siempre caso casos senale correcta correctas incorrecta opcion opciones respuesta respuestas siguiente siguientes afirmacion afirmaciones verdadera falsa ninguna anteriores dicha dicho mediante articulo art arts pregunta test tema dentro forma parte nos les lo le se su al el la en de y o a".split(" "));
+const toks=s=>(fold(s).match(/\d+\/\d+|\d+(?:[.,]\d+)?|[a-zñ]{3,}/g)||[]).filter(w=>!STOP.has(w)).map(w=>/^[a-zñ]+$/.test(w)&&w.length>6?w.slice(0,6):w);
+const SEC={};
+(function(){if(typeof R==="undefined")return;
+ for(const t in R){const out=[];let cur=null;
+  for(const l of R[t].split("\n")){if(l.startsWith("## ")){cur={t:+t,i:out.length,title:l.slice(3).replace(/\*/g,"").trim(),src:""};out.push(cur)}else if(cur)cur.src+=l+"\n"}
+  const df={};out.forEach(s=>{s.tf={};toks(s.title+" "+s.title+" "+s.src).forEach(w=>s.tf[w]=(s.tf[w]||0)+1);Object.keys(s.tf).forEach(w=>df[w]=(df[w]||0)+1)});
+  const N=out.length,idf=w=>Math.log(1+N/(df[w]||N));
+  out.forEach(s=>{let nn=0;s.v={};for(const w in s.tf){const x=(1+Math.log(s.tf[w]))*idf(w);s.v[w]=x;nn+=x*x}s.n=Math.sqrt(nn)||1});
+  out.idf=idf;SEC[+t]=out}})();
+const qSec={};
+function secOf(q){if(q[0] in qSec)return qSec[q[0]];const S=SEC[q[1]];if(!S||!S.length)return qSec[q[0]]=-1;
+ const o=q[3]||[],all=/todas|ambas|son correctas|ninguna|anteriores/i.test(o[0]||"");
+ const txt=q[2]+" "+(Array.isArray(o)?(all?o.join(" "):o[0]):o)+" "+String(q[4]||"").replace(/·?\s*Pregunta \d+ del .*$/,"");
+ const tf={};toks(txt).forEach(w=>tf[w]=(tf[w]||0)+1);let best=-1,bs=0;
+ S.forEach(s=>{let d=0;for(const w in tf)if(s.v[w])d+=s.v[w]*(1+Math.log(tf[w]))*S.idf(w);const sc=d/s.n;if(sc>bs){bs=sc;best=s.i}});
+ return qSec[q[0]]=best}
+const secBtn=q=>{const i=secOf(q),s=i>=0&&SEC[q[1]][i];return s?`<button class="lnk" data-sec="${q[1]}:${i}">📖 Repasar el apartado «${esc(s.title)}»</button>`:""};
+function openSec(t,i){const s=SEC[t]&&SEC[t][i];if(!s)return;
+ $("#ovlB").innerHTML=`<article class="rs" style="--tc:${thC(t)};margin:0">${tTag(t,"resumen")}<h3 style="margin-top:6px">${esc(s.title)}</h3>${HAS_TTS?`<button class="spk" data-say="${t}:${i}:1">🔊 Escuchar este apartado</button>`:""}${md(s.src)}</article>`;
+ $("#ovl").hidden=false;$("#ovlB").scrollTop=0;document.body.style.overflow="hidden"}
+function closeSec(){$("#ovl").hidden=true;document.body.style.overflow=""}
+
+/* ===== Escuchar los resúmenes (voz del dispositivo) ===== */
+const HAS_TTS="speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";
+const SAY_REP=[[/\bCC\.\s?AA\./g,"comunidades autónomas"],[/\bCC\.\s?AA\b/g,"comunidades autónomas"],[/\bCA\b/g,"Comunidad Autónoma"],[/\barts\./gi,"artículos"],[/\bart\./gi,"artículo"],[/\bnúm\./gi,"número"],[/\bpágs?\./gi,"página"],[/\bmáx\./gi,"máximo"],[/\bmín\./gi,"mínimo"],[/\baprox\./gi,"aproximadamente"],[/\bp\. ej\./gi,"por ejemplo"],[/\bM ha\b/g,"millones de hectáreas"],[/(\d)\s?ha\b/g,"$1 hectáreas"],[/(\d)\s?M\b/g,"$1 millones"],
+ [/\b(\d{1,4})\/(\d{4})\b/g,"$1 de $2"],[/\((EN)\)/g,"(en peligro)"],[/\b(EN)\b(?=[\s,;.)·])/g,"en peligro"],[/\bVU\b/g,"vulnerable"],[/\bCR\b/g,"en peligro crítico"],[/≤\s?/g,"hasta "],[/≥\s?/g,"al menos "],[/<\s?(?=\d)/g,"menos de "],[/>\s?(?=\d)/g,"más de "],[/\s*→\s*/g,", "],[/\s*·\s*/g,", "],[/\s—\s/g,", "],[/\s–\s/g,", "],[/\+/g," más "],[/(\d)\s?\/\s?(?=\d)/g,"$1 "],[/(\d)\/(?=[A-Z])/g,"$1 "],[/\s\/\s/g," o "],[/([a-záéíóúñ])\/([a-záéíóúñ])/gi,"$1 o $2"],[/\s+([,.;:)])/g,"$1"],[/\*\s/g," prioritario "]];
+function sayText(s){s=s.replace(/\*\*\*|\*\*|(?<![\w])\*(?=\S)|(?<=\S)\*(?![\w])/g,"").replace(/[«»"“”]/g,"");for(const [a,b] of SAY_REP)s=s.replace(a,b);return s.replace(/\s{2,}/g," ").trim()}
+function chunks(md0){const out=[];let head=null;
+ const push=s=>{s=sayText(s);if(!s)return;if(!/[.:;!?]$/.test(s))s+=".";
+  for(const sen of s.split(/(?<=[.;:!?])\s+(?=[A-ZÁÉÍÓÚÑ¿(0-9«])/)){let x=sen;while(x.length>230){let k=x.lastIndexOf(", ",220);if(k<80)k=x.indexOf(" ",200);if(k<0)break;out.push(x.slice(0,k+1));x=x.slice(k+1).trim()}if(x)out.push(x)}};
+ for(const raw of md0.split("\n")){const l=raw.trim();if(!l){head=null;continue}
+  if(l.startsWith("|")){const c=l.slice(1,-1).split("|").map(x=>x.trim());if(c.every(x=>/^-+$/.test(x)))continue;if(!head){head=c;continue}
+   push(c.map((x,j)=>j&&head[j]?`${head[j]}: ${x}`:x).filter(Boolean).join(". "));continue}
+  head=null;push(l.replace(/^#{2,4}\s+/,"").replace(/^-\s+/,"").replace(/^>\s+/,""))}
+ return out}
+const TTS={q:[],marks:[],i:0,on:false,paused:false,tok:0,rate:(()=>{try{return +localStorage.getItem("amaRate")||1}catch(e){return 1}})(),label:"",lock:null};
+let esVoice=null;function pickVoice(){if(!HAS_TTS)return;const v=speechSynthesis.getVoices();esVoice=v.find(x=>/^es[-_]ES/i.test(x.lang)&&/google|mónica|monica|helena|elvira|lucia|neural/i.test(x.name))||v.find(x=>/^es[-_]ES/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null}
+if(HAS_TTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+async function wake(on){try{if(on&&!TTS.lock&&navigator.wakeLock){TTS.lock=await navigator.wakeLock.request("screen");TTS.lock.addEventListener("release",()=>TTS.lock=null)}else if(!on&&TTS.lock){await TTS.lock.release();TTS.lock=null}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&TTS.on&&!TTS.paused)wake(true)});
+function startTTS(t,i,only){const S=SEC[t];if(!HAS_TTS||!S||!S[i])return;const q=[],marks=[];
+ const end=only?i+1:S.length;for(let j=i;j<end;j++){marks.push({at:q.length,title:S[j].title});q.push(`Apartado ${S[j].title}.`);q.push(...chunks(S[j].src))}
+ TTS.tok++;speechSynthesis.cancel();Object.assign(TTS,{q,marks,i:0,on:true,paused:false,label:`Tema ${t}`});wake(true);ttsBar();setTimeout(say,60)}
+function say(){if(!TTS.on||TTS.paused)return;if(TTS.i>=TTS.q.length){stopTTS();return}
+ const tok=++TTS.tok,u=new SpeechSynthesisUtterance(TTS.q[TTS.i]);u.lang=esVoice?esVoice.lang:"es-ES";if(esVoice)u.voice=esVoice;u.rate=TTS.rate;
+ u.onend=()=>{if(tok!==TTS.tok||!TTS.on||TTS.paused)return;TTS.i++;say()};
+ u.onerror=e=>{if(tok!==TTS.tok||e.error==="interrupted"||e.error==="canceled")return;TTS.i++;say()};
+ speechSynthesis.speak(u);ttsBar()}
+function stopTTS(){TTS.on=false;TTS.tok++;try{speechSynthesis.cancel()}catch(e){}wake(false);ttsBar()}
+function ttsBar(){const b=$("#tts");if(!b)return;b.hidden=!TTS.on;document.body.classList.toggle("ttson",TTS.on);if(!TTS.on)return;
+ const m=[...TTS.marks].reverse().find(x=>x.at<=TTS.i)||{title:""};
+ $("#ttsT").textContent=`${TTS.label} · ${m.title}`;$("#ttsP").style.width=(TTS.i*100/Math.max(1,TTS.q.length))+"%";
+ $("#ttsPl").textContent=TTS.paused?"▶":"⏸";$("#ttsPl").setAttribute("aria-label",TTS.paused?"Seguir":"Pausa");$("#ttsR").textContent=fmt(TTS.rate)+"×"}
+function ttsJump(d){if(!TTS.on)return;let i;
+ if(d==="secN"){const m=TTS.marks.find(x=>x.at>TTS.i);if(!m)return;i=m.at}
+ else if(d==="secP"){const ms=TTS.marks.filter(x=>x.at<TTS.i);const cur=ms.pop();i=cur&&TTS.i-cur.at>2?cur.at:(ms.pop()||cur||{at:0}).at}
+ TTS.tok++;speechSynthesis.cancel();TTS.i=i;TTS.paused=false;setTimeout(say,60)}
+
+/* ===== Plazos y cifras: tarjetas con huecos sacadas de los resúmenes ===== */
+const NUM_OK=s=>{const p=s.replace(/\*/g,"");if(/silencio|estimatori|desestimatori/i.test(p))return true;if(!/\d/.test(p))return false;
+ if(/\b(ley|leyes|decreto|decreto-ley|rd|real decreto|orden|directiva|reglamento|arts?\.|anexo|t[íi]tulo|cap[íi]tulo|ted|disposici[óo]n|apartado)\b/i.test(p)||/\b(DA|DF|DT|HIC)\b/.test(p))return false;
+ if(/\d+\/\d{2,4}/.test(p)||/\d\.(ª|º)/.test(p)||/\barts?\.?\s*\d/i.test(p)||/^[\d.,\s-]+[a-z]?\)?$/i.test(p.trim())&&!/%/.test(p))return false;
+ if(p.length>90)return false;{const nu=p.match(/\d[\d.,]*/g)||[],nm=p.match(/[A-ZÁÉÍÓÚ][\wáéíóúñ]*\s\d[\d.,]*/g)||[];if(nm.length>=nu.length&&!/\bde \d{4}\b/.test(p))return false}
+ return true};
+const hsh=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33+s.charCodeAt(i))|0;return (h>>>0).toString(36)};
+const K=[];
+(function(){for(const t in SEC)SEC[t].forEach(s=>{let head=null,sub="";const seen=new Set();
+ for(const raw of s.src.split("\n")){const l=raw.trim();if(!l){head=null;continue}
+  if(l.startsWith("### ")){sub=l.slice(4).replace(/\*/g,"");continue}
+  let front="",back="",gaps=0,vis="";
+  if(l.startsWith("|")){const c=l.slice(1,-1).split("|").map(x=>x.trim());if(c.every(x=>/^-+$/.test(x)))continue;if(!head){head=c;continue}
+   const parts=c.map((x,j)=>{const lab=j&&head[j]?`<small>${inl(head[j].replace(/\*/g,""))}:</small> `:"";const plain=x.replace(/\*/g,"");
+    if(j&&NUM_OK(x)&&!/art[íi]culo/i.test(head[j]||"")&&gaps<6){gaps++;return lab+`<span class="gap" style="min-width:${Math.min(9,Math.max(2,plain.length*.55))}em"></span>`}vis+=plain+" ";return lab+inl(x)});
+   const partsB=c.map((x,j)=>{const lab=j&&head[j]?`<small>${inl(head[j].replace(/\*/g,""))}:</small> `:"";return lab+(j&&NUM_OK(x)&&!/art[íi]culo/i.test(head[j]||"")?`<mark>${esc(x.replace(/\*/g,""))}</mark>`:inl(x))});
+   const hd=head[0]?`<small>${inl(head[0].replace(/\*/g,""))}</small> `:"";front=hd+parts.join(" · ");back=hd+partsB.join(" · ")}
+  else{const body=l.replace(/^-\s+/,"").replace(/^>\s+/,"");if(l.startsWith("## "))continue;
+   const re=/\*\*\*(.+?)\*\*\*|\*\*(.+?)\*\*/g;let m,last=0,f="",b="";
+   while((m=re.exec(body))){const inner=m[1]||m[2];f+=inl(body.slice(last,m.index));b+=inl(body.slice(last,m.index));
+    if(NUM_OK(inner)&&gaps<6){gaps++;f+=`<span class="gap" style="min-width:${Math.min(9,Math.max(2,inner.replace(/\*/g,"").length*.55))}em"></span>`;b+=`<mark>${esc(inner.replace(/\*/g,""))}</mark>`}
+    else{const h=`<b>${inl(inner)}</b>`;f+=h;b+=h;vis+=inner+" "}last=re.lastIndex}
+   f+=inl(body.slice(last));b+=inl(body.slice(last));vis+=body.slice(last);front=f;back=b}
+  if(!gaps||vis.replace(/[\s*·|:]/g,"").length<18)continue;
+  const id="k"+t+"_"+hsh(l);if(seen.has(id))continue;seen.add(id);
+  const it=[id,+t,front,back,{sec:s.i,ctx:s.title+(sub?" · "+sub:"")}];it.k=1;K.push(it)}})})();
+
+/* ===== Puntos débiles por apartado ===== */
+function secStats(t,i){let ok=0,ko=0,seen=0,n=0;Q.forEach(q=>{if(q[1]!==t||secOf(q)!==i)return;n++;const s=st[q[0]];if(s){seen++;ok+=s.ok||0;ko+=(s.ko||0)+(s.dz?1:0)}});return {ok,ko,seen,n,p:ok+ko?ok/(ok+ko):null}}
+function practiceSec(t,i){const it=Q.filter(q=>q[1]===t&&secOf(q)===i);const w=shuf(it.filter(q=>weak(q[0]))),nw=shuf(it.filter(q=>!st[q[0]])),r=shuf(it.filter(q=>st[q[0]]&&!weak(q[0])));closeSec();startSes([...w,...nw,...r].slice(0,15))}
+function secRow(t,i,s,showT){const S=SEC[t][i],pc=s.p===null?null:Math.round(s.p*100),col=pc===null?"var(--soft)":pc>=80?"var(--ok)":pc>=60?"var(--ochre)":"var(--ko)";
+ return `<div class="srow"><div class="stit">${showT?`<small>Tema ${t}</small> `:""}${esc(S.title)}</div><div class="sbar"><i style="width:${pc===null?0:pc}%;background:${col}"></i></div><div class="sinf">${pc===null?`${s.n} preguntas · sin empezar`:`${pc} % de aciertos · ${s.seen} de ${s.n} vistas`}</div><div class="sbt"><button data-sec="${t}:${i}">Leer</button>${HAS_TTS?`<button data-say="${t}:${i}:1" aria-label="Escuchar">🔊</button>`:""}<button data-prac="${t}:${i}">Practicar</button></div></div>`}
+function drawWeak(){const box=$("#weakList");if(!box)return;const L=[];
+ TN.forEach(t=>(SEC[t]||[]).forEach(S=>{const s=secStats(t,S.i);if(s.ok+s.ko>=4)L.push([t,S.i,s])}));
+ L.sort((a,b)=>a[2].p-b[2].p);const top=L.filter(x=>x[2].p<0.8).slice(0,6);
+ box.innerHTML=top.length?top.map(([t,i,s])=>secRow(t,i,s,true)).join(""):`<p class="lead" style="font-size:15px">${L.length?"Ahora mismo no tienes ningún apartado por debajo del 80 % de aciertos. Sigue así.":"Cuando contestes unas cuantas preguntas de cada apartado, aquí verás los que peor llevas para repasarlos primero."}</p>`;
+ document.querySelectorAll("#progList .prow").forEach((row,k)=>{const t=TN[k];if(!SEC[t])return;let d=row.querySelector("details.sec");const open=d&&d.open;if(d)d.remove();
+  d=document.createElement("details");d.className="sec";d.open=!!open;d.innerHTML=`<summary>Por apartados</summary>${SEC[t].map(S=>secRow(t,S.i,secStats(t,S.i),false)).join("")}`;row.appendChild(d)})}
+
+/* clics comunes */
+document.addEventListener("click",e=>{const a=e.target.closest("[data-sec],[data-prac],[data-say]");if(!a)return;e.preventDefault();
+ if(a.dataset.sec){const [t,i]=a.dataset.sec.split(":").map(Number);openSec(t,i)}
+ else if(a.dataset.prac){const [t,i]=a.dataset.prac.split(":").map(Number);practiceSec(t,i)}
+ else{const [t,i,o]=a.dataset.say.split(":").map(Number);startTTS(t,i,!!o)}});
+
+function showK(it){const c=thC(it[1]);
+ $("#stage").innerHTML=`<div class="q kz" style="--tc:${c}">${tTag(it[1],"plazos y cifras")}<div class="kctx">${esc(it[4].ctx)}</div><p class="ktxt" id="kT">${it[2]}</p><div id="fb"><button class="go" id="kS">Ver respuesta</button></div></div>`;
+ $("#kS").onclick=()=>{$("#kT").innerHTML=it[3];$("#fb").innerHTML=`<div class="rate"><button data-r="ko">No lo sabía</button><button data-r="half">A medias</button><button data-r="ok">Lo sabía</button></div><button class="lnk" data-sec="${it[1]}:${it[4].sec}">📖 Leer el apartado</button>`;
+  $("#fb").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const r=b.dataset.r;grade(it[0],r==="ok",r==="half");if(r==="ok")ses.ok++;else ses.fails.push(it);next()})};$("#kS").focus()}
 
 /* tabs */
 function tab(v){endSes();document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x.dataset.v===v));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="v-"+v));refresh()}
@@ -447,13 +591,14 @@ function endSes(){ses=null;exam=null;mt=null;clearInterval(tick);$("#ses").class
 $("#quit").onclick=()=>tab(curTab());
 function show(){const it=ses.items[ses.i],n=ses.items.length;
  $("#pb").style.width=(ses.i*100/n)+"%";$("#pTxt").textContent=`${ses.i+1} de ${n}`;
+ if(it.k){showK(it);return}
  const isQ=Array.isArray(it[3]),tag=tTag(it[1],isQ?"test":"tarjeta");
  if(isQ){const ops=optOrder(it).map(k=>({t:it[3][k],k}));
   $("#stage").innerHTML=`<div class="q">${tag}<h3>${esc(it[2])}</h3><div class="opts">${ops.map((o,j)=>`<button class="opt" data-k="${o.k}"><b>${L[j]}</b><span>${esc(o.t)}</span></button>`).join("")}</div><div id="fb"></div></div>`;
   $("#stage").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=b.dataset.k==="0";
    $("#stage").querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.k==="0")x.classList.add("ok")});if(!ok)b.classList.add("ko");
    if(!ok){grade(it[0],false);ses.fails.push(it)}
-   $("#fb").innerHTML=`<div class="exp"><b>${ok?"Correcto.":"No es esa."}</b> ${esc(it[4])}</div>${ok?`<div class="row" style="margin-top:14px"><button id="dz" style="flex:1">Acerté, pero dudaba</button><button class="go" id="nx" style="flex:1">Lo sabía · siguiente</button></div>`:`<button class="go" id="nx" style="margin-top:14px">Siguiente</button>`}`;
+   $("#fb").innerHTML=`<div class="exp"><b>${ok?"Correcto.":"No es esa."}</b> ${esc(it[4])}</div>${secBtn(it)}${ok?`<div class="row" style="margin-top:14px"><button id="dz" style="flex:1">Acerté, pero dudaba</button><button class="go" id="nx" style="flex:1">Lo sabía · siguiente</button></div>`:`<button class="go" id="nx" style="margin-top:14px">Siguiente</button>`}`;
    $("#nx").onclick=()=>{if(ok){grade(it[0],true);ses.ok++}next()};$("#nx").focus();
    if(ok)$("#dz").onclick=()=>{grade(it[0],false,true);ses.ok++;ses.dz=(ses.dz||0)+1;ses.fails.push(it);next()}})}
  else{const c=thC(it[1]);
@@ -473,13 +618,14 @@ function show(){const it=ses.items[ses.i],n=ses.items.length;
 function next(){ses.i++;if(ses.i<ses.items.length){show();return}
  const n=ses.items.length,p=Math.round(ses.ok*100/n),done=log[today()]||0;$("#pb").style.width="100%";$("#pTxt").textContent="Terminado";
  const goal=done>=GOAL&&done-n<GOAL?`<div class="cheer">Meta del día cumplida: ${done} respuestas hoy. Racha de ${streak()} ${streak()===1?"día":"días"}.</div>`:"";
- $("#stage").innerHTML=`${goal}<div class="q"><div class="big">${ses.ok}/${n}</div><p>${p>=80?"Muy bien: esto ya lo llevas.":p>=50?"Vas bien; lo fallado vuelve mañana.":"Normal al principio: lo fallado vuelve mañana para reforzarlo."}</p>${ses.fails.length?`<div class="label">Para repasar</div>${ses.fails.map(f=>`<div class="fail"><b>${esc(f[2])}</b><br>${esc(Array.isArray(f[3])?f[3][0]:f[3])}</div>`).join("")}`:""}<div class="row" style="margin-top:14px">${ses.fails.length?'<button class="go" id="rep" style="flex:1">Repetir las falladas</button>':""}<button id="fin" style="flex:1">Volver</button></div></div>`;
+ $("#stage").innerHTML=`${goal}<div class="q"><div class="big">${ses.ok}/${n}</div><p>${p>=80?"Muy bien: esto ya lo llevas.":p>=50?"Vas bien; lo fallado vuelve mañana.":"Normal al principio: lo fallado vuelve mañana para reforzarlo."}</p>${ses.fails.length?`<div class="label">Para repasar</div>${ses.fails.map(f=>`<div class="fail">${f.k?`<small>${esc(f[4].ctx)}</small><br>${f[3]}`:`<b>${esc(f[2])}</b><br>${esc(Array.isArray(f[3])?f[3][0]:f[3])}${Array.isArray(f[3])?secBtn(f):""}`}</div>`).join("")}`:""}<div class="row" style="margin-top:14px">${ses.fails.length?'<button class="go" id="rep" style="flex:1">Repetir las falladas</button>':""}<button id="fin" style="flex:1">Volver</button></div></div>`;
  const fl=ses.fails;if($("#rep"))$("#rep").onclick=()=>startSes(shuf(fl));$("#fin").onclick=()=>tab(curTab());refresh()}
 
 $("#hoyFail").onclick=()=>{const it=Q.filter(x=>weak(x[0]));startSes(shuf(it).slice(0,GOAL))};
-$("#hoyGo").onclick=()=>{const all=[...Q,...C],d=shuf(all.filter(x=>due(x[0]))).slice(0,GOAL),nw=shuf(all.filter(x=>!st[x[0]])).slice(0,Math.max(0,GOAL-d.length));startSes(shuf([...d,...nw]))};
+$("#hoyGo").onclick=()=>{const all=[...Q,...C],d=shuf([...all,...K].filter(x=>due(x[0]))).slice(0,GOAL),nw=shuf(all.filter(x=>!st[x[0]])).slice(0,Math.max(0,GOAL-d.length));startSes(shuf([...d,...nw]))};
 $("#tGo").onclick=()=>{let it=Q.filter(x=>(!sel.tT||x[1]===sel.tT)&&(sel.tO==="all"||(sel.tO==="ac")===isAc(x)));if(sel.tM==="new")it=it.filter(x=>!st[x[0]]);if(sel.tM==="bad")it=it.filter(x=>weak(x[0]));startSes(shuf(it).slice(0,sel.tN))};
-$("#cGo").onclick=()=>{if(sel.cM==="match"){const it=M.filter(x=>!sel.cT||x[1]===sel.cT);const d=it.filter(x=>due(x[0])||!st[x[0]]);startMatch(shuf(d.length?d:it).slice(0,5));return}
+$("#cGo").onclick=()=>{if(sel.cM==="cifra"){const it=K.filter(x=>!sel.cT||x[1]===sel.cT);const d=shuf(it.filter(x=>due(x[0]))),nw=shuf(it.filter(x=>!st[x[0]]));let L=[...d,...nw].slice(0,20);if(!L.length)L=shuf(it).slice(0,20);startSes(L);return}
+ if(sel.cM==="match"){const it=M.filter(x=>!sel.cT||x[1]===sel.cT);const d=it.filter(x=>due(x[0])||!st[x[0]]);startMatch(shuf(d.length?d:it).slice(0,5));return}
  const it=C.filter(x=>!sel.cT||x[1]===sel.cT);const d=it.filter(x=>due(x[0])||!st[x[0]]);startSes(shuf(d.length?d:it))};
 /* emparejar */
 let mt=null;
@@ -526,7 +672,7 @@ function submitExam(){clearInterval(tick);const e=exam;if(!e)return;const n=e.it
  <div class="kpis"><div><b>${a}</b><span>aciertos</span></div><div><b>${er}</b><span>errores (−${fmt(er*0.24)})</span></div><div><b>${n-a-er}</b><span>en blanco</span></div></div>
  ${dzN?`<div class="exp" style="margin:10px 0"><b>Tus dudas (${dzN}):</b> acertaste ${da}, fallaste ${de} y dejaste ${db} en blanco. Contestar las dudosas te ${dzPts>=0?"sumó":"restó"} ${fmt(Math.abs(dzPts))} puntos${n<100?" (sin escalar)":""}. ${dzN<5?"Aún son pocas para sacar conclusiones; sigue marcándolas en cada simulacro.":dzPts>=0?"Arriesgar en las dudosas te compensa: sigue haciéndolo.":"En las dudosas te está saliendo caro: contesta solo si puedes descartar una opción."}</div>`:""}
  <p class="lead" style="font-size:14px">${n<100?`Con ${n} preguntas, la nota se escala a 100 preguntas: 1,2 × (aciertos − errores/5) × 100/${n}.`:"1,2 × (aciertos − errores/5)."} Ojo a la estrategia: con 3 opciones y −1/5 por error, contestar al azar suma de media +0,24 puntos por pregunta, y más si descartas una opción. Dejar en blanco casi nunca compensa.</p>
- ${wrong.length?`<div class="label">Revisa (${wrong.length})</div>${wrong.map(x=>`<div class="fail"><b>${esc(x.q[2])}</b><br>${x.a===null?"En blanco":"Marcaste: "+esc(x.q[3][x.a])}<br>Correcta: ${esc(x.q[3][0])}<br><span style="color:var(--mute)">${esc(x.q[4])}</span></div>`).join("")}`:""}
+ ${wrong.length?`<div class="label">Revisa (${wrong.length})</div>${wrong.map(x=>`<div class="fail"><b>${esc(x.q[2])}</b><br>${x.a===null?"En blanco":"Marcaste: "+esc(x.q[3][x.a])}<br>Correcta: ${esc(x.q[3][0])}<br><span style="color:var(--mute)">${esc(x.q[4])}</span>${secBtn(x.q)}</div>`).join("")}`:""}
  <button class="go" id="fin" style="margin-top:14px">Volver</button></div>`;
  $("#fin").onclick=()=>tab("prog");exam=null;refresh()}
 
@@ -545,6 +691,10 @@ $("#rst").onclick=()=>$("#rstAsk").hidden=false;$("#rstN").onclick=()=>$("#rstAs
 $("#rstY").onclick=()=>{st={};log={};ex=[];persist();$("#rstAsk").hidden=true;refresh()};
 document.addEventListener("keydown",e=>{if(!ses&&!exam)return;if(e.key>="1"&&e.key<="3"){const o=[...document.querySelectorAll(".opt:not(:disabled)")];o[+e.key-1]?.click()}});
 
+$("#ovlX").onclick=closeSec;$("#ovl").addEventListener("click",e=>{if(e.target.id==="ovl")closeSec()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#ovl").hidden)closeSec()});
+if(HAS_TTS){$("#ttsPl").onclick=()=>{if(!TTS.on)return;if(TTS.paused){TTS.paused=false;wake(true);say()}else{TTS.paused=true;TTS.tok++;speechSynthesis.cancel();ttsBar()}};
+ $("#ttsN").onclick=()=>ttsJump("secN");$("#ttsB").onclick=()=>ttsJump("secP");$("#ttsX").onclick=stopTTS;
+ $("#ttsR").onclick=()=>{const R0=[1,1.15,1.3,1.5,0.9];TTS.rate=R0[(R0.indexOf(TTS.rate)+1)%R0.length]||1;try{localStorage.setItem("amaRate",TTS.rate)}catch(e){}if(TTS.on&&!TTS.paused){TTS.tok++;speechSynthesis.cancel();setTimeout(say,60)}else ttsBar()}}
 drawChips();refresh();connect();
 if(!inClaude&&"serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
 }
