@@ -30,6 +30,8 @@ button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Estudio AMA">
 <script src="data.js"></script>
+<script src="academia.js"></script>
+<script src="resumenes.js"></script>
 </head>
 <body>
 <style>
@@ -67,6 +69,7 @@ nav button[aria-selected=true]{opacity:1;border-bottom-color:var(--ochre)}
 </svg>
 <nav role="tablist"><div class="wrap">
 <button role="tab" data-v="hoy" aria-selected="true">Hoy</button>
+<button role="tab" data-v="tema" aria-selected="false">Temario</button>
 <button role="tab" data-v="test" aria-selected="false">Test</button>
 <button role="tab" data-v="sim" aria-selected="false">Simulacro</button>
 <button role="tab" data-v="tarj" aria-selected="false">Tarjetas</button>
@@ -128,11 +131,35 @@ main{padding:8px 0 48px}
 <p class="lead">Meta: 20 respuestas al día, unos 15 minutos. Lo que fallas vuelve mañana; lo que aciertas se espacia a 1, 2, 4, 8 y 16 días.</p>
 </section>
 
+<style>
+.rs{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px 18px;margin:8px 0 16px;border-top:6px solid var(--tc,var(--olive))}
+.rs h2{font-size:28px;margin:14px 0 4px}
+.rs h3{font-size:21px;margin:22px 0 6px;color:var(--tc,var(--olive));padding-bottom:4px;border-bottom:1px solid var(--line)}
+.rs h4{font:700 16px/1.3 Barlow,sans-serif;margin:14px 0 4px}
+.rs p{margin:6px 0}
+.rs ul{margin:4px 0 8px;padding-left:22px}.rs li{margin:3px 0}
+.rs ul ul{margin:2px 0}
+.rs .ojo{background:color-mix(in srgb,var(--ochre) 14%,var(--card));border-left:4px solid var(--ochre);border-radius:8px;padding:8px 12px;margin:10px 0;font-size:15px}
+.rs table{font-size:14px;margin:8px 0}.rs th,.rs td{text-align:left;white-space:normal;vertical-align:top}
+.rs .src{font-size:13px;color:var(--mute);margin-top:4px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.toc a{font-size:13px;color:var(--ink);background:var(--soft);border-radius:999px;padding:4px 10px;text-decoration:none}
+.tests{display:grid;gap:8px;margin:12px 0}
+.tests button{text-align:left;display:flex;justify-content:space-between;gap:10px}
+.tests small{color:var(--mute)}
+</style>
+<section class="panel" id="v-tema">
+<p class="lead">Resúmenes completos de cada tema, hechos a partir de las presentaciones, los tests de la academia y la normativa. Al final de cada tema tienes sus tests para hacerlos tal cual.</p>
+<div class="chips" id="rTema"></div>
+<div id="rBody"></div>
+</section>
+
 <section class="panel" id="v-test">
-<p class="lead">Preguntas de tres opciones, como en el examen, con la explicación de la respuesta correcta. Si aciertas por suerte, pulsa «Acerté, pero dudaba»: la pregunta vuelve mañana y entra en «Fallos y dudas».</p>
+<p class="lead">Preguntas de tres opciones, como en el examen (las de la academia traen cuatro), con la explicación de la respuesta correcta. Si aciertas por suerte, pulsa «Acerté, pero dudaba»: la pregunta vuelve mañana y entra en «Fallos y dudas».</p>
 <div class="label">Tema</div><div class="chips" id="tTema"></div>
 <div class="label">Número de preguntas</div><div class="chips" id="tNum"></div>
 <div class="label">Qué preguntas</div><div class="chips" id="tModo"></div>
+<div class="label">Origen</div><div class="chips" id="tOrig"></div>
 <button class="go" id="tGo">Empezar test</button>
 </section>
 
@@ -289,7 +316,7 @@ textarea{width:100%;font:14px/1.4 ui-monospace,monospace;border:1px solid var(--
 
 <script>
 {
-const INT=[0,1,2,4,8,16],DAY=864e5,GOAL=20,L="ABC";
+const INT=[0,1,2,4,8,16],DAY=864e5,GOAL=20,L="ABCD";
 const today=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY)};
 let st={},log={},ex=[],db=null,uid=null,saveT=null,saving=false,dirty=false;
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -318,6 +345,10 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const fmt=n=>n.toLocaleString("es-ES",{maximumFractionDigits:2});
 const syncMsg=t=>$("#sync").textContent=t;
 const TN=Object.keys(TEMAS).map(Number);
+/* Preguntas de la academia: [id, tema, enunciado, [a,b,c,d], explicación, índice de la correcta]. Se muestran en su orden original y la correcta pasa a la posición 0. */
+Q.forEach(q=>{if(typeof q[5]==="number"&&!q.fix){const c=q[5],o=q[3];{const [k,n]=q[0].split("_"),ts=(typeof TESTS!=="undefined"&&TESTS[k]);const src=`Pregunta ${n} del ${ts?ts[1]:"test de la academia"}.`;q[4]=q[4]?q[4]+" · "+src:src}q.fix=o.map((_,i)=>i===c?0:i<c?i+1:i);q[3]=[o[c],...o.filter((_,i)=>i!==c)]}});
+const isAc=x=>x[0].startsWith("ac");
+const optOrder=q=>q.fix?q.fix.slice():shuf(q[3].map((_,k)=>k));
 try{document.getElementById('subT').textContent=`Agente de Medio Ambiente · Junta de Andalucía · temas ${Math.min(...TN)} a ${Math.max(...TN)}`}catch(e){}
 
 try{const r=JSON.parse(localStorage.getItem("amaStudy2")||"null")||{items:JSON.parse(localStorage.getItem("amaStudy")||"{}")};st=r.items||{};log=r.log||{};ex=r.ex||[]}catch(e){}
@@ -374,17 +405,32 @@ function refresh(){
 }
 
 /* chips */
-const sel={tT:0,tN:10,tM:"all",cT:0,cM:"card",sN:30};
+const sel={tT:0,tN:10,tM:"all",tO:"all",cT:0,cM:"card",sN:30,rT:1};
 let simT=new Set(TN);try{const v=JSON.parse(localStorage.getItem("amaSimTemas")||"null");if(Array.isArray(v)&&v.length)simT=new Set(v.filter(n=>TN.includes(n)))}catch(e){}
 const simPool=()=>Q.filter(x=>simT.has(x[1]));
 const temaOpts=[[0,"Todos"],...TN.map(n=>[n,"Tema "+n])];
 function chips(el,key,opts){$(el).innerHTML=opts.map(([v,l])=>`<button class="chip" data-k="${key}" data-v="${v}" aria-pressed="${sel[key]==v}">${esc(l)}</button>`).join("")}
-function drawChips(){chips("#tTema","tT",temaOpts);chips("#tNum","tN",[[10,"10"],[20,"20"],[999,"Todas"]]);chips("#tModo","tM",[["all","Todas"],["new","Sin ver"],["bad","Fallos y dudas"]]);chips("#cTema","cT",temaOpts);chips("#cModo","cM",[["card","Tarjetas"],["match","Emparejar"]]);
+function drawChips(){chips("#tTema","tT",temaOpts);chips("#tNum","tN",[[10,"10"],[20,"20"],[999,"Todas"]]);chips("#tModo","tM",[["all","Todas"],["new","Sin ver"],["bad","Fallos y dudas"]]);chips("#tOrig","tO",[["all","Todas"],["ac","Tests de la academia"],["own","Propias"]]);chips("#rTema","rT",TN.map(n=>[n,"Tema "+n]));chips("#cTema","cT",temaOpts);chips("#cModo","cM",[["card","Tarjetas"],["match","Emparejar"]]);
  {const nC=C.filter(x=>!sel.cT||x[1]===sel.cT).length,nM=M.filter(x=>!sel.cT||x[1]===sel.cT).length;$("#cInfo").textContent=sel.cM==="card"?`${nC} tarjetas con esquema visual. Gira la tarjeta y desliza: → lo sabías, ← no.`:`${nM} juegos: une cada elemento con su pareja lo más rápido que puedas. Sin errores cuenta como sabido.`;$("#cGo").textContent=sel.cM==="card"?"Repasar tarjetas":"Jugar a emparejar"}
  $("#sTemas").innerHTML=TN.map(n=>`<button class="chip st" data-t="${n}" aria-pressed="${simT.has(n)}">Tema ${n}</button>`).join("");
  const P=simPool();chips("#sNum","sN",[[30,"30"],[50,"50"],[100,"100 (examen)"],[999,`Todas (${P.length})`]]);const n=Math.min(sel.sN,P.length);
- $("#simInfo").textContent=P.length?`${n} preguntas de ${simT.size===TN.length?"todos los temas":"los temas "+[...simT].sort((a,b)=>a-b).join(", ")} · ${Math.round(n*1.2)} minutos (1,2 min por pregunta, como en el examen).`:"Elige al menos un tema.";$("#sGo").disabled=!P.length}
+ drawTema();$("#simInfo").textContent=P.length?`${n} preguntas de ${simT.size===TN.length?"todos los temas":"los temas "+[...simT].sort((a,b)=>a-b).join(", ")} · ${Math.round(n*1.2)} minutos (1,2 min por pregunta, como en el examen).`:"Elige al menos un tema.";$("#sGo").disabled=!P.length}
 document.addEventListener("click",e=>{const t=e.target.closest(".chip.st");if(t){const n=+t.dataset.t;simT.has(n)?simT.delete(n):simT.add(n);try{localStorage.setItem("amaSimTemas",JSON.stringify([...simT]))}catch(_){}drawChips();return}const b=e.target.closest(".chip");if(b){const k=b.dataset.k,v=b.dataset.v;sel[k]=isNaN(v)?v:+v;drawChips()}});
+
+/* temario */
+const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>");
+function md(src){let h="",lv=0,tb=null;const close=to=>{while(lv>to){h+="</ul>";lv--}};const flushT=()=>{if(tb){h+=`<div class="scroll"><table>${tb.map((r,i)=>`<tr>${r.map(c=>i?`<td>${inl(c)}</td>`:`<th>${inl(c)}</th>`).join("")}</tr>`).join("")}</table></div>`;tb=null}};
+ for(const raw of src.split("\n")){const l=raw.replace(/\s+$/,"");if(!l.trim()){close(0);flushT();continue}
+  const m=l.match(/^(\s*)- (.*)/);if(m){flushT();const d=Math.floor(m[1].length/2)+1;while(lv<d){h+="<ul>";lv++}close(d);h+=`<li>${inl(m[2])}</li>`;continue}
+  close(0);if(l.startsWith("|")){const cells=l.slice(1,-1).split("|").map(c=>c.trim());if(cells.every(c=>/^-+$/.test(c)))continue;(tb=tb||[]).push(cells);continue}flushT();
+  if(l.startsWith("### "))h+=`<h4>${inl(l.slice(4))}</h4>`;else if(l.startsWith("## "))h+=`<h3 id="r${sel.rT}-${h.length}">${inl(l.slice(3))}</h3>`;else if(l.startsWith("> "))h+=`<div class="ojo">${inl(l.slice(2))}</div>`;else h+=`<p>${inl(l)}</p>`}
+ close(0);flushT();return h}
+let rDrawn=null;
+function drawTema(){const t=sel.rT;if(rDrawn===t||!$("#rBody"))return;rDrawn=t;const r=(typeof R!=="undefined"&&R[t])||"Resumen en preparación.";
+ const body=md(r);const toc=[...body.matchAll(/<h3 id="([^"]+)">(.*?)<\/h3>/g)].map(m=>`<a href="#${m[1]}">${m[2].replace(/<[^>]+>/g,"")}</a>`).join("");
+ const ts=Object.entries(typeof TESTS!=="undefined"?TESTS:{}).filter(([k,v])=>v[0]===t).map(([k,v])=>{const n=Q.filter(q=>q[0].startsWith(k+"_")).length;return `<button data-ts="${k}"><span>${esc(v[1])}</span><small>${n} preguntas</small></button>`}).join("");
+ $("#rBody").innerHTML=`<article class="rs" style="--tc:${thC(t)}">${tTag(t,"resumen")}<h2>${esc(TEMAS[t])}</h2><nav class="toc" aria-label="Apartados">${toc}</nav>${body}${ts?`<h3>Tests de la academia</h3><p>Hazlos en orden, como en clase. Cuentan para tu repaso espaciado.</p><div class="tests">${ts}</div>`:""}</article>`;
+ $("#rBody").querySelectorAll("[data-ts]").forEach(b=>b.onclick=()=>startSes(Q.filter(q=>q[0].startsWith(b.dataset.ts+"_"))))}
 
 /* tabs */
 function tab(v){endSes();document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x.dataset.v===v));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="v-"+v));refresh()}
@@ -400,7 +446,7 @@ $("#quit").onclick=()=>tab(curTab());
 function show(){const it=ses.items[ses.i],n=ses.items.length;
  $("#pb").style.width=(ses.i*100/n)+"%";$("#pTxt").textContent=`${ses.i+1} de ${n}`;
  const isQ=Array.isArray(it[3]),tag=tTag(it[1],isQ?"test":"tarjeta");
- if(isQ){const ops=shuf(it[3].map((t,k)=>({t,k})));
+ if(isQ){const ops=optOrder(it).map(k=>({t:it[3][k],k}));
   $("#stage").innerHTML=`<div class="q">${tag}<h3>${esc(it[2])}</h3><div class="opts">${ops.map((o,j)=>`<button class="opt" data-k="${o.k}"><b>${L[j]}</b><span>${esc(o.t)}</span></button>`).join("")}</div><div id="fb"></div></div>`;
   $("#stage").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=b.dataset.k==="0";
    $("#stage").querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.k==="0")x.classList.add("ok")});if(!ok)b.classList.add("ko");
@@ -430,7 +476,7 @@ function next(){ses.i++;if(ses.i<ses.items.length){show();return}
 
 $("#hoyFail").onclick=()=>{const it=Q.filter(x=>weak(x[0]));startSes(shuf(it).slice(0,GOAL))};
 $("#hoyGo").onclick=()=>{const all=[...Q,...C],d=shuf(all.filter(x=>due(x[0]))).slice(0,GOAL),nw=shuf(all.filter(x=>!st[x[0]])).slice(0,Math.max(0,GOAL-d.length));startSes(shuf([...d,...nw]))};
-$("#tGo").onclick=()=>{let it=Q.filter(x=>!sel.tT||x[1]===sel.tT);if(sel.tM==="new")it=it.filter(x=>!st[x[0]]);if(sel.tM==="bad")it=it.filter(x=>weak(x[0]));startSes(shuf(it).slice(0,sel.tN))};
+$("#tGo").onclick=()=>{let it=Q.filter(x=>(!sel.tT||x[1]===sel.tT)&&(sel.tO==="all"||(sel.tO==="ac")===isAc(x)));if(sel.tM==="new")it=it.filter(x=>!st[x[0]]);if(sel.tM==="bad")it=it.filter(x=>weak(x[0]));startSes(shuf(it).slice(0,sel.tN))};
 $("#cGo").onclick=()=>{if(sel.cM==="match"){const it=M.filter(x=>!sel.cT||x[1]===sel.cT);const d=it.filter(x=>due(x[0])||!st[x[0]]);startMatch(shuf(d.length?d:it).slice(0,5));return}
  const it=C.filter(x=>!sel.cT||x[1]===sel.cT);const d=it.filter(x=>due(x[0])||!st[x[0]]);startSes(shuf(d.length?d:it))};
 /* emparejar */
@@ -453,7 +499,7 @@ function nextMatch(){mt.i++;if(mt.i<mt.sets.length){showMatch();return}
 
 /* simulacro */
 $("#sGo").onclick=()=>{const P=simPool();const n=Math.min(sel.sN,P.length);if(!n)return;
- exam={items:shuf(P).slice(0,n).map(q=>({q,o:shuf([0,1,2]),a:null,dz:false})),i:0,end:Date.now()+n*72e3};ses=null;openSes();
+ exam={items:shuf(P).slice(0,n).map(q=>({q,o:optOrder(q),a:null,dz:false})),i:0,end:Date.now()+n*72e3};ses=null;openSes();
  clearInterval(tick);tick=setInterval(()=>{const r=exam&&exam.end-Date.now();if(!exam)return clearInterval(tick);if(r<=0){submitExam();return}clock(r)},1000);clock(n*72e3);showEx()};
 function clock(r){const m=Math.floor(r/6e4),s=Math.floor(r%6e4/1e3);$("#tmr").textContent=`${m}:${String(s).padStart(2,"0")}`;$("#tmr").classList.toggle("low",r<3e5)}
 function showEx(){const e=exam,it=e.items[e.i],n=e.items.length,ans=e.items.filter(x=>x.a!==null).length;
