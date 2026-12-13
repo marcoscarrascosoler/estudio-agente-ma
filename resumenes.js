@@ -361,6 +361,7 @@ R[4]=`## 1. Marco competencial y normativa
 - **Procedimiento**: lo inicia la **Comisión Estatal** (a iniciativa de las CC. AA. o de oficio); cualquier ciudadano puede solicitarlo (la DG resuelve en **6 meses**, silencio **desestimatorio**); se aprueba por **orden ministerial**. Las especies protegidas por la UE o convenios se incluyen de oficio.
 - **Evaluación periódica**: Listado **cada 6 años**; Catálogo: **Vulnerables cada 6 años y En peligro cada 3**.
 - Cifras actuales: **LESRPE 1.021 taxones**; **CEEA 355** (214 EN + 141 VU).
+- **Comité científico** del RD 139/2011: **19 miembros** + **11** para la RAMPE; mandato de **2 años** prorrogables.
 ### Andalucía
 - **Listado Andaluz (LAESRPE)**: creado por el **Decreto 23/2012** (art. 39), en su **Anexo X**; incluye el Catálogo Andaluz.
 - **Catálogo Andaluz de Especies Amenazadas (CAEA)**: creado por la **Ley 8/2003** (art. 25); hoy con **En peligro de extinción** y **Vulnerable** (las antiguas categorías extinto, sensible a la alteración del hábitat y de interés especial desaparecieron).
@@ -375,10 +376,13 @@ R[4]=`## 1. Marco competencial y normativa
 | NT / LC | Casi amenazado / Preocupación menor |
 | DD / NE | Datos insuficientes / No evaluado |
 
+- UICN: **9 categorías**; la **Lista Roja** se fundó en **1964**. El **ibis eremita** figura como **EN**.
+
 ### Cambios recientes
-- **Lobo**: Berna del Apéndice II al **III** (2024-2025); Directiva (UE) 2025/1237 del Anexo IV al **V**; **Ley 1/2025**: fuera del LESRPE **al norte del Duero**.
-- **Orden TED/452/2025**: nuevas EN en Andalucía (*Gadoria falukei*, *Gyrocaryum oppositiflorum*, *Linderiella baetica*); al CEEEI: avispón oriental, polilla del boj, pleco, *Mauremys* (salvo *M. leprosa*) y *Pseudemys*.
-- **Orden TED/1096/2026**: LESRPE *Narcissus calcicola* y *Pyramidula tetragona*; VU *Meligramma cingulata* e *Hippocampus guttulatus*; nuevas exóticas vegetales (*Axonopus fissifolius*, *Hydrocharis*, *Paspalum notatum*, *P. vaginatum*, *Stenotaphrum secundatum*).
+- **Lobo**: Berna del Apéndice II al **III** (2024-2025); Directiva (UE) 2025/1237 del Anexo IV al **V**; **Ley 1/2025**: fuera del LESRPE **al norte del Duero** (DF 19.ª) y autorizaciones por la eficiencia del sistema productivo (DA 8.ª).
+- **Orden TED/452/2025**: nuevas EN en Andalucía (*Gadoria falukei*, *Gyrocaryum oppositiflorum*, *Linderiella baetica*); al CEEEI: avispón oriental, polilla del boj, pleco, *Mauremys* (salvo *M. leprosa*) y *Pseudemys*; sale del LESRPE *Halophiloscia canariensis*; el **desmán** pasa a EN en todas sus poblaciones.
+- **Orden TED/1096/2026**: LESRPE *Narcissus calcicola* y *Pyramidula tetragona*; VU *Meligramma cingulata* e *Hippocampus guttulatus*; nuevas exóticas vegetales (*Axonopus fissifolius*, *Hydrocharis*, *Paspalum notatum*, *P. vaginatum*, *Stenotaphrum secundatum*); el **cerdo vietnamita** pasa a «*Sus scrofa* var. *domestica*» (híbridos y minipigs; no se aplica a las explotaciones agrarias).
+- **Erratas de la academia**: los **pinsapares (HIC 9520) no son prioritarios**; HIC 5220* es el de *Zizyphus*; *Seseli intricatum* = **comino de Gádor**.
 
 ## 5. Planes de recuperación y conservación
 | Ley 42/2007 (art. 59) | Ley 8/2003 (art. 27), régimen original |
@@ -401,6 +405,8 @@ R[4]=`## 1. Marco competencial y normativa
 | **Medio marino** | ***Patella ferruginea*** (EN, sustratos rocosos mesolitorales), ***Pinna nobilis*** (EN), coral naranja y *Charonia lampas* (VU) |
 - Otros programas: lobo, camaleón, caracoles, anfibios y reptiles, topillo de cabrera, águila perdicera, invertebrados, tortuga boba, setas y trufas (CUSSTA), conejo; **reintroducción del ibis eremita** (desde 2003; colonias en La Barca de Vejer, San Ambrosio y Castilnovo).
 
+> Ojo: desde el **Decreto-ley 2/2026** (art. 44.3 del Decreto 23/2012), la persona titular de la Dirección General **designa a una persona empleada pública** de la Consejería para **coordinar cada plan**.
+
 ## 6. Conservación ex situ: la red andaluza
 - **Ley 42/2007**: programas de cría y propagación fuera del hábitat (prioridad: endémicas o catalogadas en peligro) y **Red de Bancos de Material Biológico y Genético** (impulso de la Comisión Estatal; Inventario Español de Bancos).
 - **Ley 8/2003**: **Red de Centros de Conservación, Recuperación y Reintroducción** (la desarrolla el Decreto 23/2012) y **colecciones científicas** (Registro Andaluz de Colecciones Científicas; inspección con aviso de **1 mes**).
@@ -414,7 +420,7 @@ R[4]=`## 1. Marco competencial y normativa
 | **CREA** (red de 2001) | 8 centros: Las Almohallas (Almería), Dunas de San Antón (Cádiz), Los Villares (Córdoba), El Blanqueo (Granada), Marismas del Odiel (Huelva, también CEGMA), Quiebrajano (Jaén), El Boticario (Málaga), San Jerónimo (Sevilla). Más ingresos: aves y meses de verano |
 | **CEGMA** | **2**: Estrecho (2009) y Odiel (2012); varamientos y necropsias |
 | **RACAC** (2002) | 23 comederos de aves carroñeras |
-| Cría en cautividad | **Guadalentín** (quebrantahuesos) · **La Olivilla** y El Acebuche (lince) · Los Villares (fartet, salinete, fraile, jarabugo) · La Ermita y Río Borosa (trucha y cangrejo autóctono) · **Zoobotánico de Jerez** (focha, ibis eremita, cerceta, alimoche, torillo) · Cañada de los Pájaros (cerceta y focha) |
+| Cría en cautividad | **Guadalentín** (quebrantahuesos) · **La Olivilla** y El Acebuche (lince) · Los Villares (fartet, salinete, fraile, jarabugo) · La Ermita y Río Borosa (trucha y cangrejo autóctono) · **Zoobotánico de Jerez** (focha, ibis eremita, cerceta, alimoche, torillo: programa ex situ desde 2026 con 18 ejemplares de Marruecos) · Cañada de los Pájaros (cerceta y focha) |
 
 ## 7. Hábitat, aprovechamiento y otras figuras andaluzas
 - **Conservación del hábitat (arts. 18 y 22 Ley 8/2003)**: corredores ecológicos, elementos del paisaje, medio acuático (regenerar riberas, escalas para peces, caudales ecológicos, rejillas en derivaciones). **Catálogo Andaluz de Árboles y Arboledas Singulares** (creado por la **Ley 8/2003**; inclusión por orden; solicitud ciudadana Anexo IX, 6 meses, estimatorio) e **Inventario de Corredores Ecológicos Prioritarios** (art. 48 Decreto 23/2012).
