@@ -302,86 +302,173 @@ R[3]=`## 1. Política medioambiental de la Unión Europea
 > Ojo: **PMA**: acuerdo del Consejo de Gobierno. **PAAC**: decreto. **EMMA**: acuerdo, previo informe favorable del Consejo Asesor.
 `;
 
-R[4]=`## 1. Marco competencial y normativa básica
-- **Art. 149.1.23.ª CE**: legislación básica del Estado; **art. 57.1 del Estatuto**: competencia exclusiva de Andalucía sobre **fauna y flora silvestres**, espacios protegidos y hábitats.
-- **Normas estatales clave**: **Ley 42/2007, del Patrimonio Natural y de la Biodiversidad** (modificada por la Ley 33/2015 y la Ley 7/2018) · RD 1424/2008 (Comisión Estatal) · RD 948/2009 (Consejo Estatal) · RD 556/2011 (Inventario) · **RD 1057/2022** (Plan Estratégico Estatal del Patrimonio Natural y la Biodiversidad a 2030) · **RD 139/2011** (LESRPE y CEEA) · **RD 630/2013** (Catálogo de Especies Exóticas Invasoras) · RD 570/2020 (importación de especies alóctonas).
-- **Normas andaluzas**: **Ley 8/2003, de la flora y la fauna silvestres** · **Decreto 23/2012**, que regula la conservación y el uso sostenible de la flora y la fauna silvestres y sus hábitats.
+R[4]=`## 1. Marco competencial y normativa
+- **Art. 149.1.23.ª CE**: legislación básica del Estado (normas adicionales de protección para las CC. AA.) · **art. 45.2 CE**: utilización racional de los recursos.
+- **Estatuto, art. 57.1**: competencia **exclusiva** de Andalucía en **fauna y flora silvestres** y espacios protegidos, sin perjuicio del 149.1.23.ª · **art. 195** (biodiversidad y paisaje) · **art. 205** (protección de los animales, en particular de las especies **en peligro de extinción**, por ley del Parlamento) · **RD 1096/1984** (traspaso de conservación de la naturaleza).
+### Normativa estatal
+- **Ley 42/2007, de 13 de diciembre, del Patrimonio Natural y de la Biodiversidad** (modificada por la Ley 33/2015 y la Ley 7/2018): legislación básica; **83 artículos, 7 títulos y 8 anexos**; transpone las Directivas Hábitats (92/43/CEE) y Aves (2009/147/CE).
+- **RD 139/2011**: Listado de Especies Silvestres en Régimen de Protección Especial (**LESRPE**) y Catálogo Español de Especies Amenazadas (**CEEA**), con sus sucesivas órdenes de modificación.
+- **RD 630/2013**: Catálogo Español de Especies Exóticas Invasoras (**CEEEI**) · **RD 570/2020**: importación de especies alóctonas.
+- **RD 1424/2008** (Comisión Estatal) · **RD 948/2009** (Consejo Estatal) · **RD 556/2011** (Inventario) · **RD 1057/2022** (Plan Estratégico a 2030) · **RD 1432/2008** (avifauna y líneas eléctricas).
+- **Resolución de 1/08/2018**: Listado de especies **extinguidas** en todo el medio natural español (esturión, foca monje, lamprea de río…). **Orden TEC/1078/2018**: especies en **situación crítica**.
+### Normativa andaluza
+- **Ley 8/2003, de 28 de octubre, de la flora y la fauna silvestres**: **86 artículos, 5 títulos y 3 anexos** (I medios de captura prohibidos · II Catálogo Andaluz, hoy en el Anexo X del Decreto 23/2012 · III especies cazables y pescables). Excluye los animales domésticos y los de experimentación y actividades laborales, agrícolas y ganaderas.
+- **Decreto 23/2012, de 14 de febrero**: desarrolla la conservación y el uso sostenible de la flora y la fauna silvestres y sus hábitats; **60 artículos, 7 capítulos y 11 anexos**. Establece un régimen general de protección para **todas** las especies de hongos, flora y fauna silvestres y uno especial para las amenazadas.
+- **Decreto 178/2006** y **Orden de 4 de junio de 2009** (avifauna y tendidos) · Acuerdos de 2011, 2012 y 2017 (planes de recuperación y conservación) · Decreto 4/1986 (especies protegidas, derogado salvo los arts. 10 y 11).
+> Ojo: la **Ley 3/2026, de Montes de Andalucía**, deroga el art. 64 de la Ley 8/2003 y el **Decreto 530/2004** (Consejo Andaluz de Biodiversidad). El **CAB sigue funcionando** (comités de caza, pesca, flora y fauna, forestal y geodiversidad) hasta que se constituya el **Consejo Andaluz de Política Forestal y Biodiversidad**.
 
 ## 2. La Ley 42/2007
-### Principios e instrumentos
-- Principios: mantenimiento de los procesos ecológicos esenciales, conservación de la biodiversidad y la geodiversidad, utilización ordenada de los recursos, **precaución**, prevalencia de la protección ambiental sobre la ordenación territorial y urbanística, **«quien contamina paga»** y participación.
-- **Inventario Español del Patrimonio Natural y de la Biodiversidad** (RD 556/2011): conocimiento y seguimiento del estado de conservación.
-- **Plan Estratégico Estatal** (RD 1057/2022): metas y acciones hasta 2030.
-- **Planes de Ordenación de los Recursos Naturales (PORN)**: instrumento de planificación de los recursos; prevalecen sobre el planeamiento.
-
+### Título preliminar
+- **Objeto (art. 1)**: el régimen jurídico **básico** de la conservación, uso sostenible, mejora y restauración del patrimonio natural y de la biodiversidad.
+- **Principios (art. 2)**: mantenimiento de los procesos ecológicos y sistemas vitales; conservación y restauración de la biodiversidad y geodiversidad; uso ordenado de los recursos; **prevalencia de la protección ambiental sobre la ordenación territorial y urbanística**; **precaución**; integración de la biodiversidad en las políticas sectoriales y reparto justo de los beneficios de los recursos genéticos; prevención del cambio climático; participación.
+- **Definiciones (art. 3)** que caen: **custodia del territorio** (técnicas que implican a propietarios y usuarios en la conservación) · **entidad de custodia** (organización pública o privada sin ánimo de lucro) · **especie exótica invasora** (se introduce o establece en un ecosistema y es agente de cambio y amenaza para la diversidad nativa, por su comportamiento invasor o por contaminación genética) · **especie naturalizada** (exótica establecida de forma permanente, introducida legalmente antes de la ley, sin efectos significativos y con especial interés social o económico) · **medidas compensatorias** (incluidas en un plan o proyecto para compensar su impacto) · **recursos naturales** (paisaje, geodiversidad, biodiversidad, atmósfera, agua…) · **introducción** (art. 22 bis: movimiento humano, voluntario o accidental, de una especie fuera de su área natural).
+- **Art. 4**: las actividades para los fines de la ley **podrán** declararse de **utilidad pública o interés social**, también a efectos expropiatorios.
+- **Art. 5**: los poderes públicos deben conocer el estado del patrimonio natural, integrarlo en las políticas sectoriales, eliminar incentivos contrarios a su conservación y fomentar la educación y la participación.
+- **Art. 6 (competencias)**: el **Estado** en el medio marino cuando no haya continuidad ecológica con el espacio terrestre protegido, en la zona económica exclusiva, la plataforma continental y los estrechos; las **CC. AA.**, en especies (**salvo las altamente migratorias**), espacios y hábitats del medio marino **con continuidad ecológica** con el espacio natural terrestre protegido.
 ### Órganos de cooperación y participación
-- **Comisión Estatal para el Patrimonio Natural y la Biodiversidad** (RD 1424/2008): cooperación entre el Estado y las CC. AA., con comités especializados. El **RD 105/2025** crea el **Comité de Lucha contra la Desertificación** (cooperación contra la desertificación y la degradación de las tierras; se suman 3 representantes del MITERD, 3 del MAPA y 1 del Ministerio de Vivienda).
-- **Consejo Estatal para el Patrimonio Natural y la Biodiversidad** (RD 948/2009): participación social.
+| | **Comisión Estatal** (art. 7) | **Consejo Estatal** (art. 8) |
+|---|---|---|
+| Naturaleza | Órgano **consultivo y de cooperación** AGE-CC. AA. | Órgano de **participación pública** (AGE, organizaciones profesionales, científicas, ecologistas, sindicales, empresariales y **entidades locales**) |
+| Norma | **RD 1424/2008** | **RD 948/2009** |
+| Funciones clave | Impulsa la cooperación, informa normas y planes, **conoce el informe anual**, examina las propuestas de sus comités, propone estrategias de especies amenazadas, informa el Plan Estratégico, propone Listados y Catálogos | **Informa** normas y planes estatales, el **Plan Estratégico** y la declaración de ENP estatales; conoce el informe anual; asesora a las administraciones |
+- Comités especializados de la Comisión Estatal: Espacios Naturales Protegidos · **Humedales** · Flora y Fauna Silvestres · Forestal Español · Recursos genéticos forestales · Lucha contra incendios · Inventario · Acceso a recursos genéticos y conocimientos tradicionales · **Lucha contra la Desertificación** (RD 105/2025) · Vías Pecuarias. Cada comité: un representante de cada comunidad, uno del MITERD y lo preside la DG de Biodiversidad. La Comisión se reúne al menos **una vez al año**.
 
-### Anexos de la Ley 42/2007
-| Anexo | Contenido |
+### Título I: instrumentos de conocimiento y planificación
+- **Inventario Español del Patrimonio Natural y de la Biodiversidad (IEPNB)**, **RD 556/2011**: distribución, abundancia y estado de conservación; tres herramientas: **componentes** (inventarios, catálogos y registros, entre ellos el Inventario Español de Zonas Húmedas), **sistema de indicadores** (aprobados por real decreto) e **informes anuales**, más un informe **cada 6 años** sobre su estado y evolución. Datos en el **Banco de Datos de la Naturaleza**.
+- **Plan Estratégico Estatal**: objetivos, acciones y criterios; elaboración del Ministerio con las CC. AA.; **aprobado por real decreto**; vigencia no superior a 10 años. Actual: **RD 1057/2022**, de 2022 a 2030.
+- **Estrategia Estatal de Infraestructura Verde y de la Conectividad y Restauración Ecológicas**: la elabora el Ministerio con las CC. AA.; aprobada por **Orden PCM/735/2021**; las CC. AA. desarrollan la suya en **máx. 3 años** (Andalucía: Plan Director para la Mejora de la Conectividad Ecológica, 2018).
+- **PORN**: instrumento específico para delimitar, tipificar e integrar en red los sistemas del patrimonio natural de un ámbito espacial; **prevalecen** sobre la ordenación territorial y urbanística. En Andalucía se aprueban por **decreto del Consejo de Gobierno**. Iniciado su procedimiento, no se autorizan transformaciones sin **informe favorable** (máx. **90 días**).
+- Títulos de la ley: II espacios protegidos (tema 16) · **III conservación de la biodiversidad** (in situ, ex situ, EEI, caza y pesca) · IV uso sostenible · V fomento · **VI infracciones y sanciones**.
+
+## 3. Régimen de protección de las especies
+### Régimen general (todas las especies silvestres)
+- **Ley 42/2007 (art. 54)**: queda prohibido dar muerte, dañar, molestar o inquietar intencionadamente a los animales silvestres, incluida su retención y captura en vivo, destruir o dañar sus nidos, crías o huevos (**también vacíos**), y su posesión, transporte, tráfico y comercio (**incluido el comercio exterior**). Prohibida la importación de especies alóctonas susceptibles de competir con las autóctonas y la suelta no autorizada de ejemplares alóctonos o domésticos.
+- **Ley 8/2003 (art. 7)**: prohibiciones sobre **todas las especies silvestres**: muerte, captura, persecución o molestia (especialmente en reproducción, cría, hibernación y migración); destrucción de nidos y huevos; destrucción de flora; **posesión, naturalización, transporte, venta y comercio**; liberar especies alóctonas, híbridas o transgénicas. Cualquier **agente de la autoridad** podrá ordenar el **cese** de actividades no autorizadas que infrinjan **gravemente** el art. 7, comunicándolo a la Consejería para iniciar el expediente.
+### Excepciones (art. 61 Ley 42/2007 y art. 9 Ley 8/2003)
+- Requieren **autorización** previa, que no haya **otra solución satisfactoria** y que no perjudique el estado de conservación. Motivos: salud y seguridad de las personas · daños a otras especies · **perjuicios importantes** a cultivos, ganado, bosques, pesca o calidad de las aguas · razones imperiosas de interés público (no aplicable a aves) · **investigación, educación, repoblación o reintroducción** y cría en cautividad para esos fines · **seguridad aérea** · captura o explotación prudente de especies **no** incluidas en el LESRPE, en pequeñas cantidades y de forma controlada.
+- **Autorizaciones excepcionales (Decreto 23/2012)**: plazo de **2 meses** (3 en la Ley 8/2003), **silencio desestimatorio**, Anexos III y IV. Resuelve la **Delegación Territorial**, salvo especies **catalogadas** o actuaciones en **más de una provincia**, que resuelve la **DG**. Deben comunicarse al Ministerio y a la Comisión Europea.
+- **Anillamiento científico (art. 20)**: **carnet de anillador** (lo expide la Consejería; válido solo en Andalucía; personal) y, además, **autorización** para especies amenazadas (EN, VU), colonias en reproducción y **pollos** de determinadas especies (martín pescador, **abejaruco**, vencejo cafre, avión zapador, golondrina dáurica…).
+- **Fotografía y filmación (art. 21)**: autorización para especies amenazadas de aves y mamíferos en reproducción y para **puestos fijos de más de una jornada**.
+- **Captura de fringílidas** (jilguero, verderón, pardillo): **prohibida desde 2018**.
+- **Tenencia de fauna autóctona**: prohibida con carácter general; los ejemplares legales necesitan **documentación** de su adquisición y **marca indeleble** (microchip o anilla). Especies amenazadas: autorización, comunicar adquisiciones y bajas en **1 mes** y **Registro de especies amenazadas en cautividad**. Cría en cautividad: autorización (Anexo VII, 2 meses, silencio estimatorio); no la necesitan los paseriformes no catalogados con anillas homologadas.
+- **Naturalización (taxidermia)**: comunicación a la Consejería en **1 mes** para ejemplares autóctonos de propiedad particular; no requieren nada las especies alóctonas con documentación ni las piezas de caza.
+- **Daños a la agricultura o la ganadería**: prácticas disuasorias o autorización excepcional; los daños por **lince** los puede indemnizar la Consejería (comunicar a la DT en **1 mes**).
+
+## 4. Listados y Catálogos
+### Estatal
+- **LESRPE (art. 56)**: especies merecedoras de atención por su valor científico, ecológico o cultural, singularidad, rareza o grado de amenaza, y las protegidas en las Directivas y convenios. Carácter administrativo y ámbito estatal; las CC. AA. pueden tener los suyos.
+- **CEEA (art. 58)**, **dentro** del Listado: **En peligro de extinción** (supervivencia poco probable si siguen los factores causales) y **Vulnerable** (riesgo de pasar a la anterior en un futuro inmediato).
+- **Procedimiento**: lo inicia la **Comisión Estatal** (a iniciativa de las CC. AA. o de oficio); cualquier ciudadano puede solicitarlo (la DG resuelve en **6 meses**, silencio **desestimatorio**); se aprueba por **orden ministerial**. Las especies protegidas por la UE o convenios se incluyen de oficio.
+- **Evaluación periódica**: Listado **cada 6 años**; Catálogo: **Vulnerables cada 6 años y En peligro cada 3**.
+- Cifras actuales: **LESRPE 1.021 taxones**; **CEEA 355** (214 EN + 141 VU).
+### Andalucía
+- **Listado Andaluz (LAESRPE)**: creado por el **Decreto 23/2012** (art. 39), en su **Anexo X**; incluye el Catálogo Andaluz.
+- **Catálogo Andaluz de Especies Amenazadas (CAEA)**: creado por la **Ley 8/2003** (art. 25); hoy con **En peligro de extinción** y **Vulnerable** (las antiguas categorías extinto, sensible a la alteración del hábitat y de interés especial desaparecieron).
+- **Procedimiento**: inicia la Consejería (de oficio o a propuesta del comité del CAB); cualquier ciudadano puede pedirlo (Anexo IX; **6 meses**, silencio **estimatorio**); memoria técnica, informe del CAB y **orden de la persona titular de la Consejería** (BOJA).
+### Otros listados
+- **Situación crítica** (art. 60): riesgo inminente de extinción; la declara el Ministerio, previo informe de la Conferencia Sectorial; las obras para recuperarlas son de **interés general** y urgentes. **Orden TEC/1078/2018**: jara de Cartagena, alcaudón chico, margaritona, **cerceta pardilla**, visón europeo, **nacra** y urogallo cantábrico (en Andalucía, la cerceta y la nacra). **Orden TED/452/2025**: **focha moruna** (presente en Andalucía) y desmán ibérico.
+- **Especies extinguidas** (art. 55): su reintroducción requiere proyecto, autorización y **informe favorable de la Comisión Estatal** si pueden extenderse a otras CC. AA. (si no, comunicación).
+| UICN (Listas y Libros Rojos: científicos, **sin valor jurídico**) | Significado |
 |---|---|
-| I | **Hábitats** naturales de interés comunitario (para designar ZEC) |
-| II | **Especies** de interés comunitario que requieren ZEC |
-| III | Criterios para seleccionar LIC/ZEC |
-| IV | **Aves** objeto de medidas especiales de conservación del hábitat (ZEPA) |
-| V | Especies de **protección estricta** |
-| VI | Especies cuya recogida y explotación pueden ser objeto de gestión |
-| VII | Métodos de captura y transporte **prohibidos** |
-| VIII | **Geodiversidad** |
-- **Hábitats prioritarios (*)**: los que la Directiva Hábitats y la Ley 42/2007 consideran en peligro de desaparición. El signo **«+»** es una propuesta andaluza de prioridad **sin efecto jurídico europeo** (pinsapares 9520+, melojares 9230+, acerales 9240-1+).
+| EX / EW | Extinto / Extinto en estado silvestre |
+| **CR · EN · VU** | En peligro crítico · En peligro · Vulnerable (**amenazadas**) |
+| NT / LC | Casi amenazado / Preocupación menor |
+| DD / NE | Datos insuficientes / No evaluado |
 
-## 3. Conservación de especies
-### Listados y catálogos
-- **Listado de Especies Silvestres en Régimen de Protección Especial (LESRPE)**: especies merecedoras de atención por su valor científico, ecológico o cultural, o incluidas en convenios internacionales. Incluirlas supone evaluar periódicamente su conservación.
-- **Catálogo Español de Especies Amenazadas (CEEA)**, dentro del Listado, con dos categorías: **«En peligro de extinción»** y **«Vulnerable»**.
-- Cifras (oct. 2026): **LESRPE 1.021 taxones**; **CEEA 355** (**214 En peligro** + **141 Vulnerables**).
-- **Planes**: las CC. AA. aprueban **planes de recuperación** para las especies **en peligro de extinción** y **planes de conservación** para las **vulnerables**. Una especie puede declararse en **situación crítica** cuando está en riesgo inminente de extinción, lo que da carácter urgente a las actuaciones.
-- Las **Listas y Libros Rojos** (UICN) son documentos **científicos sin vinculación jurídica**; los **Listados y Catálogos** sí la tienen.
-| UICN | Significado |
+### Cambios recientes
+- **Lobo**: Berna del Apéndice II al **III** (2024-2025); Directiva (UE) 2025/1237 del Anexo IV al **V**; **Ley 1/2025**: fuera del LESRPE **al norte del Duero**.
+- **Orden TED/452/2025**: nuevas EN en Andalucía (*Gadoria falukei*, *Gyrocaryum oppositiflorum*, *Linderiella baetica*); al CEEEI: avispón oriental, polilla del boj, pleco, *Mauremys* (salvo *M. leprosa*) y *Pseudemys*.
+- **Orden TED/1096/2026**: LESRPE *Narcissus calcicola* y *Pyramidula tetragona*; VU *Meligramma cingulata* e *Hippocampus guttulatus*; nuevas exóticas vegetales (*Axonopus fissifolius*, *Hydrocharis*, *Paspalum notatum*, *P. vaginatum*, *Stenotaphrum secundatum*).
+
+## 5. Planes de recuperación y conservación
+| Ley 42/2007 (art. 59) | Ley 8/2003 (art. 27), régimen original |
 |---|---|
-| EX / EW | Extinta / Extinta en estado silvestre |
-| **CR** | **En peligro crítico** (amenazada) |
-| **EN** | **En peligro** (amenazada) |
-| **VU** | **Vulnerable** (amenazada) |
-| NT / LC | Casi amenazada / Preocupación menor |
-| DD / NE | Datos insuficientes / No evaluada |
-
-### Cambios recientes que caen
-- **Lobo ibérico**: en el Convenio de **Berna** pasa del Apéndice II al **III** (diciembre de 2024, en vigor en marzo de 2025); la **Directiva (UE) 2025/1237** lo pasa del Anexo IV al **V** de la Directiva Hábitats; la **Ley 1/2025** (DF 19.ª) lo saca del LESRPE **al norte del Duero** (al sur sigue incluido).
-- **Orden TED/452/2025**: declara en **situación crítica** la **focha moruna** y el **desmán ibérico**; nuevas «En peligro» en Andalucía (*Gadoria falukei*, *Gyrocaryum oppositiflorum*, *Linderiella baetica*); añade al CEEEI el avispón oriental, la polilla del boj, el pleco, *Mauremys* (salvo *M. leprosa*) y *Pseudemys*.
-- **Orden TED/1096/2026**: en Andalucía incluye en el LESRPE *Narcissus calcicola* y *Pyramidula tetragona*; como **Vulnerables**, *Meligramma cingulata* (Grazalema) y el **caballito de mar** *Hippocampus guttulatus*; añade exóticas invasoras vegetales (*Axonopus fissifolius*, *Hydrocharis* spp., *Paspalum notatum*, *P. vaginatum*, *Stenotaphrum secundatum*).
-
-## 4. Normativa andaluza: Ley 8/2003 y Decreto 23/2012
-- La **Ley 8/2003** regula la protección de la flora y la fauna silvestres y sus hábitats, la caza y la pesca continental en Andalucía. Crea el **Catálogo Andaluz de Especies Amenazadas (CAEA)** y el **Listado Andaluz de Especies Silvestres en Régimen de Protección Especial**.
-- El **Decreto 23/2012** desarrolla la conservación: categorías del CAEA alineadas con el estatal (**en peligro de extinción** y **vulnerable**), procedimientos de inclusión, **planes de recuperación y conservación**, centros de conservación y cría, y medidas frente a especies exóticas.
-- **Art. 44.3 (modificado por el Decreto-ley 2/2026)**: para ejecutar cada plan, la persona titular de la **DG competente en conservación de flora y fauna** designa a una **persona empleada pública** de la Consejería como **coordinadora**.
-- **Consejo Andaluz de Biodiversidad**: la **Ley 3/2026 de Montes de Andalucía** (BOJA de 20/03/2026; en vigor el 9/04/2026) deroga el Decreto 530/2004 y el art. 64 de la Ley 8/2003; el CAB funciona **hasta que se constituya el Consejo Andaluz de Política Forestal y Biodiversidad**.
-
-### Conservación ex situ: centros andaluces
-| Centro | Especies |
+| **En peligro** → **plan de recuperación** en **máx. 3 años** | Extinto → plan de reintroducción · En peligro → recuperación · Sensible → conservación del hábitat |
+| **Vulnerable** → **plan de conservación** en **máx. 5 años** | Vulnerable → **conservación** · Interés especial → manejo |
+- **Estrategias de conservación** (art. 60): para especies presentes en **más de una comunidad**; marco orientativo de los planes; las elaboran CC. AA. o Ministerio (medio marino) y las **aprueba la Conferencia Sectorial**, a propuesta de la Comisión e informe del Consejo; se publican en el **BOE**.
+- **Andalucía (arts. 41-43 Decreto 23/2012)**: los elabora la Consejería (informe del CAB y audiencia); se **aprueban por acuerdo del Consejo de Gobierno**; se ejecutan con **programas de actuación** aprobados por orden; pueden agrupar **varios taxones** con problemas o ámbitos comunes (incluso no amenazados); vigentes el tiempo que fijen y, **como mínimo, hasta que las especies pasen a una categoría inferior**. Contenido mínimo: antecedentes, justificación, ámbito, objetivos, estado de conservación, amenazas, medidas, evaluación y vigencia.
+- **156 especies en 11 planes**: Acuerdo de **18/01/2011** (lince, águila imperial, pinsapo, aves necrófagas, aves esteparias) · **13/03/2012** (aves de humedales, peces e invertebrados epicontinentales, altas cumbres, dunas y acantilados costeros, helechos) · **7/11/2017** (invertebrados amenazados y fanerógamas marinas). Programas de actuación: **Orden de 20/05/2015**.
+| Plan | Lo que más cae |
 |---|---|
-| **Guadalentín** | **Quebrantahuesos** |
-| **La Olivilla** y **El Acebuche** (OAPN, Doñana) | **Lince ibérico** |
-| AMAYA · **Los Villares** | Salinete, pez fraile, jarabugo |
-| AMAYA · La Ermita y Río Borosa | Trucha y cangrejo de río autóctono |
-| **Zoobotánico de Jerez** | Cerceta pardilla, focha moruna, ibis eremita |
-| Cañada de los Pájaros | Focha moruna y cerceta |
+| **Lince** (EN) | Núcleos: Andújar-Cardeña, Guarrizas, Guadalmellato, Doñana-Aljarafe, Sierra Arana. Amenazas: pérdida de hábitat, **escasez de conejo**, atropellos y cepos, problemas genéticos |
+| **Águila imperial** (EN) | Sierra Morena, Doñana y La Janda. Amenaza principal: **electrocución**, luego venenos |
+| **Pinsapo** (EN) | Relicto; Sierra de las Nieves, Grazalema y Sierra Bermeja |
+| **Necrófagas** | Quebrantahuesos, milano real y **alimoche** (EN), **buitre negro (VU)**. Venenos, tendidos y falta de comida (Red de Comederos, **RACAC**) |
+| **Esteparias** | EN: torillo andaluz, avutarda, **alondra ricotí** y **sisón** (estas dos, desde la Orden TED/339/2023); VU: aguilucho cenizo, ganga ibérica y ganga ortega |
+| **Humedales** | Garcilla cangrejera, porrón pardo, avetoro, fumarel, **focha moruna**, **cerceta pardilla**, malvasía (EN); águila pescadora (VU) |
+| **Peces e invertebrados** | Esturión, jarabugo, **salinete**, **fartet** (EN, Adra y albuferas), bogardilla, lamprea marina, cangrejo de río |
+| **Helechos** | *Dryopteris guanchica* EX; *Christella dentata* y *Culcita macrocarpa* EN; ***Equisetum palustre* VU** |
+| **Medio marino** | ***Patella ferruginea*** (EN, sustratos rocosos mesolitorales), ***Pinna nobilis*** (EN), coral naranja y *Charonia lampas* (VU) |
+- Otros programas: lobo, camaleón, caracoles, anfibios y reptiles, topillo de cabrera, águila perdicera, invertebrados, tortuga boba, setas y trufas (CUSSTA), conejo; **reintroducción del ibis eremita** (desde 2003; colonias en La Barca de Vejer, San Ambrosio y Castilnovo).
 
-## 5. Especies exóticas invasoras (EEI)
-- **Catálogo Español de Especies Exóticas Invasoras (CEEEI)**, regulado por el **RD 630/2013**: incluir una especie supone la **prohibición genérica** de su posesión, transporte, tráfico y comercio de ejemplares vivos o de sus restos o propágulos, y de su introducción en el medio natural.
-- Las administraciones elaboran **estrategias de gestión, control y posible erradicación**. El **RD 570/2020** regula la importación de especies alóctonas para evitar nuevas introducciones.
-- El **cerdo vietnamita** se trata como *Sus scrofa* var. *domestica* (la medida no se aplica a las explotaciones agrarias).
-> Ojo: liberar especies no autóctonas que perjudiquen el equilibrio biológico es **delito (art. 333 CP)** además de infracción administrativa.
+## 6. Conservación ex situ: la red andaluza
+- **Ley 42/2007**: programas de cría y propagación fuera del hábitat (prioridad: endémicas o catalogadas en peligro) y **Red de Bancos de Material Biológico y Genético** (impulso de la Comisión Estatal; Inventario Español de Bancos).
+- **Ley 8/2003**: **Red de Centros de Conservación, Recuperación y Reintroducción** (la desarrolla el Decreto 23/2012) y **colecciones científicas** (Registro Andaluz de Colecciones Científicas; inspección con aviso de **1 mes**).
+| Centro | Claves |
+|---|---|
+| **Red de Jardines Botánicos** (2001) | **11 jardines**: 10 botánicos y 1 micológico (La Trufa, Zagrilla). Programas: conservación, educación y difusión. **El Castillejo**: El Bosque (Cádiz), PN Grazalema |
+| **Red de Viveros** (2001) | 7 viveros; centros multifuncionales |
+| **Banco de Germoplasma Vegetal Andaluz** | En el **Jardín Botánico de Córdoba**; más de 3.300 taxones |
+| **Laboratorio de Propagación Vegetal** (2003) | Vivero de San Jerónimo (Sevilla); **análisis de calidad de semillas** (material forestal de reproducción) |
+| **CAD** (Centro de Análisis y Diagnóstico, 2001) | **Málaga**; sanidad de la fauna silvestre, venenos, genética y formación a agentes |
+| **CREA** (red de 2001) | 8 centros: Las Almohallas (Almería), Dunas de San Antón (Cádiz), Los Villares (Córdoba), El Blanqueo (Granada), Marismas del Odiel (Huelva, también CEGMA), Quiebrajano (Jaén), El Boticario (Málaga), San Jerónimo (Sevilla). Más ingresos: aves y meses de verano |
+| **CEGMA** | **2**: Estrecho (2009) y Odiel (2012); varamientos y necropsias |
+| **RACAC** (2002) | 23 comederos de aves carroñeras |
+| Cría en cautividad | **Guadalentín** (quebrantahuesos) · **La Olivilla** y El Acebuche (lince) · Los Villares (fartet, salinete, fraile, jarabugo) · La Ermita y Río Borosa (trucha y cangrejo autóctono) · **Zoobotánico de Jerez** (focha, ibis eremita, cerceta, alimoche, torillo) · Cañada de los Pájaros (cerceta y focha) |
 
-## 6. Avifauna y líneas eléctricas
-- **Estatal**: **RD 1432/2008**, medidas para proteger la avifauna contra la **colisión y la electrocución** en líneas de alta tensión.
-- **Andaluza**: **Decreto 178/2006** (normas de protección de la avifauna en instalaciones eléctricas de alta tensión) y **Orden de 4 de junio de 2009**, que delimita las **áreas prioritarias** y las **zonas de protección**: las **ZEPA** y las áreas prioritarias de reproducción, alimentación, dispersión y concentración de las especies del **CAEA**.
-- Para el agente: localizar apoyos peligrosos, levantar cadáveres (puede actuar como **policía judicial**) y comunicar las incidencias.
+## 7. Hábitat, aprovechamiento y otras figuras andaluzas
+- **Conservación del hábitat (arts. 18 y 22 Ley 8/2003)**: corredores ecológicos, elementos del paisaje, medio acuático (regenerar riberas, escalas para peces, caudales ecológicos, rejillas en derivaciones). **Catálogo Andaluz de Árboles y Arboledas Singulares** (creado por la **Ley 8/2003**; inclusión por orden; solicitud ciudadana Anexo IX, 6 meses, estimatorio) e **Inventario de Corredores Ecológicos Prioritarios** (art. 48 Decreto 23/2012).
+- **Aprovechamiento (art. 30-31 Ley 8/2003)**: solo especies y condiciones reglamentarias; requiere **autorización** y, en su caso, plan técnico. **No** necesita autorización la recogida **esporádica**, en pequeñas cantidades, de invertebrados, plantas y hongos en lugares y fechas tradicionales sin riesgo local.
+- **Entidades colaboradoras** (art. 5 Decreto 23/2012): personas jurídicas **sin ánimo de lucro**, con **personalidad jurídica**, competencia técnica, medios y memoria; solicitud Anexo I (3 meses, estimatorio, resuelve la DG); se inscriben en el **RAAFFS**.
+- **Red de Custodia del Territorio de Andalucía**: creada por el **Decreto 23/2012** (capítulo I).
+- **Reservas ecológicas** (art. 32 Ley 8/2003 y art. 11 Decreto 23/2012): terrenos con aprovechamiento compatible **educativo, científico, cultural o de ocio**, sin ánimo de lucro; solicitud Anexo II + plan técnico; resuelve la **Delegación Territorial** (si abarca varias provincias, la de mayor extensión); **3 meses, silencio estimatorio**; inscripción en el RAAFFS.
+- **RAAFFS** (Registro Andaluz de Aprovechamientos de Flora y Fauna Silvestres, art. 66 Ley 8/2003), con una **Sección de Gestión de la Flora y Fauna** (entidades colaboradoras, custodia, reservas, cautividad, zoológicos, colecciones, árboles singulares, corredores, EEI…).
+- **Parques zoológicos** (Ley 31/2003): la Consejería fija los requisitos de bienestar animal por orden e **inspecciona al menos una vez al año**.
+- **Circulación de vehículos (art. 55 Decreto 23/2012)**: en terrenos forestales, ENP, vías pecuarias, cauces y lechos de lagos y embalses (**no** en carreteras). Prohibido circular **campo a través**, por dunas y cauces, a **más de 50 km/h** en vías de libre circulación, con humedad o encharcamiento, molestar a la fauna, usar altavoces o focos. Vías de libre circulación: caminos públicos de **más de 3 m** de anchura (2 m para motos), salvo cortafuegos, vías pecuarias y caminos privados.
+| Procedimientos del Decreto 23/2012 | Anexo | Plazo | Silencio | Resuelve |
+|---|---|---|---|---|
+| Entidad colaboradora | I | 3 meses | Estimatorio | DG |
+| Reserva ecológica | II | 3 meses | Estimatorio | DT |
+| Autorización excepcional | III y IV | 2 meses | **Desestimatorio** | DG (amenazadas o +1 provincia) / DT |
+| Comunicación adquisición amenazadas | VI | 1 mes | — | Registro |
+| Cría en cautividad | VII | 2 meses | Estimatorio | DG amenazadas / DT |
+| Inclusión en Listado, Catálogo, árboles singulares o catálogo EEI | IX | 6 meses | Estimatorio | DG |
+- **Baremo de valoración (Anexo XI)**: **lince 60.000 €** · águila imperial y quebrantahuesos 30.000 € · buitre negro y alimoche 10.000 € · otras extintas o en peligro 5.000 € · vulnerables 3.000 € · sensibles 1.000 € · interés especial 500 € · otras protegidas 200 €.
 
-## 7. Estructura del tema (adaptación de agosto de 2024)
-- 1 Normativa básica estatal (competencias, Ley 42/2007, órganos colegiados) · 2 Normativa andaluza (Ley 8/2003, Decreto 23/2012) · 3 Categorías de protección (CEEA, CAEA, UICN, planes) · 4 EEI (RD 630/2013) · 5 Avifauna y líneas eléctricas · Anexo 1 CAEA · Anexo 2 centros ex situ.
-> Ojo: para este tema la academia tiene cinco tests (4-1 a 4-5, dos de ellos de identificación de especies) que están escaneados; la app ya incluye 77 preguntas propias del tema.
+## 8. Especies exóticas invasoras
+- Son una de las **principales causas de pérdida de biodiversidad**, sobre todo en islas y aguas continentales. Marco UE: **Reglamento (UE) 1143/2014** (lista de EEI preocupantes para la Unión).
+- Liberar especies alóctonas que perjudiquen el equilibrio biológico es **delito** (art. 333 CP).
+- **Importación (art. 54 y RD 570/2020)**: el Ministerio mantiene un **Listado de especies alóctonas susceptibles de competir** con las autóctonas; su primera importación exige un **análisis de riesgos favorable**; si es desfavorable, se prohíbe e inicia su inclusión en el CEEEI.
+- **CEEEI**: creado por la **Ley 42/2007 (art. 64)** y regulado por el **RD 630/2013** (Anexo). Inclusión por **orden ministerial**, a propuesta de la Comisión Estatal (cualquier ciudadano puede pedirlo; la DG responde en **6 meses**, silencio **desestimatorio**). La Comisión Estatal puede, excepcionalmente, **suspender la catalogación o promover la descatalogación** mediante la declaración de **especie naturalizada**.
+- **Efectos de la inclusión (art. 7 RD 630/2013)**: prohibición genérica de posesión, transporte, tráfico y comercio (**incluido el comercio exterior**) y de su introducción en el medio natural; los ejemplares extraídos **no se devuelven** al medio (salvo excepciones por investigación, salud o seguridad); prohibido usarlas como **cebo vivo**; nunca se puede fomentar su presencia.
+- **Caza y pesca de EEI (art. 64 ter)**: solo en el área ocupada **antes de la Ley 42/2007**, delimitada cartográficamente; fuera de ella, como control.
+- **Puestos de inspección fronterizos**: si llega una partida catalogada, el importador decide en **48 horas** si se destruye o reexpide.
+- **Red de alerta** (art. 14 RD 630/2013) con puntos focales de las CC. AA. y la AGE. **Estrategias de gestión**: las elaboran Ministerio y CC. AA. y las **aprueba la Conferencia Sectorial**.
+- **Andalucía**: prohibido liberar especies alóctonas, híbridas o transgénicas (art. 7.e Ley 8/2003); los establecimientos deben informar de la prohibición; las **fugas se comunican en 48 horas**; el **Catálogo Andaluz de EEI** (art. 52 Decreto 23/2012) **no está desarrollado**; la Consejería puede aprobar **planes de control**.
+
+## 9. Régimen sancionador
+| | **Ley 42/2007** | **Ley 8/2003** |
+|---|---|---|
+| Clasificación | Por la **valoración económica del daño o beneficio**: más de 200.000 o 100.000 € → muy grave o grave; menos de 100.000 € o sin daño → leve | Por materia (conservación, caza, pesca); muy graves, graves y leves |
+| Leves | 100 – 3.000 € | 60,10 – 601,01 € |
+| Graves | 3.001 – 200.000 € | 601,02 – 60.101,21 € |
+| Muy graves | 200.001 – **2.000.000 €** | **60.101,22 – 300.506,05 €** |
+| Prescripción infracciones | 5 / 3 / 1 años | **3 / 2 años / 6 meses** |
+| Prescripción sanciones | **5 / 3 / 1 años** | **3 / 2 / 1 años** |
+- **Ley 42/2007**: obligación de **reparar el daño** (Ley 26/2007) e indemnizar; responsabilidad **solidaria** si no se puede individualizar; multas coercitivas de hasta 3.000 €. Destruir el hábitat de especies del LESRPE no catalogadas es **grave**; los vertidos o productos que alteren los ecosistemas también son infracción aunque solo haya **riesgo serio**.
+- **Ley 8/2003**: inician las **DT**; **10 meses** para resolver; medidas provisionales antes y durante la instrucción. Sancionan: conservación leves y graves → **DT**; muy graves → **titular de la Consejería hasta 150.253 €** y **Consejo de Gobierno** por encima; caza y pesca → DT. **Reincidencia**: más de una infracción de la misma naturaleza en **1 año** → grado máximo. **Reducción del 30 %** si se paga en **15 días**. Accesorias: inhabilitación para licencias de **1 mes a 5 años** (graves) o de **5 años y 1 día a 10 años** (muy graves). Destruir el hábitat de especies **vulnerables o de interés especial** es **grave**.
+- Responsables (art. 71): propietarios, titulares de autorizaciones, concesionarios, autoridades que lo ordenen o consientan, titulares de cotos. Por los menores responden sus padres o tutores.
+- **Agentes (art. 65 Ley 8/2003)**: pueden **entrar libremente** en terrenos e instalaciones sujetos a inspección, sin previo aviso, **respetando siempre la inviolabilidad del domicilio**; practicar diligencias y **tomar muestras**, notificándolo al titular (salvo urgencia).
+
+## 10. Avifauna y líneas eléctricas
+- **Estatal**: **RD 1432/2008** (líneas aéreas de alta tensión con conductores desnudos en **zonas de protección**: nuevas, ampliaciones, modificaciones y existentes; en las existentes, antielectrocución **obligatoria** y anticolisión **voluntaria**).
+- **Andalucía**: **Decreto 178/2006** · **Orden de 4 de junio de 2009** (áreas prioritarias y zonas de protección).
+- **Zonas de protección**: **ZEPA** · ámbitos de los **planes de recuperación y conservación** · **áreas prioritarias** de reproducción, alimentación, dispersión y concentración de especies del Catálogo (presencia regular **3 años consecutivos**): avutarda, águila perdicera, cigüeña negra, milano real, alimoche, águila real, águila imperial, buitre negro, aguilucho cenizo.
+- **Decreto 178/2006**: medidas **antielectrocución** en líneas **nuevas**, ampliaciones y modificaciones, y en las **existentes que discurran por ZEPA y ZEC**; medidas **anticolisión** en ZEPA importantes para **avutarda y sisón** y en un radio de **2 km** de los humedales del Inventario Andaluz.
+- **Prescripciones técnicas**: aisladores **suspendidos**; puentes y seccionadores que no sobrepasen las crucetas; crucetas canadiense y tresbolillo con **1,5 m** mínimo entre semicruceta inferior y conductor superior; bóveda con **0,88 m** entre cabeza del fuste y conductor central; distancia mínima de seguridad «**d**»: entre la **punta de la cruceta y la grapa de amarre**.
+- **Salvapájaros**: en los cables de tierra; un cable → cada **10 m** (Decreto 178/2006: cada **5 m**); dos cables → alternos cada **20 m** (Decreto: cada **10 m**). Espirales de 30 cm × 1 m o tiras en X de 5 × 35 cm. Se pueden omitir si el cable tiene **20 mm** de diámetro o más.
+- **Definiciones**: **armado** o cruceta (sostiene los aisladores) · **apoyo de alineación** (suspensión, amarre o anclaje en tramo recto) · **disuasor de posada** (sobre las crucetas, para que no se posen las aves).
+> Ojo: los tests de especies 4-3 y 4-5 son de reconocimiento con fotos y no están en la app; repásalos en el pCloud de la academia.
 `;
 
 R[5]=`## 1. Marco competencial y normas
