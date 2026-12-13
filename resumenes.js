@@ -491,7 +491,7 @@ R[5]=`## 1. Marco competencial y normas
 - **Monte (art. 4 LEMA y art. 5 Ley 43/2003)**: terreno rústico con especies forestales arbóreas, arbustivas, de matorral o herbáceas que cumple funciones **ambientales, protectoras, productoras, culturales, paisajísticas o recreativas**. Incluye **yermos, roquedos y arenales**, las infraestructuras del monte, los **terrenos agrícolas abandonados** sin uso durante **20 años** (≥ 1 ha o colindantes con monte) y los enclaves forestales de ≥ 1 ha.
 - **No es monte**: el suelo **urbano**, los terrenos de uso agrícola, los enclaves de menos de 1 ha, los **viveros forestales**, y las plantaciones de turno corto intensivas sobre suelo agrícola autorizadas (si se revierten).
 - **Definiciones del art. 6 Ley 43/2003**: **repoblación** (establecer especies forestales por siembra o plantación; puede ser forestación o reforestación) · **forestación** (en terreno que era agrícola o de otros usos no forestales) · **reforestación** (reintroducir especies en terrenos que estuvieron poblados hasta épocas recientes y quedaron rasos por talas, incendios, vendavales, plagas…) · **turno** (periodo entre el nacimiento de la masa y su corta final).
-- **Turno corto**: inferior a **20 años** (art. 37.2 Ley 43/2003 y art. 2.2.d del Reglamento Forestal).
+- **Turno corto**: inferior a **20 años** (art. 37.2 Ley 43/2003 y art. 2.2.d del Reglamento Forestal). Desde el **Decreto-ley 4/2024**, no se aplica a los montes públicos, de utilidad pública o de dominio público ni a las superficies devueltas antes a uso agrícola.
 - **Fuentes de información forestal (art. 5 LEMA)**: **consolidada** si combina datos de múltiples orígenes, procesados y verificados.
 - Objetivos de la LEMA (art. 6): adaptar los montes al **cambio climático** y potenciar su papel como **sumideros de carbono**, consolidar el régimen jurídico de los montes públicos, fomentar la **colaboración público-privada**… La gestión se basa en los criterios de **integralidad y sostenibilidad**.
 
@@ -510,7 +510,7 @@ R[5]=`## 1. Marco competencial y normas
 
 ### Registro de Montes Públicos de Andalucía (RMPA)
 - Antiguo Catálogo de Montes Públicos (art. 12 LEMA): inventario administrativo con secciones de montes **demaniales y patrimoniales**; incluye **todos los montes públicos** de Andalucía. La inclusión supone **presunción posesoria**.
-- **Orden de 30/06/2026**: **1.433 montes** (614 de la Comunidad Autónoma, **698 de ayuntamientos**, 120 de otras entidades y 1 en investigación).
+- **Orden de 30/06/2026**: **1.433 montes** (614 de la Comunidad Autónoma, **698 de ayuntamientos**, 120 de otras entidades y 1 en investigación); superficie de los montes públicos: **1.260.808 ha** (Orden de 23/10/2025). El Catálogo pasa a llamarse **RMPA** y sus próximas actualizaciones se aprueban por **resolución de la DG** competente en materia forestal.
 - Todos los montes públicos tienen la condición de **suelo rústico especialmente protegido** a efectos urbanísticos.
 
 ## 4. Régimen de los montes públicos
@@ -542,7 +542,7 @@ R[5]=`## 1. Marco competencial y normas
 - **Uso público (art. 103 del Reglamento)**: figuras preferentes: **parque forestal**, zona de acampada, área recreativa y **adecuación recreativa** (servicios básicos: agua, aseos, mesas, aparcamiento, circuitos).
 - **Circulación de vehículos** por pistas de montes públicos: **40 km/h** (art. 104 del Reglamento).
 - **Erosión y desertificación**: zonas de intervención por **decreto del Consejo de Gobierno** (art. 79.4); instrucciones de laboreo y conservación de suelos aprobadas por la **persona titular de la Consejería** (art. 72).
-- **Ciclo vegetativo (Anexo del Reglamento)**: melojo **250** · algarrobo **100** · pino piñonero **80** · castaño **70** · aliso **50** · tarajes y sauces **40** · jaras, jaguarzos y cornicabra **< 20**.
+- **Ciclo vegetativo (Anexo del Reglamento)**: melojo **250** · algarrobo **100** · pino piñonero **80** · castaño **70** · aliso **50** · tarajes y sauces **40** · *Cornus sanguinea* **80** · jaras (*Cistus*), jaguarzos y cornicabra **< 20** (errata de la academia de enero de 2025).
 
 ## 7. Gestión, aprovechamientos y fondo de mejoras
 - **Gestión**: los montes de la Comunidad los gestiona directamente la Consejería; los de **entidades locales**, su titular, o la Consejería mediante **convenio de cooperación** (máx. **10 años**, prorrogables por igual periodo). Los privados, su titular (pueden convenir con la Consejería).
@@ -579,7 +579,7 @@ R[5]=`## 1. Marco competencial y normas
 - Plazo para resolver: **12 meses**. **Reducción de hasta el 50 %** si el infractor corrige la situación en plazo. **Multas coercitivas** de hasta el **20 %** de la multa. **Decomiso** de productos y medios como sanción accesoria en infracciones graves y muy graves. Obligación de **reparar** el daño y de **indemnizar** (hasta el doble del beneficio obtenido si supera la sanción). Prescripción de las **infracciones**: 5, 3 y 1 años.
 
 ### Ley 43/2003
-- Infracciones **muy graves, graves y leves**. Graves: multa de **1.001 a 100.000 €**; daños con plazo de reparación inferior a **10 años y superior a 6 meses**, o alteración de mojones que no impide identificar los límites. Alterar hitos **impidiendo** determinar los lindes es **muy grave**.
+- Infracciones **muy graves, graves y leves**. Graves: multa de **1.001 a 100.000 €**; daños con plazo de reparación inferior a **10 años y superior a 6 meses**, o alteración de mojones que no impide identificar los límites. Alterar hitos **impidiendo** determinar los lindes es **muy grave**. Comercialización ilegal de madera: **grave** si supera **50.000 €** y llega hasta **200.000 €**; **leve** hasta **50.000 €**.
 - Las sanciones graves prescriben a los **2 años** (art. 80).
 - La **Ley 4/2024** derogó la definición de agente forestal (art. 6.q) y los apartados 3 y 4 del art. 58.
 > Ojo: **montes demaniales**: sin usucapión ni tributos. **Patrimoniales**: usucapión a los 30 años. **Vecinales en mano común**: privados.
