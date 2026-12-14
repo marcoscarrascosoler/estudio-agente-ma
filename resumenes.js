@@ -238,6 +238,7 @@ R[3]=`## 1. Política medioambiental de la Unión Europea
 ## 3. La Estrategia Española de Desarrollo Sostenible 2030 (EDS 2030)
 - Precedentes: primera EEDS de **2007**; **Plan de Acción para la Agenda 2030** (Consejo de Ministros, **28 de junio de 2018**).
 - **EDS 2030 aprobada el 8 de junio de 2021** por el Consejo de Ministros y **revisada en febrero de 2026**: los 8 Retos País iniciales se reorganizan en **4 Retos País, 25 temáticas y 100 metas cuantificables** con indicadores (24 temáticas y 88 metas + 1 temática y 12 metas del Sistema Integral de CPDS).
+> Ojo: **24 temáticas** son las de los 4 Retos País (con 88 metas); **25 temáticas y 100 metas** es el total con el CPDS. Si preguntan por la estructura completa, la respuesta es 4 Retos País, 25 temáticas y 100 metas (2.ª actualización, dic. 2026).
 - **Retos País**: 1) un **Estado del bienestar** fuerte y universal contra la pobreza y la desigualdad · 2) un **sistema económico circular** generador de bienestar y justicia social, laboral y ambiental · 3) una **vertebración territorial sostenible** para la cohesión social y la emergencia climática y ambiental · 4) **vidas libres, iguales y en comunidad**.
 
 | Reto País 2: metas ambientales a 2030 | Reto País 3: metas ambientales a 2030 |
@@ -298,6 +299,7 @@ R[3]=`## 1. Política medioambiental de la Unión Europea
 - Deriva de la **Ley 8/2018**, de medidas frente al cambio climático y para la transición hacia un nuevo modelo energético en Andalucía; aprobado por **Decreto 234/2021, de 13 de octubre**. Es el instrumento general de planificación climática.
 - **Tres programas**: **Mitigación de emisiones para la transición energética**, **Adaptación** y **Comunicación y participación**. Seis objetivos estratégicos: **3 de mitigación, 1 de adaptación y 2 de comunicación**.
 - Metas de mitigación a 2030: **GEI difusas −39 % respecto a 2005**, consumo tendencial de energía primaria −39,5 % y **al menos un 42 % de renovables** en el consumo de energía final bruta.
+- **Carácter permanente**: se revisa, total o parcialmente, cuando cambian sustancialmente las condiciones del entorno y, **en todo caso, cada 4 años**.
 - **Informes anuales** de seguimiento (frente a las memorias **bienales** de la EADS).
 > Ojo: **PMA**: acuerdo del Consejo de Gobierno. **PAAC**: decreto. **EMMA**: acuerdo, previo informe favorable del Consejo Asesor.
 `;
@@ -331,7 +333,8 @@ R[4]=`## 1. Marco competencial y normativa
 | Naturaleza | Órgano **consultivo y de cooperación** AGE-CC. AA. | Órgano de **participación pública** (AGE, organizaciones profesionales, científicas, ecologistas, sindicales, empresariales y **entidades locales**) |
 | Norma | **RD 1424/2008** | **RD 948/2009** |
 | Funciones clave | Impulsa la cooperación, informa normas y planes, **conoce el informe anual**, examina las propuestas de sus comités, propone estrategias de especies amenazadas, informa el Plan Estratégico, propone Listados y Catálogos | **Informa** normas y planes estatales, el **Plan Estratégico** y la declaración de ENP estatales; conoce el informe anual; asesora a las administraciones |
-- Comités especializados de la Comisión Estatal: Espacios Naturales Protegidos · **Humedales** · Flora y Fauna Silvestres · Forestal Español · Recursos genéticos forestales · Lucha contra incendios · Inventario · Acceso a recursos genéticos y conocimientos tradicionales · **Lucha contra la Desertificación** (RD 105/2025) · Vías Pecuarias. Cada comité: un representante de cada comunidad, uno del MITERD y lo preside la DG de Biodiversidad. La Comisión se reúne al menos **una vez al año**.
+- Comités especializados de la Comisión Estatal: Espacios Naturales Protegidos · **Humedales** · Flora y Fauna Silvestres · Forestal Español · Recursos genéticos forestales · Lucha contra incendios · Inventario · Acceso a recursos genéticos y conocimientos tradicionales · **Lucha contra la Desertificación** (RD 105/2025, art. 5.1 i) · **Vías Pecuarias** (RD 925/2026, de 28 de octubre, art. 5.1 j): **10 comités** en total. Cada comité: un representante de cada comunidad, uno del MITERD y lo preside la DG de Biodiversidad. La Comisión se reúne al menos **una vez al año**.
+> Ojo: el **Comité de Vías Pecuarias** coordina las cuestiones de vías pecuarias, con especial atención a la **Red Nacional de Vías Pecuarias**. Además de los miembros generales, lo integran **2 representantes del MAPA** (funcionarios de carrera A1, nivel 26 o superior). Lo crea la disposición final primera del RD 925/2026, que modifica el art. 5 del RD 1424/2008 (letras 5.1 j y 5.3 f). El de Desertificación tiene 3 MITERD + 3 MAPA + 1 MIVAU.
 
 ### Título I: instrumentos de conocimiento y planificación
 - **Inventario Español del Patrimonio Natural y de la Biodiversidad (IEPNB)**, **RD 556/2011**: distribución, abundancia y estado de conservación; tres herramientas: **componentes** (inventarios, catálogos y registros, entre ellos el Inventario Español de Zonas Húmedas), **sistema de indicadores** (aprobados por real decreto) e **informes anuales**, más un informe **cada 6 años** sobre su estado y evolución. Datos en el **Banco de Datos de la Naturaleza**.
