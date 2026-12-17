@@ -355,6 +355,7 @@ const ICO={escudo:'<path d="M32 6 52 13v16c0 13-9 23-20 29C21 52 12 42 12 29V13z
 balanza:'<path d="M32 8v46M18 54h28M12 18h40M32 12v6" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M12 18 5 34h14zM52 18l-7 16h14z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>',
 hoja:'<path d="M12 52C12 26 28 10 54 10c0 26-16 42-42 42z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M12 52 38 26" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
 ave:'<path d="M6 34c10-2 16-10 26-10 6 0 10 3 14 8l12-2-8 7c-2 10-12 17-24 17-8 0-14-3-18-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="42" cy="31" r="2.5" fill="currentColor"/><path d="M24 36c4 6 10 8 16 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>',
+senda:'<path d="M32 6v52" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M32 12h18l6 6-6 6H32zM32 30H14l-6 6 6 6h18" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M22 58h20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
 arbol:'<path d="M32 6 14 32h10L12 48h40L40 32h10z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M32 48v10" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>'};
 const thC=t=>(THEME[t]||["var(--olive)","hoja"])[0];
 const icon=(t,cls="")=>`<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">${ICO[(THEME[t]||[0,"hoja"])[1]]||""}</svg>`;
@@ -381,7 +382,7 @@ Q.forEach(q=>{if(typeof q[5]==="number"&&!q.fix){const c=q[5],o=q[3];{const [k,n
 const tKey=id=>/^4a\d+$/.test(id)?"4a":id.split("_")[0];
 const isAc=x=>x[0].startsWith("ac")||/^4a\d+$/.test(x[0]);
 const optOrder=q=>q.fix?q.fix.slice():shuf(q[3].map((_,k)=>k));
-try{document.getElementById('subT').textContent=`Agente de Medio Ambiente · Junta de Andalucía · temas ${Math.min(...TN)} a ${Math.max(...TN)}`}catch(e){}
+try{document.getElementById('subT').textContent=`Agente de Medio Ambiente · Junta de Andalucía · temas ${(()=>{const s=[...TN].sort((a,b)=>a-b),r=[];let a=s[0],p=s[0];for(const n of s.slice(1).concat([NaN])){if(n===p+1){p=n;continue}r.push(a===p?`${a}`:`${a} a ${p}`);a=p=n}return r.length>1?r.slice(0,-1).join(", ")+" y "+r[r.length-1]:r[0]})()}`}catch(e){}
 
 try{const r=JSON.parse(localStorage.getItem("amaStudy2")||"null")||{items:JSON.parse(localStorage.getItem("amaStudy")||"{}")};st=r.items||{};log=r.log||{};ex=r.ex||[]}catch(e){}
 const pack=()=>({items:st,log,ex,t:Date.now()});

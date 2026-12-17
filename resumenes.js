@@ -588,3 +588,132 @@ R[5]=`## 1. Marco competencial y normas
 > Ojo: **montes demaniales**: sin usucapión ni tributos. **Patrimoniales**: usucapión a los 30 años. **Vecinales en mano común**: privados.
 > Ojo: el **Plan Forestal Español** es de **2002**; el **Plan Forestal Andaluz**, de **1989**.
 `;
+
+R[17]=`## 1. Competencias y RENPA
+- **Art. 57.1 del Estatuto**: competencia **exclusiva** de Andalucía en **delimitación, regulación, ordenación y gestión integral** de los ENP (incluidas aguas marítimas de su jurisdicción, corredores biológicos y hábitats) y en la **declaración** de cualquier figura de protección. (Legislación básica estatal: art. 149.1.23.ª CE.)
+- **Ley 2/1989**, de 18 de julio (Inventario de ENP de Andalucía), **art. 18**: la **administración y gestión** de los ENP corresponde a la Junta, a través de la Consejería de Medio Ambiente.
+- **RENPA**: **311 espacios** naturales protegidos (el impreso decía 310; corregido a mano), que forman **249 áreas protegidas**.
+- **Área protegida**: el mayor ámbito geográfico continuo con una o varias figuras de protección. Un espacio está **contenido en otro** si al menos el **50 %** de su territorio está incluido en el segundo (área protegida **única**); si no, son áreas **independientes**.
+> Ojo: **311 espacios** pero **249 áreas protegidas** (por los solapes).
+
+## 2. Decreto 95/2003: la Red y su Registro
+- **Art. 1**: la RENPA es un **sistema integrado y unitario** de todos los espacios naturales de Andalucía con régimen especial de protección (normativa autonómica, estatal, comunitaria o internacional).
+- **Objetivos (art. 2)**: **coordinación** de los sistemas generales de gestión · **promoción externa** homogénea y conjunta · **colaboración** en programas estatales e internacionales · **intercambio de información** con otras redes · **fomento de valores** de respeto a la naturaleza · **promoción y desarrollo sostenible** de los recursos.
+- **3 ejes (art. 3)**: **aprovechamiento sostenible** de los recursos, **mejora del conocimiento científico** e **impulso de nuevas iniciativas de desarrollo**. Puede incardinarse en redes superiores (nacionales o europeas). La Consejería convoca **reuniones periódicas de los presidentes de Juntas Rectoras y Patronatos**.
+- **Registro de la RENPA (art. 4)**: **público y administrativo**, dependiente de la Consejería y adscrito a la DG competente en la Red. Objetivos: **tutela jurídico-administrativa**, **conocimiento** de la Red, **información a los ciudadanos** y **certificar** datos y documentos.
+- **Instrumentos (art. 5)**: **Libro de inscripciones** (informático: número de inscripción correlativo, norma de declaración, instrumento de planificación, límites, superficie por municipio, órgano de participación, equipamientos de uso público, norma de pérdida de la condición) y **Archivo de documentos** (formato **digital y papel**). Los **humedales** tienen **sección propia**.
+- **Art. 6**: efectos de registro público; la certificación es **documento público**; consulta pública (con **consentimiento expreso** del titular privado para datos de titularidad y valoración). **Art. 7**: inscripción, modificación y cancelación **de oficio**.
+
+## 3. Red Natura 2000
+- Creada por la **Directiva Hábitat**. Más del **18 % de la superficie terrestre** y más del **8 % del territorio marino** de la UE: la **mayor red coordinada de zonas protegidas del mundo**.
+- La forman las **ZEC** (y los **LIC** hasta que pasan a ZEC), por la **Directiva Hábitat**, y las **ZEPA**, por la **Directiva Aves**.
+- Transposición: **Ley 42/2007** del Patrimonio Natural y de la Biodiversidad, **Título II, Capítulo III, arts. 42-49**.
+- **Art. 42**: LIC, ZEC y ZEPA son **«espacio protegido Red Natura 2000»**. Las **directrices de conservación** de la Red se aprueban por **acuerdo de la Conferencia Sectorial de Medio Ambiente**.
+- **Art. 43**: LIC = lugares que contribuyen al estado de conservación favorable de hábitats (**anexo I**) y especies (**anexo II**). Las CCAA y la AGE proponen la lista (criterios del **anexo III**), con **información pública**; el Ministerio la propone a la **Comisión Europea**. Desde el envío, **protección preventiva**; en **6 meses** se publican límites, hábitats y especies. Aprobada la lista, se declaran **ZEC lo antes posible y como máximo en 6 años**, junto con su plan de gestión. La Comisión aprueba listas por **9 regiones biogeográficas**.
+- **Art. 44**: ZEPA para las aves del **anexo IV** y las migratorias regulares (importancia especial de las **zonas húmedas**).
+- **Art. 45**: la AGE y las CCAA **declaran** ZEC y ZEPA, previa **información pública**. En Andalucía (art. 2.1.d Ley 2/1989): por **Decreto del Consejo de Gobierno**, con inclusión en el **Inventario**.
+- **Art. 46**: planes o instrumentos de gestión y medidas reglamentarias, administrativas o contractuales. Planes o proyectos que puedan afectar de forma apreciable: **adecuada evaluación de repercusiones**; solo se autorizan si no perjudican la **integridad** del espacio, salvo **razones imperiosas de interés público de primer orden** (declaradas por **ley** o por **acuerdo del Consejo de Ministros / órgano de Gobierno autonómico**), con **medidas compensatorias** remitidas a la Comisión Europea.
+- Si hay **hábitat o especie prioritaria**: solo **salud humana y seguridad pública**, **consecuencias positivas de primordial importancia para el medio ambiente** u otras razones imperiosas **previa consulta a la Comisión**.
+- Desde que el lugar figura en la **lista de LIC aprobada**: apartados **4, 5 y 6**. Desde la **declaración de ZEPA**: apartados **4 y 5**.
+- **Art. 47**: coherencia y conectividad (**corredores ecológicos**). **Art. 48**: vigilancia y seguimiento (directrices de la Conferencia Sectorial). **Art. 49**: **descatalogación** solo por **evolución natural científicamente demostrada**, con información pública.
+- **Ley 2/1989, art. 2.1.d**: las **ZIC** (Zonas de Importancia Comunitaria) son las ZEPA y ZEC.
+> Ojo: plazos de la Ley 42/2007: **6 meses** para publicar la propuesta de LIC y **6 años** como máximo para declarar las ZEC.
+
+## 4. Red Natura en España y Andalucía (cifras)
+| Red Natura 2000 en España (sept. 2026) | Dato |
+|---|---|
+| LIC | **1.479** |
+| ZEPA | **659** |
+| Superficie total | **33.623.035,29 ha** |
+| Superficie terrestre | **13.870.444,40 ha** (**27,40 %** del territorio) |
+| Superficie marina | **19.752.590,89 ha** |
+- **Andalucía**: **2,67 millones de ha** (2,59 terrestres y 0,07 marinas), **incluida íntegramente en la RENPA** (Decreto 95/2003).
+- **197 espacios**: **63 ZEPA** y **190 LIC**, de los que **189 son ZEC** (4.ª modificación, sept. 2026; antes 188).
+- En el espacio marino limítrofe de competencia estatal: **7 ZEPA** y **9 LIC**, de ellos **6 ZEC**.
+> Ojo: datos que cambian a menudo. Los de España se actualizaron en septiembre de 2026 (antes 1.468 LIC y 662 ZEPA).
+
+## 5. Uso público en la normativa forestal
+- **Ley 3/2026 de Montes de Andalucía, art. 67**: uso público del monte = actividades **recreativas, sociales, turísticas, deportivas, educativas o culturales** para disfrutar y conocer su patrimonio y **mejorar el estado de salud**. Preferentemente en **equipamientos**; la Consejería fomenta su compatibilidad con los demás usos, en particular el **ecoturismo**; los montes con oferta destacable pueden integrarse en la **Red Muestra** (art. 43: montes públicos o privados **modelo de gestión forestal sostenible y ejemplar**).
+- **Reglamento Forestal (Decreto 208/1997), arts. 102-104**:
+  - **Usos públicos (art. 102)**: los que **no** suponen aprovechamientos forestales, ocupación de terrenos ni necesitan autorización o concesión. Orientados a actividades **recreativas, educativas y culturales**. En ENP, por su **legislación especial**.
+  - **Figuras (art. 103)**: **parques forestales**, **adecuaciones recreativas**, **zonas de acampada**, **aulas de la naturaleza** y **senderos**. Implantarlas requiere **autorización de la Consejería** si no están previstas en un instrumento de ordenación.
+  - **Art. 104**: se autoriza **con carácter general el uso recreativo** de los montes públicos. Prohibido: vehículos a motor campo a través, por cortafuegos, vías de saca, vías pecuarias o cauces; **acampar** fuera de lugares previstos; **basuras**; **fuego** o colillas; emisiones sonoras; recolección ilegal; **pruebas deportivas** fuera de circuitos sin autorización del **Delegado Provincial**. Velocidad máxima en pistas: **40 km/h**. Incumplir = **incumplimiento de la autorización de uso general**.
+
+## 6. Estrategia de Acción para la Gestión del Uso Público
+- Gestión planificada del uso público en los ENP **desde 2003**. Documento marco: **Estrategia de Acción para la Gestión del Uso Público en la RENPA**, aprobada por **Resolución de 19/11/2003 de la DG de la Red de ENP y Servicios Ambientales**.
+- Se incardina en el **Plan de Medio Ambiente de Andalucía (PMA)** y deriva del **Plan Director de la RENPA**.
+- **Uso público**: actividades de **recreo, cultura y educación** apoyadas por programas, servicios e instalaciones, para acercar al visitante a los valores del espacio de forma **ordenada y segura**, mediante **información, educación e interpretación ambiental**.
+- **5 principios y 13 objetivos**: 1 **vinculación a la estrategia de la RENPA** · 2 **contribución al turismo rural sostenible** · 3 **calidad y adecuación** al ambiente natural y cultural · 4 **aporte al desarrollo económico local** · 5 **interacción con el visitante**.
+- **10 medios de gestión**: planificación, instalaciones, gestión de equipamientos, educación e interpretación, comunicación y promoción, coordinación y participación, investigación, administración, recursos humanos y financiación.
+- Instrumentos **normativos**: **PORN y PRUG**. Instrumento de planificación del uso público: **Programas de Uso Público (PUP)**.
+- **PUP de espacios protegidos**: **todos los Parques Naturales** deben tenerlo (otros espacios pueden). Excepcionalmente, **conjuntos**. Los coordina el **Jefe de Servicio de la RENPA** de la Delegación Provincial (si son interprovinciales, el **Jefe de Servicio de Equipamiento y Uso Público**). Los aprueba **Resolución del Director General** de la Red de ENP, previo informe de la **Junta Rectora**.
+- **PUP provinciales**: uno por **provincia**, para los ENP sin programa propio, **montes públicos no protegidos y vías pecuarias**. Los coordina el **Delegado** provincial y los aprueba el **Consejo de Dirección de la Consejería**.
+> Ojo: PUP de un espacio → **Director General** (con informe de la Junta Rectora). PUP provincial → **Consejo de Dirección**.
+
+## 7. Instalaciones y equipamientos
+- **Instalaciones** (soporte físico), **servicios** (atenciones a personas) y **equipamientos** (instalaciones + servicios).
+- **Equipamiento básico**: **centro de visitantes, punto de información, mirador, observatorio de fauna, sendero señalizado y aulas de la naturaleza** (incluye aulas del mar).
+- **Complementario**: área recreativa, carril cicloturístico, zona de acampada controlada y campamentos juveniles, refugios y refugios-vivac, ecomuseos y salas de exposición, jardines y colecciones botánicas, parques de fauna silvestre, complejos de uso público y **vías verdes**.
+- **Turístico** (no es uso público): casas rurales, complejos ecoturísticos, hoteles de montaña, campamentos de turismo, restaurantes.
+- La **calidad del servicio prima** sobre invertir en nuevos equipamientos; la **rehabilitación prima** sobre construir; el **mantenimiento** es factor limitante. **Manual de Diseño, Construcción, Dotación y Explotación de Equipamientos**: **Resolución de 2 de marzo de 2000** de la Viceconsejería.
+- Cada **Parque Natural**: oferta básica con **centro de visitantes** (más de uno si hay varias comarcas), **senderos** y **miradores u observatorios**.
+- **Senderos señalizados**: equipamientos fundamentales; 3 tipos (**fáciles, de dificultad media y difíciles**); lógica de red (**Red Andaluza de Itinerarios**), titularidad pública, prioridad de la **señalización y balizamiento**, preferencia por el **trazado circular** y la **seguridad** como criterio prioritario.
+- **Aulas de naturaleza**: ámbito provincial, **1 por provincia**.
+- **Red Andaluza de Jardines Botánicos y Micológico** (desde **2001**): **11 jardines**; 3 programas (conservación, educación y difusión fitoturística); la **Ley 8/2003** los considera centros de conservación, recuperación y reintroducción. **La Trufa** (micológico) es de representación regional. Fuera de la red: **colecciones botánicas**.
+- Plan de **refugios** con la **Federación Andaluza de Montaña** (integrado en el Plan Nacional) y **parques de fauna silvestre** en fincas públicas de caza mayor.
+- Tipos según la función (web de la Consejería): **recepción** (centro de visitantes, ecomuseo, punto de información), **interpretación** (carril cicloturista, mirador, observatorio, sendero), **educación** (aula de la naturaleza, jardín botánico, parque de fauna), **recreo** (área recreativa), **alojamiento** (refugio, refugio-vivac, zona de acampada controlada) y **turísticos**.
+- Los ENP andaluces tienen **en torno a 1.000 equipamientos**. Elementos imprescindibles: **espacio físico** y **proyecto** de comunicación, interpretación o educación.
+
+## 8. Centros de visitantes
+- Principales equipamientos de **recepción** de los ENP de la RENPA.
+- Disponen de **sala de exposiciones**, **atención personalizada**, **sala RENPA** (ecosistemas andaluces), **tienda RENPA** (productos con la **Marca Parque Natural de Andalucía**) y **sala de usos múltiples** (audiovisuales adaptados).
+- Programas: **«La Naturaleza y Tú»** (escolares) y **«Naturaleza para todos»** (personas con diversidad funcional).
+- Algunos: Los Yesares (Karst en Yesos de Sorbas), Las Amoladeras (Cabo de Gata), Fábrica de Hielo (Doñana, Cádiz), El Bosque (Grazalema), Huerta Grande y El Aljibe (Alcornocales), El Dornajo (Sierra Nevada, Granada), Laujar de Andarax (Sierra Nevada, Almería), El Acebuche, El Acebrón, La Rocina y Los Centenales (Doñana, Huelva), Anastasio Senra (Marismas del Odiel), Torre del Vinagre y Río Borosa (Cazorla), Torcal Alto, José Antonio Valverde (Fuente de Piedra y Doñana, Sevilla).
+
+## 9. Señalización de uso público
+- **Manual de Señalización de Uso Público**: **Orden de 6 de junio de 2005**. Ámbito: **ENP de Andalucía**.
+- **Servicios, instalaciones y señalización**: los **3 pilares** del modelo de uso público.
+- **Entrada**: solo identidad corporativa; formato **mayor** (Parques Naturales por vías principales) y **menor**. **Perimetral**: límites legales.
+- **Direccional**: itinerario preferente; **≤ 10 km** de la instalación (**25 km** para centros de visitantes y puntos de información); **2 bandejas y 3 líneas** como máximo; **2 pictogramas** máximo; sin distancia si es **< 50 m**.
+- **Localización**: proximidad de la instalación, dentro del ENP; nunca a **menos de 50 m**; formato pequeño.
+- **Orientativa**: en cruces y bifurcaciones; máximo **4 placas de 2 líneas**.
+- **Identificación**: **3 formatos**; alternativa a la de **identificación y recomendaciones** (nunca juntas).
+- **Interpretativas**: mapa de uso público (orientado al **norte**), **temáticas** (≤ **4 imágenes**), **complementaria** (≤ **2 imágenes**), **de hito**, **panorámica** (en miradores) y **complementaria del paisaje** (visitante familiarizado; aspectos evolutivos).
+- **Itinerario**: **inicio** (vertical u horizontal; margen **derecho**; ficha técnica con longitud, duración solo ida a **2-3 km/h** y dificultad), **baliza** y **fin de itinerario**. El mapa se orienta según la marcha (al sur solo si el trazado va hacia el sur).
+
+## 10. Senderos: Ley 3/2017 y Decreto 67/2018
+- **Ley 3/2017, de 2 de mayo**: **sendero** = itinerario que transcurre **en su mayor parte por el medio rural** por caminos tradicionales, sendas o pistas, habilitado para la marcha y el excursionismo (a pie y a veces en bicicleta o caballería). Son **instalaciones multifuncionales**.
+- **Usos principales (art. 4)**: **medioambiental**, **deportivo** (instalación deportiva no convencional, Ley 5/2016 del Deporte) y **turístico**.
+- **Decreto 67/2018, de 20 de marzo** (la academia pone «20 de mayo»): senderos de **uso deportivo**. La Consejería de medio ambiente puede **restringir** usos (ecosistemas sensibles, riesgo de incendio, especies protegidas).
+| Tipo (art. 9) | Longitud | Marcas |
+|---|---|---|
+| **GR** gran recorrido | **> 50 km** | **blanco y rojo** |
+| **PR** pequeño recorrido | **10 a 50 km** | **blanco y amarillo** (PR-A) |
+| **SL** sendero local | **< 10 km** | **blanco y verde** (SL-A) |
+- **Variantes** (salen y vuelven al sendero), **derivaciones** (desde un GR o PR hasta un elemento de interés), **enlaces** (unen senderos) y **senderos internacionales** (Asociación Europea de Senderismo). Numeración: **Federación Andaluza de Montañismo**.
+
+## 11. Educación ambiental y sensibilización
+- **Sensibilización**: despertar interés y preocupación. **Educación ambiental**: proceso **más amplio y continuado** (conocimientos, valores, competencias, capacidad crítica). Hoy la Junta habla de **educación para la sostenibilidad**.
+- **LEGAM (Ley 2/2026, de 12 de marzo), art. 19**: la Junta promoverá la educación y sensibilización para la sostenibilidad (y las medidas del **art. 73 de la Ley 3/2023**); atención especial a la **formación**, las **campañas de sensibilización** y la **orientación a las personas consumidoras**; la Consejería **podrá** elaborar programas de actuación.
+- **EAdEA** (Estrategia Andaluza de Educación Ambiental): elaboración desde **febrero de 2001** con proceso **participativo**; presentada en el **III Congreso Andaluz de Educación Ambiental**; incorporada al **PMA 2004-2010** (Consejo de Gobierno, **14/09/2004**). Referentes: **Libro Blanco de la Educación Ambiental en España**, Estrategia de Desarrollo Sostenible de la UE de 2001 y **VI Programa de Acción** (2002-2012). **Vigencia 2004-2010**: hoy es solo antecedente (catálogo **REDIAM**).
+- **Líneas actuales** («Sensibilización y Educación para la Sostenibilidad»): medio natural (Red de Viveros, Jardines Botánicos), ENP (desde **2003**), residuos (**RECAPACICLA**), cambio climático (incendios en **interfaz urbano-forestal**, **FEDER 2021-2027**), litoral, ámbito local (**Red REVERSA**), empresas (**Kit Sostenible**, pymes) y divulgación (**Educa Bus**, itinerante).
+- Formación: **Plan Andaluz de Formación Ambiental** y **Centro de Capacitación y Experimentación Forestal de Cazorla**. La **REDIAM** informa y divulga (Informe de Medio Ambiente en Andalucía).
+> Ojo: el **Decreto 200/2007** (Registro Andaluz de Centros de Educación Ambiental) está **derogado** y salió del tema en 2024. El programa **Puertas Verdes** se suprimió en 2026.
+
+## 12. Voluntariado ambiental
+- Participación **libre, solidaria, altruista y sin contraprestación económica**, **a través de entidades de voluntariado**. Norma básica: **Ley 4/2018, de 8 de mayo, Andaluza del Voluntariado**.
+- **Reglamento Forestal**: título II, capítulo III, **arts. 36-39**. Voluntarios: personas físicas integradas en **grupos sociales, grupos locales de pronto auxilio o Agrupaciones de Defensa Forestal**. Tareas (art. 37): **vigilancia** (también de áreas incendiadas), **información y sensibilización**, **mantenimiento y restauración**, **repoblación**, **censos**, señalización, litoral y atención a visitantes. La Consejería puede exigir un **coordinador técnico** por proyecto. Derechos y deberes: antes Decreto 45/1993 (derogado), hoy **Ley 4/2018**.
+- **Programa de Voluntariado Ambiental de Andalucía**: más de **5.000 voluntarios al año** y más de **170.000 horas**.
+- **Vigente**: **Programa de Fomento del Voluntariado en ENP de Andalucía** (ENP y sus **áreas de influencia socioeconómica**), financiado por el **FEDER 2021-2027, línea RSO2.7.A**. **Fases**: diagnóstico participativo (foros territoriales) → inventario de entidades y proyectos → elaboración del programa → ejecución → evaluación (memoria final).
+- **Derechos**: seguro de accidentes, enfermedad y responsabilidad civil; **reembolso de gastos autorizados**; acreditación; certificación; cesar libremente… **Deberes**: rechazar **cualquier contraprestación**, confidencialidad, seguir instrucciones, comunicar la renuncia con antelación…
+> Ojo: el voluntariado se hace **siempre dentro de una entidad y un programa organizado**; no son actuaciones espontáneas ni trabajo remunerado.
+
+## 13. Turismo en el medio natural
+- **CETS** (Carta Europea de Turismo Sostenible): iniciativa de la **Federación EUROPARC** (creada en **1973**; **39 países**); método y **compromiso voluntario**. **Fase I** (2001): acreditación del **espacio**; **Fase II**: adhesión de **empresas**; **Fase III** (2015): **agencias de viaje**. **10 principios** (estrategia y plan de acción, calidad, información, productos genuinos, control de flujos…).
+- **Andalucía**: trabajos desde **2003**, primeros acreditados en **2004** (Sierra Nevada, Cazorla, Grazalema, Alcornocales, Aracena); **20 espacios** acreditados.
+- **Decreto 20/2002**, de 29 de enero (turismo en el medio rural y turismo activo): **medio rural** a **más de 1.500 m de la playa** (y los establecimientos en **diseminado**). **Turismo activo**: actividades deportivas en la naturaleza con **riesgo o esfuerzo**; **33 actividades** en el **Anexo V**. Requisitos de las empresas: **seguro de 600.000 € por siniestro**, **declaración responsable** en el **Registro de Turismo de Andalucía** y **personal cualificado**. La **Red Andaluza de Itinerarios** la promocionan las Consejerías de Turismo y de Medio Ambiente.
+- **Orden de 20 de marzo de 2003** (conjunta Turismo y Medio Ambiente): obligaciones y condiciones ambientales del turismo activo. La Delegación de Turismo traslada a la de Medio Ambiente la comunicación previa en **10 días**. **Anexo 1**: en cualquier lugar; **Anexo 2**: vías pecuarias y terrenos forestales; **Anexo 3**: ENP.
+- **Autorización** de la **Delegación Provincial de Medio Ambiente**: solicitada por empresa inscrita; periodo **≤ 2 años**; resolver en **2 meses**; **silencio positivo**; validez **2 años renovable**; solo a **efectos medioambientales**. En ENP, **memoria anual**.
+- Condiciones destacadas: vuelos a **> 500 m** de nidos de rapaces del **1 de diciembre al 31 de agosto**; quads y todoterrenos a **40 km/h** en caminos de tierra y por vías de **más de 2 m** de ancho; **quads prohibidos en todos los ENP**; caravanas de **4 o más** todoterrenos necesitan autorización en ENP; en ENP solo **parapente y ala delta** como vuelo libre; heliesquí, heliexcursión, paracaidismo y ultraligero **prohibidos**; espeleología solo en **cavidades designadas**.
+> Ojo: el Decreto 20/2002 fija **1.500 m** desde la playa; la Orden de 2003, **500 m** a nidos de rapaces y **40 km/h**.
+`;
