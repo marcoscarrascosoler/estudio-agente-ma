@@ -675,6 +675,67 @@ R[6]=`## 1. Concepto, tipos y competencias
 - **REVERMED** (Red Verde del Mediterráneo): más de **10.000 km** del sur de Portugal al sur de Italia. En Andalucía, **3.706 km**: **64 % vías pecuarias**, 21 % vías verdes, 8 % senderos y caminos rurales, 6 % tramos urbanos.
 - **GUADITER** (28/01/2009, POCTEP España-Portugal 2007-2013, FEDER): itinerario ambiental transfronterizo del **Bajo Guadiana**. Su continuación, **UADITURS**: **191,26 km** de vías pecuarias.
 `;
+R[7]=`## 1. Botánica básica y caracteres culturales
+- **Espermatofitas** (plantas con semilla): **gimnospermas** (semilla «desnuda», sin flor ni fruto verdaderos; conos o piñas → **resinosas o coníferas**) y **angiospermas** (óvulos en ovario cerrado, flores y frutos → **frondosas**; mono- y dicotiledóneas).
+- **Nomenclatura binomial** (Linneo, *Species Plantarum*, **1753**): **género** con mayúscula inicial y **epíteto específico** en minúscula, en latín y resaltado (*Lynx pardinus*).
+| Por crecimiento | Altura |
+|---|---|
+| **Herbáceas** | Tallo no leñoso, vida corta |
+| **Matas o subarbustos** | Leñosas, **< 1 m** |
+| **Arbustos** | **1-3 m** (hasta 5), ramificados desde la base |
+| **Árboles** | **> 5 m**, tronco que se ramifica en altura |
+- **Raunkiaer** (estrategia ante la época desfavorable): **terófitos** (semilla) · **geófitos** (bajo el suelo: bulbos, rizomas) · **hemicriptófitos** (yemas a ras de suelo) · **caméfitos** (yemas a **< 25 cm**) · **fanerófitos** (yemas a **> 25 cm**: nanofanerófitos = arbustos; macrofanerófitos = árboles).
+- **Caracteres culturales**: **habitación** (linneanas = amplia; jordanianas = reducida) · **temperamento** (especies de **luz** o heliófilas, 2-3 años de sombra · **media luz**, 5-6 años · **media sombra**, 15-20 años · **sombra** o umbrófilas, hasta 50 años) · **estación** · **porte** (natural y forestal) · **longevidad** (la forestal suele ser mayor) · **crecimiento** (lento → más longevas y mejor madera) · **reproducción** (sexual por semilla; asexual por estaquilla, acodo o brotes de cepa y raíz).
+
+## 2. Especies forestales andaluzas
+- **Gimnospermas**: Taxaceae (*Taxus baccata*) · Pinaceae (**pinsapo** *Abies pinsapo*, pinos *halepensis*, *pinea*, *pinaster*, *nigra*, *sylvestris*, canario e insigne, cedros) · Cupressaceae (cipreses, enebros y sabinas, *Tetraclinis*).
+- **Fagaceae**: encina, alcornoque, quejigo, quejigo moruno, melojo, coscoja y castaño. Otras: acebuche (Oleaceae), algarrobo y retama (Fabaceae), madroño y brezos (Ericaceae), lentisco y cornicabra (Anacardiaceae), palmito (Arecaceae), adelfa (Apocynaceae), tarajes (Tamaricaceae), esparto (Poaceae).
+- **Pinsapo**: endemismo bético-rifeño de sombra; Sierra de las Nieves, Sierra Bermeja y Grazalema; **EN** en el CAEA, con plan propio.
+- **Encina**: la más extendida; indiferente al sustrato. **Alcornoque**: silicícola (Los Alcornocales); corcho. **Pino carrasco**: el más resistente a la sequía; calizas del este. **Piñonero**: arenas costeras (Doñana). **Laricio**: Cazorla, Segura y Las Villas. **Silvestre**: relictos de Sierra Nevada y Baza.
+
+## 3. Árboles singulares, bosques isla y matorral
+- **Catálogo Andaluz de Árboles y Arboledas Singulares**: lo crea el **art. 18 de la Ley 8/2003** y lo regula el **art. 49 del Decreto 23/2012**. Singularidades: morfológicas o dendrométricas, longevidad o belleza, rareza, emplazamiento poco habitual, valor histórico o cultural, valor paisajístico. Procedimiento **de oficio**, por **Orden** de la persona titular de la Consejería publicada en el BOJA. Cualquiera puede **solicitarlo**: la DG resuelve en **6 meses** y el **silencio es estimatorio**. Por motivos históricos o culturales hace falta el informe **vinculante** de Patrimonio Histórico.
+- **Bosques isla** (inventario desde **1998**): entre **1 y 1.000 ha**, aislados en una matriz agrícola y con **cobertura arbórea > 50 %**. Hay **1.091** bosques isla (**43.662,50 ha**, el **0,5 %** de Andalucía). La provincia con más bosques isla es **Huelva** (204) y la de más superficie, **Granada** (≈ 20 %).
+- **Setos**: longitud **≥ 100 m** y anchura **≥ 5 m**. Hay **604** setos (**481,34 km**), sobre todo en **Cádiz** (43 %). El tipo más frecuente es el de **acebuches y lentiscos** (49 %).
+- **Matorral**: 1) **permanente** (por frío o viento: enebros y sabinas rastreros, parameras; por sequía: Almería, < 300 mm) · 2) **serial de alta diversidad**: **1.ª etapa**: **matorral noble**: **maquia** (ácidos) y **garriga** (básicos); **2.ª etapa**: espinar y matorral de leguminosas (retama, escobas) · 3) **serial de bajo nivel evolutivo**: **3.ª etapa**: jarales (ácidos), brezales (ácidos y húmedos), romerales y tomillares (básicos). Estos últimos son matorrales pioneros con alto riesgo de incendio.
+
+## 4. Vertebrados protegidos de Andalucía
+- **LAESRPE → CAEA** (Ley 8/2003 y Decreto 23/2012): **EX** (extinta, categoría andaluza), **EN** (requiere plan de **recuperación**) y **VU** (requiere plan de **conservación**). Los planes andaluces se aprueban por **grupos**: necrófagas, esteparias, aves de humedales, peces e invertebrados epicontinentales… Hay planes propios del **lince** y del **águila imperial**.
+| Especie | Categoría | Dato clave |
+|---|---|---|
+| **Lince ibérico** | EN | **2.663** en la Península (2025); **885** en Andalucía. Principal amenaza: **atropellos** (212 de 273 muertes no naturales en 2025). Depende del **conejo** |
+| **Águila imperial** | EN | **≈ 30 → 176 parejas** (2025). Amenaza: **electrocución** |
+| **Quebrantahuesos** | EN | Reintroducido en **Cazorla** (Guadalentín, sueltas desde 2006): 102 aves liberadas hasta 2025 |
+| **Buitre negro** | VU | Colonias de **Sierra Morena** (Sierra Pelada, sierra norte de Sevilla, Hornachuelos, Andújar) |
+| **Malvasía cabeciblanca** | EN | ~22 aves en los años 70 → **> 2.000** en España; amenaza: **hibridación con la malvasía canela** |
+| **Focha moruna** | EN | En **situación crítica**; en Europa solo cría en Andalucía |
+| **Torillo andaluz** | EN | **Extinto en estado silvestre**; cría *ex situ* en el **Zoobotánico de Jerez** (2026) |
+| **Ibis eremita** | **EX** | **Proyecto Eremita** en **La Janda**: 47 parejas en 2025 |
+| **Tortuga mora** | EN | Doñana y Almería; expolio como mascota |
+- **Otros EN**: garcilla cangrejera, porrón pardo, avetoro, fumarel común, cerceta pardilla, avutarda, sisón, alondra ricotí, milano real, alimoche, cigüeña negra, pardela balear, murciélago patudo, marsopa, esturión, jarabugo, salinete, fartet, bogardilla, lamprea marina.
+- **VU destacados**: águila perdicera, aguilucho cenizo (se le salvan los nidos en la cosecha), ganga, ortega, gaviota de Audouin, cetáceos (orca del Estrecho, delfín mular, cachalote…), murciélagos cavernícolas, topillo de Cabrera, galápago europeo, tortuga boba, lagartija de Valverde, sapo partero bético, fraile y **caballito de mar de hocico largo** (2026).
+> Ojo: amenazas comunes: **hábitat**, **mortalidad no natural** (tendidos, venenos, atropellos), **falta de conejo o de carroña**, **desecación de humedales**, **EEI** y **plumbismo**.
+
+## 5. Especies exóticas invasoras (listado y control)
+- La **normativa** (Reglamento (UE) 1143/2014, Ley 42/2007 y RD 630/2013) está en el **Tema 4**. El Tema 7 recoge el **listado** (actualizado por la academia en diciembre de 2026: ● detectadas en Andalucía; ▲ nuevas entradas) y el **control**.
+- **Fases**: introducción → establecimiento → expansión → impacto. Prioridades: **prevención > detección temprana y respuesta rápida > control y contención**.
+- **Nuevas en el catálogo**: **2025** (Orden TED/452/2025): polilla del boj, avispón oriental, pleco, *Mauremys* (excepto *M. leprosa*) y *Pseudemys*. **2026** (Orden TED/1096/2026): *Axonopus fissifolius*, *Hydrocharis* spp., *Paspalum notatum* y *P. vaginatum*, *Stenotaphrum secundatum* y cerdo vietnamita (*Sus scrofa* var. *domestica*).
+| EEI en Andalucía | Clave |
+|---|---|
+| **Alga asiática** (*Rugulopteryx okamurae*) | En Andalucía desde **2016** (bahía de Algeciras). Catalogada en **2020**. **Estrategia nacional de 2022**. **Plan andaluz de julio de 2025**. Prohibido sacar biomasa fresca de Andalucía |
+| **Camalote** e *Hydrocharis* | Cubren la lámina de agua (Guadaira, canal de Alfonso XIII). Control con barreras flotantes y sacaderas |
+| **Uña de gato** (*Carpobrotus*) | Dunas litorales. Arranque manual |
+| **Ailanto** | Alelopatía y rebrote de raíz. Tratamiento químico localizado |
+| **Mejillón cebra** | Obstruye conducciones. Desinfección de embarcaciones |
+| **Picudo rojo** | Mata palmeras. Trampas de feromonas |
+| **Cangrejo rojo** | Marismas del Guadalquivir (años 70). Transmite la **afanomicosis** al cangrejo autóctono |
+| **Galápago de Florida** | Compite con el galápago europeo y el leproso. Trampeo |
+| **Cotorras argentina y de Kramer** | Plagas urbanas (Sevilla, Málaga). Nidos sobre tendidos |
+| **Malvasía canela** | Se hibrida con la cabeciblanca. Eliminación |
+| **Arruí** | Llegó desde Murcia (1970). Compite con la cabra montés |
+- **Programa Andaluz para el Control de las EEI** (Plan de Medio Ambiente **2004-2010**; trabajos preliminares 2004-2006). Dos líneas: **prospección, control y erradicación** de EEI prioritarias y **mejora del conocimiento** (inventario y líneas de acción). Criterios: posibilidad de erradicar e impacto en especies catalogadas, ecosistemas, economía y salud.
+> Ojo: tras la eliminación hay que hacer **seguimiento y control de las reinvasiones**. El agente **detecta, comunica, vigila** la tenencia, comercio y suelta (prohibidos por el art. 64 de la Ley 42/2007) y **denuncia**.
+`;
 R[17]=`## 1. Competencias y RENPA
 - **Art. 57.1 del Estatuto**: competencia **exclusiva** de Andalucía en **delimitación, regulación, ordenación y gestión integral** de los ENP (incluidas aguas marítimas de su jurisdicción, corredores biológicos y hábitats) y en la **declaración** de cualquier figura de protección. (Legislación básica estatal: art. 149.1.23.ª CE.)
 - **Ley 2/1989**, de 18 de julio (Inventario de ENP de Andalucía), **art. 18**: la **administración y gestión** de los ENP corresponde a la Junta, a través de la Consejería de Medio Ambiente.
