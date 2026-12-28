@@ -1,5 +1,5 @@
 /* Modo sin conexión: primero intenta la red (para recibir actualizaciones) y, si no hay, usa la copia guardada. */
-const CACHE = "estudio-ama-v25";
+const CACHE = "estudio-ama-v26";
 const FILES = ["./", "index.html", "data.js", "academia.js", "oficiales.js", "supuestos.js", "resumenes.js", "comunes.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
