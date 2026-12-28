@@ -589,6 +589,92 @@ R[5]=`## 1. Marco competencial y normas
 > Ojo: el **Plan Forestal Español** es de **2002**; el **Plan Forestal Andaluz**, de **1989**.
 `;
 
+R[6]=`## 1. Concepto, tipos y competencias
+- **Vías pecuarias**: rutas o itinerarios por donde discurre o ha venido discurriendo tradicionalmente el **tránsito ganadero** (art. 1.2 Ley 3/1995). Pueden destinarse a **usos compatibles y complementarios**, con **prioridad del tránsito ganadero** y otros usos rurales.
+- **Cifras**: en España, **125.000 km** (1 % del territorio, unas 450.000 ha). Andalucía tiene la red más extensa: **32.728 km** (IMA 2019; unas 111.000 ha). El tipo más representado son las **veredas**, seguidas de cañadas, cordeles y coladas.
+- **Tránsito ganadero**: **estante** (no sale del municipio) · **trasterminante** (dehesas de pueblos vecinos, < 100 km) · **trashumante** (desplazamientos semianuales, > 100 km y hasta 400 km).
+- **Competencias**: legislación básica del **Estado** (art. 149.1.23.ª CE) → **Ley 3/1995, de 23 de marzo**. **Andalucía**: competencia **exclusiva** (art. 57.1 EA; antes art. 13.7 de la LO 6/1981). Traspaso por el **RD 1096/1984**; adscritas a Medio Ambiente por el **Decreto 156/1994**. Reglamento: **Decreto 155/1998, de 21 de julio**.
+- En Parques Naturales, Parques Nacionales y Reservas Naturales, el uso de las vías lo determina el **PORN** (y en los Parques, también el **PRUG**): DA 3.ª Ley 3/1995.
+- **Definiciones**: descansadero (ensanche para descansar o pernoctar) · abrevadero · majada (recoge de noche al ganado y a los pastores) · mallata (refugio de los puertos) · mojones o hitos · ramales · coladas (más estrechas que las veredas) · aprisco · **Cañada Real** (los reyes cobraban derechos) · realengas · **Mesta** (siglo XIII) · agostadero · estivadero · contaderos · chozos.
+
+## 2. Ley 3/1995: naturaleza, tipos y potestades
+- **Art. 2**: **dominio público de las CC. AA.**: **inalienables, imprescriptibles e inembargables** (art. 132 CE).
+- **Art. 3**: fines: regular el uso, defender su integridad, **garantizar el uso público** y asegurar su conservación. El MAPA puede dar ayudas y asistencia técnica.
+| Tipo (art. 4) | Anchura máxima |
+|---|---|
+| **Cañada** | **75 m** |
+| **Cordel** | **37,5 m** |
+| **Vereda** | **20 m** |
+| Colada, abrevaderos, descansaderos, majadas | Lo que fije la **clasificación** |
+- Denominaciones consuetudinarias: azagadores, cabañeras, carreradas, galianas, ramales, traviesas… (en Andalucía, además, padrones, realengas, veredas de carne, veintenas).
+- **Art. 5**: potestades de las CC. AA.: **investigar**, **clasificar**, **deslindar**, **amojonar**, **desafectar** y cualquier otro acto. **Art. 6**: creación, ampliación y restablecimiento → **declaración de utilidad pública** a efectos expropiatorios.
+- **Clasificación** (art. 7): acto **declarativo** que determina la **existencia, anchura, trazado** y demás características físicas.
+- **Deslinde** (art. 8): define los **límites** conforme a la clasificación; incluye la relación de **ocupaciones, intrusiones y colindancias**; declara la **posesión y la titularidad demanial**, que **prevalece sobre el Registro**; es título para rectificarlo e **inmatricular**. Acciones civiles: prescriben a los **5 años**. Audiencia: **Ayuntamiento, colindantes y organizaciones ambientales**.
+- **Amojonamiento** (art. 9): señaliza los límites con carácter **permanente**.
+- **Desafectación** (art. 10): terrenos no aptos para el ganado ni para usos compatibles o complementarios → **bienes patrimoniales** (prevalece el interés público o social).
+- **Modificación del trazado** (art. 11): interés público (y excepcionalmente particular), **previa desafectación**, garantizando integridad superficial y continuidad; **consulta previa** (corporaciones locales, Cámaras Agrarias, OPA, organizaciones ambientales) e **información pública de 1 mes**. En obras públicas, pasos al mismo o distinto nivel en los cruces (art. 13).
+> Ojo: **clasificación** = existencia y anchura (declarativa) · **deslinde** = límites y titularidad · **amojonamiento** = hitos. El deslinde **prevalece sobre el Registro de la Propiedad**.
+
+## 3. Ley 3/1995: ocupaciones, usos y Red Nacional
+- **Ocupaciones temporales** (art. 14): interés público (excepcionalmente particular), sin alterar el tránsito ganadero; **máximo 10 años** renovables; información pública **1 mes** e **informe del Ayuntamiento**.
+- **Aprovechamientos** (art. 15): frutos y productos no utilizados por el ganado; **temporales, máximo 10 años**, con **publicidad y concurrencia**; revisables si cambian los supuestos o por fuerza mayor. El precio público se destina a **conservación, vigilancia y mejora**.
+- **Usos compatibles** (art. 16): usos **tradicionales agrícolas** sin naturaleza de ocupación; **plantaciones lineales, cortavientos u ornamentales**; maquinaria agrícola respetando la **prioridad del ganado**. Vehículos motorizados no agrícolas: solo **excepcionalmente** y para uso concreto (nunca al transitar el ganado ni en vías de interés ecológico o cultural); si es actividad de servicios, **declaración responsable con 15 días** de antelación.
+- **Usos complementarios** (art. 17): **paseo, senderismo, cabalgada** y deporte en vehículos **no motorizados**; instalaciones **desmontables** con informe del Ayuntamiento y autorización (o declaración responsable 15 días antes); restricciones temporales posibles.
+- **Red Nacional** (art. 18): **todas las cañadas** y las vías que den continuidad entre **dos o más CC. AA.**, más las de enlace **interfronterizo**. Desafectaciones y expropiaciones: competencia autonómica, previo informe estatal. Su señalización indica la integración en la Red; los actos se incorporan al **Fondo Documental**.
+> Ojo: **RD 925/2026, de 28 de octubre** (BOE 29/10/2026): desarrolla la **Red Nacional (≈ 11.393 km)**. La coordina el **MITECO** (DG de Biodiversidad, Bosques y Desertificación), que gestiona el Fondo Documental; las CC. AA. siguen **clasificando, deslindando y amojonando**. Crea el **Comité de Vías Pecuarias** (Tema 4). La academia aún no lo ha incluido en el tema.
+
+## 4. Ley 3/1995: infracciones y sanciones
+| Gravedad | Conductas (art. 21) | Multa (art. 22) | Prescripción infracción / sanción |
+|---|---|---|---|
+| **Muy grave** | Alterar **hitos o mojones** · **edificar** u obras no autorizadas · obstáculos que **impidan totalmente** el tránsito · daños que impidan el uso y **ocupación sin título** | **30.050,61 – 150.253 €** | **5 años / 3 años** |
+| **Grave** | **Roturación o plantación** · **vertidos** · **corta o tala** · aprovechar frutos sin autorización · obras **provisionales** · **obstruir** la vigilancia · **2 leves en 6 meses** · declaración responsable | **601,01 – 30.050,60 €** | **3 años / 2 años** |
+| **Leve** | Daños **sin impedir** el tránsito · incumplir el título · incumplir prohibiciones | **60,10 – 601 €** | **1 año / 1 año** |
+- **Reparación** (art. 20): restaurar la vía a su estado previo (o recuperar otro espacio); ejecución **subsidiaria**; **multas coercitivas ≤ 20 %** de la multa.
+- Responsabilidad **solidaria** si no se puede determinar la participación; **non bis in idem**. Si hay posible **delito**: traslado al **Ministerio Fiscal** y suspensión del procedimiento (art. 23).
+- Sanciones muy graves firmes: se **publican**. Competencia sancionadora: **CC. AA.** (art. 25). Procedimiento sancionador en Andalucía: **10 meses** (Ley 9/2001).
+
+## 5. Reglamento andaluz (Decreto 155/1998): disposiciones generales
+- Fines ambientales añadidos (art. 4): **biodiversidad, intercambio genético, movilidad de la vida salvaje, paisaje rural** y uso público.
+- **Fondo documental** en la Consejería (censo de vías clasificadas, deslindadas y amojonadas); su información esencial va al **Informe de Medio Ambiente** anual (art. 6).
+- **Red Andaluza de Vías Pecuarias** (art. 7): todas las vías del territorio andaluz (algunas, además, en la Red Nacional).
+- Potestades (art. 8): **planificación**, investigación, clasificación, deslinde, amojonamiento, **recuperación**, desafectación y **modificación del trazado**. La Consejería puede calificar vías de **actuación preferente**.
+- **Quién**: inician el **Viceconsejero** (clasificación, deslinde, desafectación, trazado) o el **Delegado** (amojonamiento, recuperación); instruyen las **Delegaciones**; resolvía la **Secretaría General Técnica**, hoy la **DG de Política Forestal y Biodiversidad** (Decreto 200/2026, art. 7.2.n).
+> Ojo: el Reglamento habla de «recurso ordinario» (Ley 30/1992); hoy es **recurso de alzada**. «Delegación Provincial» = hoy **Delegación Territorial**.
+
+## 6. Reglamento: procedimientos de defensa
+| Procedimiento | Inicio | Claves | Plazo |
+|---|---|---|---|
+| **Clasificación** | De oficio, **Viceconsejero** | Operaciones anunciadas en el **BOP 20 días** antes; información pública **1 mes + 20 días**; BOJA | **18 meses** (caducidad) |
+| **Deslinde** | De oficio o **a instancia** (presupuesto y tasa) | Amojonamiento provisional; anotación marginal; informe del **Gabinete Jurídico** | **18 meses** · urgencia: mitad · **abreviado: 9 meses** (conformidad de todos) |
+| **Amojonamiento** | **Delegado** | Notificación **15 días** antes; las **coordenadas absolutas** valen como amojonamiento | — |
+| **Recuperación** | **Delegado** (de oficio o a instancia) | **En cualquier momento**; alegaciones 15 días; apercibimiento de **1 mes** para cesar | **6 meses** |
+| **Desafectación** | De oficio, **Viceconsejero** | Excepcional; pasa a **bien patrimonial** (Inventario General) | 12 meses → **10 meses** (Ley 9/2001) |
+| **Modificación del trazado** | De oficio o a instancia | Información pública 1 mes + 20 días; el nuevo trazado se considera **clasificado y deslindado** | **12 meses** |
+- Ampliación de plazos: como máximo la **mitad** del plazo inicial.
+
+## 7. Reglamento: planeamiento, ocupaciones y usos
+- **Planeamiento** (art. 39): las vías pueden ser **suelo no urbanizable de especial protección** o **sistema general de espacios libres** (no computan para el estándar). Informe de la Consejería al planeamiento general en **1 mes**; en obras públicas, **15 días**.
+- **LISTA (Ley 7/2021, DA 4.ª)**: **desafectación implícita** de tramos con características de **suelo urbano** a la entrada en vigor de la LOUA y clasificados como urbanos; también en el **Hábitat Rural Diseminado**. Instrucción en **9 meses**, información pública de 20 días.
+- **Ocupaciones**: solicitud razonada + **aseguramiento de daños ambientales**; el Ayuntamiento es interesado; resuelve el **Delegado** en **6 meses** (silencio **desestimatorio**). **Renovación**: pedirla **4 meses** antes; se resuelve en **3 meses**.
+- **Usos compatibles**: autorización si alteran las características físicas de la vía (**2 meses**, desestimatorio). Exentos de autorización para circular con vehículos: **titulares de explotaciones colindantes y sus trabajadores**.
+- **Usos complementarios** (incluye el **cicloturismo**): autorización del Delegado si es **actividad colectiva y organizada** (pedirla **15 días** antes); con equipamientos, informe del Ayuntamiento en **10 días**; deben ser **desmontables**.
+- Las vías deben estar **libres de cerramientos y obstáculos** (art. 54.3). Por **Orden del Consejero** se pueden restringir usos por ecosistemas sensibles, riesgo de incendio o especies protegidas.
+- **Vigilancia**: Delegaciones; pueden colaborar los **voluntarios ambientales** acreditados. **Sanciona**: Delegado (leves y graves hasta 1.000.000 pts) · SGT/DGPFB (graves hasta 5.000.000 pts) · **Viceconsejero** (muy graves hasta 25.000.000 pts).
+
+## 8. Planificación: PMA, PFA y Plan de Recuperación
+- **PMA Horizonte 2017**: vías pecuarias en el **Área 3** (Gestión integral del medio natural) y el **Área 5** (Sostenibilidad urbana). Clasificados 35.922,41 km; en 2010 se deslindaron 846,34 km.
+- **Plan Forestal Andaluz**: consolidación de la propiedad pública (montes y vías pecuarias); 2 de sus 16 objetivos se refieren a las vías. Vigente: **Adecuación Horizonte 2030** (Tema 5).
+- **Plan para la Recuperación y Ordenación de la Red de Vías Pecuarias**: **Acuerdo de 27 de marzo de 2001** (inicio: Orden de 16/10/1998; DA 3.ª del Reglamento). Objetivo: **definir la Red Andaluza** (vías recuperables con potencial para algún uso) y sus prioridades.
+- Usos: **agrario** (ganadería trashumante, itinerante, comunicaciones agrarias) · **turístico-recreativo** (romerías, cabalgada, senderismo, cicloturismo) · **ecológico** (corredores para el **lince** y conexión de espacios naturales).
+- **Red Básica**: 33.071 km de partida → **31.746 km** (se excluyen solapes con infraestructuras y embalses y tramos sin continuidad). **Red Andaluza: 25.200 km** (1.113 km en poblaciones).
+- Corredores del lince: **matorral de 1-2 m** con cobertura **≥ 50 %**, arbolado hasta **fcc 10 %**, manchas separadas **≤ 100-150 m**.
+- **20 años**: prioridad 1 (2001-2010), 2 (2011-2015), 3 (2016-2020). Revisión a los **2 años** y luego **quinquenal**; si no, **prórroga**.
+
+## 9. Programas y proyectos
+- **Puertas Verdes** (2004): conecta los núcleos de **más de 50.000 habitantes** con su entorno natural mediante itinerarios no motorizados sobre las vías pecuarias. Ejemplos: Corredor Verde del **Guadiamar**, Dos Bahías, área metropolitana de Sevilla.
+- **REVERMED** (Red Verde del Mediterráneo): más de **10.000 km** del sur de Portugal al sur de Italia. En Andalucía, **3.706 km**: **64 % vías pecuarias**, 21 % vías verdes, 8 % senderos y caminos rurales, 6 % tramos urbanos.
+- **GUADITER** (28/01/2009, POCTEP España-Portugal 2007-2013, FEDER): itinerario ambiental transfronterizo del **Bajo Guadiana**. Su continuación, **UADITURS**: **191,26 km** de vías pecuarias.
+`;
 R[17]=`## 1. Competencias y RENPA
 - **Art. 57.1 del Estatuto**: competencia **exclusiva** de Andalucía en **delimitación, regulación, ordenación y gestión integral** de los ENP (incluidas aguas marítimas de su jurisdicción, corredores biológicos y hábitats) y en la **declaración** de cualquier figura de protección. (Legislación básica estatal: art. 149.1.23.ª CE.)
 - **Ley 2/1989**, de 18 de julio (Inventario de ENP de Andalucía), **art. 18**: la **administración y gestión** de los ENP corresponde a la Junta, a través de la Consejería de Medio Ambiente.
