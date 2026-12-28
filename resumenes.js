@@ -864,3 +864,130 @@ R[17]=`## 1. Competencias y RENPA
 - Condiciones destacadas: vuelos a **> 500 m** de nidos de rapaces del **1 de diciembre al 31 de agosto**; quads y todoterrenos a **40 km/h** en caminos de tierra y por vías de **más de 2 m** de ancho; **quads prohibidos en todos los ENP**; caravanas de **4 o más** todoterrenos necesitan autorización en ENP; en ENP solo **parapente y ala delta** como vuelo libre; heliesquí, heliexcursión, paracaidismo y ultraligero **prohibidos**; espeleología solo en **cavidades designadas**.
 > Ojo: el Decreto 20/2002 fija **1.500 m** desde la playa; la Orden de 2003, **500 m** a nidos de rapaces y **40 km/h**.
 `;
+
+R[20]=`## 1. Mapa de normas del tema
+- **Aire**: Ley 34/2007 (básica estatal), RD 100/2011 (catálogo de actividades), RD 102/2011 (calidad del aire), Decreto 239/2011 (Andalucía) y **Ley 2/2026, para la Gestión Ambiental de Andalucía (LEGAM)**, arts. 108-120.
+- **Luz**: LEGAM, arts. 121-128, y **Decreto 37/2025**, de 11 de febrero (Reglamento de protección frente a la contaminación lumínica).
+- **Ruido**: Ley 37/2003 (básica estatal), LEGAM, arts. 129-137, y **Decreto 50/2025**, de 24 de febrero (Reglamento de calidad acústica), que deroga el Decreto 6/2012.
+- **Gases de efecto invernadero**: Ley 1/2005 (comercio de derechos de emisión) y Ley 8/2018 (cambio climático en Andalucía).
+- **LEGAM, art. 109**: se aplica al aire ambiente y a la contaminación por **sustancias, luz artificial, olores, ruidos y vibraciones**. Quedan fuera los **centros de trabajo**, las **radiaciones no luminosas**, los contaminantes biológicos (con excepciones) y los **interiores**.
+> Ojo: los Decretos 239/2011, 37/2025 y 50/2025 citan la **Ley 7/2007 (GICA)**, que ha sido sustituida por la **LEGAM**. Si chocan, manda la LEGAM.
+
+## 2. Aire: Ley 34/2007
+- **Excluidos** (art. 2): ruido y vibraciones, radiaciones, contaminantes biológicos y accidentes graves con sustancias peligrosas.
+- **Principios** (art. 4): **cautela y acción preventiva**, corrección de la contaminación **en la fuente** y **quien contamina paga**.
+- **Umbral de información**: riesgo para los **grupos vulnerables** → informar de inmediato. **Umbral de alerta**: riesgo para **toda la población** → medidas inmediatas.
+- **Aglomeración**: conurbación de más de **250.000 habitantes** (o menor, con la densidad que fije la comunidad autónoma).
+- Municipios de más de **100.000 habitantes** y aglomeraciones: deben tener **datos** para informar (art. 8.4) y **planes** de calidad del aire (art. 16.4).
+| Grupo del catálogo | Qué necesita (art. 13) |
+|---|---|
+| **A** | **Autorización** autonómica, con los controles más estrictos |
+| **B** | **Autorización** autonómica |
+| **C** | Solo **notificación** |
+- Autorización estatal básica: plazo máximo de **9 meses**, silencio **desestimatorio**, vigencia de **8 años** como máximo, renovable.
+> Ojo: la ley estatal da **9 meses** para resolver; la LEGAM y el Decreto 239/2011 lo rebajan a **3 meses**.
+
+## 3. Aire: valores del RD 102/2011
+| Contaminante | Valor límite para la salud | Superaciones al año |
+|---|---|---|
+| **SO₂** horario | **350 µg/m³** | **24** |
+| **SO₂** diario | **125 µg/m³** | **3** |
+| **NO₂** horario | **200 µg/m³** | **18** |
+| **NO₂** anual | **40 µg/m³** | — |
+| **PM10** diario | **50 µg/m³** | **35** |
+| **PM10** anual | **40 µg/m³** | — |
+| **PM2,5** anual | **25 µg/m³** (fase II: 20) | — |
+| **CO** (media de 8 horas) | **10 mg/m³** | — |
+| Benceno anual | **5 µg/m³** | — |
+| Plomo anual | **0,5 µg/m³** | — |
+- **Ozono**: valor objetivo de **120 µg/m³** en 8 horas, no más de **25 días** al año (promedio de 3 años).
+| Umbral | Información | Alerta |
+|---|---|---|
+| **Ozono** (1 hora) | **180 µg/m³** | **240 µg/m³** |
+| **PM10** (24 horas) | **50 µg/m³** | **80 µg/m³** |
+| **PM2,5** (24 horas) | **35 µg/m³** | **50 µg/m³** |
+| **SO₂** (3 horas seguidas) | — | **500 µg/m³** |
+| **NO₂** (3 horas seguidas) | — | **400 µg/m³** |
+
+## 4. Aire: LEGAM (arts. 110-120)
+- **Consejería** (art. 110.1): inventarios de emisiones y mapas de calidad del aire; planes **regionales y supramunicipales**; proponer al **Consejo de Gobierno** valores límite más exigentes; **autorización de emisiones**; inspección y sanción de actividades con AAI, AAU, AAU simplificada o autorización de emisiones, y de los compuestos orgánicos volátiles (RD 117/2003) e instalaciones de combustión medianas (RD 1042/2017).
+- **Municipios** (art. 110.2): planes **municipales** y de acción a corto plazo, medidas sobre todo de **tráfico urbano**, e inspección y sanción del resto de actividades.
+- **Red de Vigilancia y Control de la Calidad del Aire** (art. 111): todas las estaciones **fijas y móviles, públicas y privadas**; la **coordina la Consejería**; es de **utilidad pública** a efectos de expropiación.
+- **Planes** (art. 112): de **mejora** (cuando se superan valores límite u objetivo) y de **acción a corto plazo** (cuando hay **riesgo** de superarlos o de alcanzar umbrales de alerta).
+- **Autorización de emisiones** (art. 115): instalaciones con actividades de los grupos **A y B** que **no** estén sometidas a AAI, AAU o AAU simplificada. Si lo están, la autorización de emisiones **se integra** en ellas (menos la de gases de efecto invernadero).
+| Trámite de la autorización | Plazo |
+|---|---|
+| Resolver y notificar (art. 116) | **3 meses**, silencio **desestimatorio** |
+| Oposición a una modificación no sustancial (art. 118) | **1 mes** |
+| Caducidad si no se empieza la ejecución (art. 120) | **5 años** |
+| Vigencia (art. 119) | la de la Ley 34/2007: máximo **8 años** |
+- **Revisión** (art. 117): de oficio o a instancia del titular; **no da derecho a indemnización**.
+
+## 5. Aire: Decreto 239/2011
+- Crea el **Registro de sistemas de evaluación de la calidad del aire**: inscripción en **3 meses** desde la instalación; resolución en **3 meses**, silencio **estimatorio**.
+- **Planes de mejora**: se formulan por Orden, información pública de **1 mes** como mínimo y los aprueba el **Consejo de Gobierno por Decreto** (art. 23). **Planes de acción a corto plazo**: audiencia de **10 días**, informe de **Salud** y se aprueban por **Orden** (art. 24).
+- **Libro-registro**: se conserva al menos **5 años**.
+| Grupo | Control externo (art. 15) | Control interno (art. 16) | Se puede ampliar si emite menos de |
+|---|---|---|---|
+| **A** | **12 meses** | **6 meses** | **100 horas al año** |
+| **B** | **24 meses** | **12 meses** | **250 horas al año** |
+| **C** | **60 meses** | No, salvo que se exija | **500 horas al año** |
+- **Renovación** de la autorización: pedirla con **3 meses** de antelación, con declaración responsable; sin respuesta en 3 meses, se entiende **renovada**.
+> Ojo: la **autorización inicial** tiene silencio **negativo**; la **renovación**, **positivo**.
+
+## 6. Gases de efecto invernadero
+- **Ley 1/2005**: autorización de emisión y comercio de derechos. La **vigilancia, inspección y sanción** de las instalaciones fijas es **autonómica**.
+| Infracción (Ley 1/2005) | Multa |
+|---|---|
+| **Muy grave** | **15.001 – 2.000.000 €** |
+| **Grave** | **5.001 – 15.000 €** |
+| **Leve** | hasta **5.000 €** |
+- Emitir sin entregar derechos suficientes: **100 € por tonelada** en exceso, y además hay que entregar los derechos.
+- **Ley 8/2018**: **SAER** (Sistema Andaluz de Emisiones Registradas), con dos modalidades: **reducción de emisiones** y **seguimiento y notificación**. Los registros se guardan **5 años**. No se aplica a las instalaciones del anexo I de la Ley 1/2005. También crea el **SACE** (compensación de emisiones).
+
+## 7. Contaminación lumínica
+- **LEGAM, art. 122**: alumbrado exterior **público y privado** de toda Andalucía. Fuera: señalización de costas, seguridad, militares, medios de transporte y salvamento; y carreteras, puertos o aeropuertos en lo que exija su norma de seguridad.
+- **Prohibido con carácter general** (art. 126): emitir **por encima del plano horizontal** con fines publicitarios, recreativos o culturales; iluminar **playas y costas** no integradas en núcleos de población; y la iluminación decorativa de **ríos, riberas o arboledas** con especies sensibles.
+- **Excepciones**: seguridad ciudadana, eventos temporales, monumentos y otros usos de especial interés.
+| Zona (art. 17 Decreto 37/2025) | Qué es | Índice G mínimo |
+|---|---|---|
+| **E1**, oscura | Espacios naturales sensibles, litoral dentro de la RENPA, puntos de referencia y su zona de influencia | **2,00** |
+| **E2**, flujo reducido | Suelo rústico fuera de E1 y franja de al menos 300 m alrededor de E1 | **2,00** |
+| **E3**, flujo medio | Residencial de densidad media-baja, industrial, espacios libres | **1,50** |
+| **E4**, flujo elevado | Casco urbano de alta densidad, zonas comerciales, turísticas y recreativas | **1,50** |
+- **Puntos de referencia** declarados: **Calar Alto** (Almería) y **Sierra Nevada** (Granada).
+- **Quién hace qué**: la **Dirección General** competente declara las zonas **E1** y los puntos de referencia (resuelve en **6 meses**; revisión al menos cada **10 años**); el **Ayuntamiento** aprueba la **zonificación municipal** (**2 años** desde la entrada en vigor).
+- **Horario nocturno**: de **23:00 a 6:00**. El Ayuntamiento puede ampliarlo o retrasar su inicio **1 hora** como máximo. El alumbrado ornamental se apaga en ese horario.
+- **Memoria técnica** de prevención de la contaminación lumínica: acompaña a la solicitud de AAI o AAU (art. 26).
+
+## 8. Contaminación acústica
+- **LEGAM, art. 129**: excluye las actividades **militares**, las **domésticas o vecinales** dentro de límites tolerables y la actividad **laboral** en su lugar de trabajo.
+- **Consejería**: informe sobre mapas estratégicos y singulares y planes de acción en **2 meses**, **vinculante solo en cuestiones de legalidad**; reservas de sonido de origen natural en ENP que gestione. **Ayuntamientos**: ordenanzas, áreas de sensibilidad, zonas saturadas y zonas tranquilas.
+- **Colindancia** (art. 131): evitar que se toquen áreas cuyos objetivos difieran en más de **5 dBA**; si se tocan, **zona de transición**.
+- **Mapas de ruido y planes de acción**: información pública de **1 mes** como mínimo y revisión cada **5 años**. Mapas **estratégicos**: aglomeraciones, grandes ejes viarios y ferroviarios y grandes aeropuertos. Mapas **singulares**: donde se incumplen los objetivos.
+| Área (art. 8 Decreto 50/2025) | Día | Tarde | Noche |
+|---|---|---|---|
+| **a** · Residencial | **65** | **65** | **55** |
+| **b** · Industrial | **75** | **75** | **65** |
+| **c** · Recreativo y espectáculos | **73** | **73** | **63** |
+| **d** · Turístico y otro terciario | **70** | **70** | **65** |
+| **e** · Sanitario, docente y cultural | **60** | **60** | **50** |
+- Valores en dBA para áreas urbanizadas existentes. Tipo **f**: infraestructuras de transporte. Tipo **g**: espacios naturales de especial protección.
+- **Protección acústica especial**: no se cumplen los objetivos → plan zonal. **Situación acústica especial**: se sigue incumpliendo pese al plan. **Acústicamente saturada**: mucha actividad de ocio; la declara el **Ayuntamiento** y restringe licencias y horarios.
+- **Estudio acústico**: actividades que puedan generar **70 dBA** o más (art. 41). **Limitador-controlador**: siempre que el equipo pueda superar **85 dBA** (art. 47). **Actividades ruidosas**: más de **80 dBA** en el interior (art. 32).
+- **Denuncias**: si el Ayuntamiento no actúa en **15 días**, se puede pedir a la **Consejería** (art. 50). Los inspectores son **agentes de la autoridad** (art. 27 Ley 37/2003); para entrar en un **domicilio** hace falta **consentimiento o resolución judicial**.
+
+## 9. Infracciones y sanciones
+| Materia y norma | Leve | Grave | Muy grave |
+|---|---|---|---|
+| **Aire** (Ley 34/2007) | hasta **20.000 €** | **20.001 – 200.000 €** | **200.001 – 2.000.000 €** |
+| **Luz** (LEGAM, arts. 170-171) | hasta **30.000 €** | **30.001 – 60.000 €** | no hay |
+| **Ruido** (Ley 37/2003 y Decreto 50/2025) | hasta **600 €** | **601 – 12.000 €** | **12.001 – 300.000 €** |
+- **La LEGAM ya no regula** las infracciones de aire y ruido: se aplica la **normativa estatal**. Solo tipifica las de **contaminación lumínica**, y únicamente **graves y leves**.
+- **Clave para distinguir la gravedad**: si hay **daño grave al medio ambiente o peligro grave para la salud o la seguridad**, sube de categoría (en luz, de leve a grave; en aire y ruido, de grave a muy grave).
+- Aire: la multa será como mínimo el **doble del beneficio** obtenido (art. 31.2). Si varias leyes sancionan lo mismo, se impone la **de mayor gravedad**.
+- Ruido: superar los límites en zonas de **protección o situación acústica especial** es siempre **muy grave**. **Obstruir la inspección** es **grave**.
+- Ruido: con carácter general sancionan los **Ayuntamientos** (art. 30 Ley 37/2003).
+- Procedimiento sancionador en luz y ruido: **10 meses** (Ley 9/2001). Lo inician las **Delegaciones Territoriales** cuando compete a la Consejería.
+- Posible **delito**: se pasa al órgano judicial y se **suspende** el procedimiento.
+`;

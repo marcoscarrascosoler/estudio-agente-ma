@@ -197,13 +197,13 @@ details.sec summary{cursor:pointer;color:var(--olive);font-weight:600;margin-top
 </section>
 
 <section class="panel" id="v-sim">
-<p class="lead">Como el día del examen: tiempo límite, puedes dejar en blanco y cada error resta un quinto de un acierto. No ves las soluciones hasta entregar.</p>
+<p class="lead">Como el día del examen: tiempo límite, puedes dejar en blanco y cada error resta un tercio de un acierto. No ves las soluciones hasta entregar.</p>
 <div class="label">Temas que entran (los que ya has estudiado)</div><div class="chips" id="sTemas"></div>
 <div class="label">Preguntas</div><div class="chips" id="sOpc"></div>
 <div class="label">Número de preguntas</div><div class="chips" id="sNum"></div>
 <p id="simInfo" class="lead" style="margin-top:0"></p>
 <button class="go" id="sGo">Empezar simulacro</button>
-<p class="lead" style="font-size:14px">La nota sigue la convocatoria del BOJA de 5 de marzo de 2026, que es de <b>promoción interna</b>: 100 preguntas de 3 opciones, 120 minutos, 1,2 puntos por acierto, −1/5 por error y aprobado con 60 de 120. El último examen de <b>acceso libre</b> (22/02/2025) fue distinto: 75 preguntas de teoría y 25 de práctica, con 4 opciones y 180 minutos, y también entraban los 15 temas comunes, que esta app no tiene. La próxima convocatoria libre aún no se ha publicado.</p>
+<p class="lead" style="font-size:14px">Formato del último examen de <b>acceso libre</b> (convocatoria del BOJA de 1 de octubre de 2024, examen de 22/02/2025): 75 preguntas de teoría y 25 de práctica, 4 opciones, 180 minutos, 1,2 puntos por acierto y −1/3 por error. Se superaba con 48 de 120, con un mínimo de 36 en teoría y 12 en práctica. La próxima convocatoria puede cambiarlo. En teoría también entran los temas comunes, que aún no están en la app; para la parte práctica tienes los supuestos en «Test».</p>
 </section>
 
 <section class="panel" id="v-tarj">
@@ -372,6 +372,7 @@ const ICO={escudo:'<path d="M32 6 52 13v16c0 13-9 23-20 29C21 52 12 42 12 29V13z
 balanza:'<path d="M32 8v46M18 54h28M12 18h40M32 12v6" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M12 18 5 34h14zM52 18l-7 16h14z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>',
 hoja:'<path d="M12 52C12 26 28 10 54 10c0 26-16 42-42 42z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M12 52 38 26" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
 ave:'<path d="M6 34c10-2 16-10 26-10 6 0 10 3 14 8l12-2-8 7c-2 10-12 17-24 17-8 0-14-3-18-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="42" cy="31" r="2.5" fill="currentColor"/><path d="M24 36c4 6 10 8 16 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>',
+nube:'<path d="M18 44h28a10 10 0 0 0 1-20 15 15 0 0 0-29-2 11 11 0 0 0 0 22z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M20 54h24" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
 pino:'<path d="M32 6 20 22h7L16 36h9L12 50h40L39 36h9L37 22h7z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M32 50v8" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
 cayado:'<path d="M26 58V22a11 11 0 0 1 22 0c0 6-4 9-9 9" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 58h16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
 senda:'<path d="M32 6v52" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M32 12h18l6 6-6 6H32zM32 30H14l-6 6 6 6h18" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M22 58h20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
@@ -458,22 +459,22 @@ function refresh(){
   const rf=s=>s&&s.b<=1&&s.ko>0,m=it.filter(x=>(st[x[0]]||{}).b>=4).length,f=it.filter(x=>rf(st[x[0]])).length,l=it.filter(x=>st[x[0]]&&st[x[0]].b<4&&!rf(st[x[0]])).length;
   let ok=0,ko=0;it.forEach(x=>{const s=st[x[0]];if(s){ok+=s.ok;ko+=s.ko}});
   return `<div class="prow"><h3>${esc(TEMAS[tm])}</h3><div class="pbar"><i style="width:${m*100/n}%;background:var(--ok)"></i><i style="width:${l*100/n}%;background:var(--ochre)"></i><i style="width:${f*100/n}%;background:var(--ko)"></i></div><div class="leg"><span>${m} dominadas · ${l} aprendiendo · ${f} por reforzar · ${n-m-l-f} sin ver</span><span>${ok+ko?Math.round(ok*100/(ok+ko))+" % de aciertos":"sin respuestas aún"}</span></div></div>`}).join("");
- $("#exHist").innerHTML=ex.length?`<div class="scroll"><table><tr><th>Fecha</th><th>Preg.</th><th>Bien</th><th>Mal</th><th>Blanco</th><th>Nota /120</th></tr>${ex.slice(-10).reverse().map(e=>`<tr><td>${new Date(e.t).toLocaleDateString("es-ES",{day:"numeric",month:"short"})}</td><td>${e.n}</td><td>${e.a}</td><td>${e.e}</td><td>${e.b}</td><td class="${e.s>=60?"pass":"nopass"}">${fmt(e.s)}</td></tr>`).join("")}</table></div>`:`<p class="lead">Aún no has hecho ningún simulacro.</p>`;
+ $("#exHist").innerHTML=ex.length?`<div class="scroll"><table><tr><th>Fecha</th><th>Preg.</th><th>Bien</th><th>Mal</th><th>Blanco</th><th>Nota /120</th></tr>${ex.slice(-10).reverse().map(e=>`<tr><td>${new Date(e.t).toLocaleDateString("es-ES",{day:"numeric",month:"short"})}</td><td>${e.n}</td><td>${e.a}</td><td>${e.e}</td><td>${e.b}</td><td class="${e.s>=(e.m||60)?"pass":"nopass"}">${fmt(e.s)}</td></tr>`).join("")}</table></div>`:`<p class="lead">Aún no has hecho ningún simulacro.</p>`;
  drawWeak();drawPlan();drawSup();drawOf();
 }
 
 /* chips */
-const sel={tT:0,tN:10,tM:"all",tO:"all",cT:0,cM:"card",sN:30,sO:"3",rT:1};
+const sel={tT:0,tN:10,tM:"all",tO:"all",cT:0,cM:"card",sN:30,sO:"4",rT:1};
 let simT=new Set(TN);try{const v=JSON.parse(localStorage.getItem("amaSimTemas")||"null");if(Array.isArray(v)&&v.length)simT=new Set(v.filter(n=>TN.includes(n)))}catch(e){}
-const simPool=()=>Q.filter(x=>act(x)&&simT.has(x[1])&&(sel.sO==="all"||x[3].length===3));
+const simPool=()=>Q.filter(x=>act(x)&&simT.has(x[1])&&(sel.sO==="all"||x[3].length===4));
 const temaOpts=[[0,"Todos"],...TN.map(n=>[n,"Tema "+n])];
 function chips(el,key,opts){$(el).innerHTML=opts.map(([v,l])=>`<button class="chip" data-k="${key}" data-v="${v}" aria-pressed="${sel[key]==v}">${esc(l)}</button>`).join("")}
 function drawChips(){chips("#tTema","tT",temaOpts);chips("#tNum","tN",[[10,"10"],[20,"20"],[999,"Todas"]]);chips("#tModo","tM",[["all","Todas"],["new","Sin ver"],["bad","Fallos y dudas"]]);chips("#tOrig","tO",[["all","Todas"],["ac","Tests de la academia"],["of","Exámenes oficiales"],["own","Propias"]]);chips("#rTema","rT",TN.map(n=>[n,"Tema "+n]));chips("#cTema","cT",temaOpts);chips("#cModo","cM",[["card","Tarjetas"],["cifra","Plazos y cifras"],["match","Emparejar"]]);
  {const nC=C.filter(x=>!sel.cT||x[1]===sel.cT).length,nM=M.filter(x=>!sel.cT||x[1]===sel.cT).length;const nK=K.filter(x=>!sel.cT||x[1]===sel.cT),nKd=nK.filter(x=>due(x[0])).length,nKn=nK.filter(x=>!st[x[0]]).length;
  $("#cInfo").textContent=sel.cM==="card"?`${nC} tarjetas con esquema visual. Gira la tarjeta y desliza: → lo sabías, ← no.`:sel.cM==="cifra"?`${nK.length} plazos, cifras y cuantías sacados de los resúmenes (${nKd} para repasar hoy, ${nKn} sin ver). Piensa qué va en cada hueco y mira la respuesta.`:`${nM} juegos: une cada elemento con su pareja lo más rápido que puedas. Sin errores cuenta como sabido.`;$("#cGo").textContent=sel.cM==="card"?"Repasar tarjetas":sel.cM==="cifra"?"Repasar plazos y cifras":"Jugar a emparejar"}
  $("#sTemas").innerHTML=TN.map(n=>`<button class="chip st" data-t="${n}" aria-pressed="${simT.has(n)}">Tema ${n}</button>`).join("");
- chips("#sOpc","sO",[["3","Solo de 3 opciones (promoción interna 2026)"],["all","Todas (también de 4, como el libre de 2025)"]]);const P=simPool();chips("#sNum","sN",[[30,"30"],[50,"50"],[100,"100"],[999,`Todas (${P.length})`]]);const n=Math.min(sel.sN,P.length);
- drawTema();$("#simInfo").textContent=P.length?`${n} preguntas de ${simT.size===TN.length?"todos los temas":"los temas "+[...simT].sort((a,b)=>a-b).join(", ")} · ${Math.round(n*1.2)} minutos (1,2 min por pregunta).`:"Elige al menos un tema.";$("#sGo").disabled=!P.length}
+ chips("#sOpc","sO",[["4","Solo de 4 opciones (como el libre de 2025)"],["all","Todas (también de 3)"]]);const P=simPool();chips("#sNum","sN",[[30,"30"],[50,"50"],[100,"100"],[999,`Todas (${P.length})`]]);const n=Math.min(sel.sN,P.length);
+ drawTema();$("#simInfo").textContent=P.length?`${n} preguntas de ${simT.size===TN.length?"todos los temas":"los temas "+[...simT].sort((a,b)=>a-b).join(", ")} · ${Math.round(n*1.8)} minutos (1,8 min por pregunta, como en el examen).`:"Elige al menos un tema.";$("#sGo").disabled=!P.length}
 document.addEventListener("click",e=>{const t=e.target.closest(".chip.st");if(t){const n=+t.dataset.t;simT.has(n)?simT.delete(n):simT.add(n);try{localStorage.setItem("amaSimTemas",JSON.stringify([...simT]))}catch(_){}drawChips();return}const b=e.target.closest(".chip");if(b&&b.dataset.k){const k=b.dataset.k,v=b.dataset.v;sel[k]=isNaN(v)?v:+v;drawChips()}});
 
 /* temario */
@@ -729,8 +730,8 @@ function nextMatch(){mt.i++;if(mt.i<mt.sets.length){showMatch();return}
 
 /* simulacro */
 $("#sGo").onclick=()=>{const P=simPool();const n=Math.min(sel.sN,P.length);if(!n)return;
- exam={items:shuf(P).slice(0,n).map(q=>({q,o:optOrder(q),a:null,dz:false})),i:0,end:Date.now()+n*72e3};ses=null;openSes();
- clearInterval(tick);tick=setInterval(()=>{const r=exam&&exam.end-Date.now();if(!exam)return clearInterval(tick);if(r<=0){submitExam();return}clock(r)},1000);clock(n*72e3);showEx()};
+ exam={items:shuf(P).slice(0,n).map(q=>({q,o:optOrder(q),a:null,dz:false})),i:0,end:Date.now()+n*108e3};ses=null;openSes();
+ clearInterval(tick);tick=setInterval(()=>{const r=exam&&exam.end-Date.now();if(!exam)return clearInterval(tick);if(r<=0){submitExam();return}clock(r)},1000);clock(n*108e3);showEx()};
 function clock(r){const m=Math.floor(r/6e4),s=Math.floor(r%6e4/1e3);$("#tmr").textContent=`${m}:${String(s).padStart(2,"0")}`;$("#tmr").classList.toggle("low",r<3e5)}
 function showEx(){const e=exam,it=e.items[e.i],n=e.items.length,ans=e.items.filter(x=>x.a!==null).length;
  $("#pb").style.width=(ans*100/n)+"%";$("#pTxt").textContent=`Pregunta ${e.i+1} de ${n} · ${ans} respondidas`;
@@ -746,14 +747,14 @@ function showEx(){const e=exam,it=e.items[e.i],n=e.items.length,ans=e.items.filt
  $("#ent").onclick=()=>{const bl=n-ans;$("#sub").innerHTML=`<div class="exp">${bl?`Te quedan ${bl} en blanco. `:""}¿Entregar el simulacro?</div><div class="row" style="margin-top:8px"><button class="go" id="entY" style="flex:1">Sí, entregar</button><button id="entN" style="flex:1">Seguir</button></div>`;$("#entY").onclick=submitExam;$("#entN").onclick=showEx}}
 function submitExam(){clearInterval(tick);const e=exam;if(!e)return;const n=e.items.length;let a=0,er=0;
  let da=0,de=0,db=0;e.items.forEach(x=>{if(x.dz){if(x.a===null)db++;else if(x.a===0)da++;else de++}if(x.a===null){if(x.dz)grade(x.q[0],false,true);return}const ok=x.a===0;ok?a++:er++;grade(x.q[0],ok&&!x.dz?true:false,ok&&x.dz)});
- const dzN=da+de+db,dzPts=1.2*(da-de/5);
- const raw=1.2*(a-er/5),s=Math.max(0,raw*100/n),r={t:Date.now(),n,a,e:er,b:n-a-er,s:Math.round(s*10)/10};ex.push(r);if(ex.length>50)ex.shift();persist();
+ const dzN=da+de+db,dzPts=1.2*(da-de/3);
+ const raw=1.2*(a-er/3),s=Math.max(0,raw*100/n),r={t:Date.now(),n,a,e:er,b:n-a-er,s:Math.round(s*10)/10,m:48};ex.push(r);if(ex.length>50)ex.shift();persist();
  $("#tmr").textContent="";$("#pb").style.width="100%";$("#pTxt").textContent="Simulacro entregado";
  const wrong=e.items.filter(x=>x.a!==0);
- $("#stage").innerHTML=`<div class="q"><div class="label" style="margin:0">Nota sobre 120</div><div class="big">${fmt(r.s)}</div><p class="${r.s>=60?"pass":"nopass"}">${r.s>=60?"Aprobarías: la nota de corte es 60.":`Te faltan ${fmt(60-r.s)} puntos para el 60.`}</p>
- <div class="kpis"><div><b>${a}</b><span>aciertos</span></div><div><b>${er}</b><span>errores (−${fmt(er*0.24)})</span></div><div><b>${n-a-er}</b><span>en blanco</span></div></div>
+ $("#stage").innerHTML=`<div class="q"><div class="label" style="margin:0">Nota sobre 120</div><div class="big">${fmt(r.s)}</div><p class="${r.s>=48?"pass":"nopass"}">${r.s>=48?"Superas el mínimo de 48. El corte real depende de las plazas.":`Te faltan ${fmt(48-r.s)} puntos para el mínimo de 48.`}</p>
+ <div class="kpis"><div><b>${a}</b><span>aciertos</span></div><div><b>${er}</b><span>errores (−${fmt(er*0.4)})</span></div><div><b>${n-a-er}</b><span>en blanco</span></div></div>
  ${dzN?`<div class="exp" style="margin:10px 0"><b>Tus dudas (${dzN}):</b> acertaste ${da}, fallaste ${de} y dejaste ${db} en blanco. Contestar las dudosas te ${dzPts>=0?"sumó":"restó"} ${fmt(Math.abs(dzPts))} puntos${n<100?" (sin escalar)":""}. ${dzN<5?"Aún son pocas para sacar conclusiones; sigue marcándolas en cada simulacro.":dzPts>=0?"Arriesgar en las dudosas te compensa: sigue haciéndolo.":"En las dudosas te está saliendo caro: contesta solo si puedes descartar una opción."}</div>`:""}
- <p class="lead" style="font-size:14px">${n<100?`Con ${n} preguntas, la nota se escala a 100 preguntas: 1,2 × (aciertos − errores/5) × 100/${n}.`:"1,2 × (aciertos − errores/5)."} Ojo a la estrategia: con 3 opciones y −1/5 por error, contestar al azar suma de media +0,24 puntos por pregunta, y más si descartas una opción. Dejar en blanco casi nunca compensa.</p>
+ <p class="lead" style="font-size:14px">${n<100?`Con ${n} preguntas, la nota se escala a 100 preguntas: 1,2 × (aciertos − errores/3) × 100/${n}.`:"1,2 × (aciertos − errores/3)."} Ojo a la estrategia: con 4 opciones y −1/3 por error, contestar al azar ni suma ni resta de media. Si descartas una opción, ya compensa contestar (+0,13 puntos de media); si descartas dos, mucho más (+0,4). Si no descartas ninguna, da igual dejarla en blanco.</p>
  ${wrong.length?`<div class="label">Revisa (${wrong.length})</div>${wrong.map(x=>`<div class="fail"><b>${esc(x.q[2])}</b><br>${x.a===null?"En blanco":"Marcaste: "+esc(x.q[3][x.a])}<br>Correcta: ${esc(x.q[3][0])}<br><span style="color:var(--mute)">${esc(x.q[4])}</span>${secBtn(x.q)}</div>`).join("")}`:""}
  <button class="go" id="fin" style="margin-top:14px">Volver</button></div>`;
  $("#fin").onclick=()=>tab("prog");exam=null;refresh()}
