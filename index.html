@@ -32,6 +32,7 @@ button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 <script src="data.js"></script>
 <script src="academia.js"></script>
 <script src="oficiales.js"></script>
+<script src="supuestos.js"></script>
 <script src="resumenes.js"></script>
 </head>
 <body>
@@ -148,6 +149,7 @@ main{padding:8px 0 48px}
 .tests{display:grid;gap:8px;margin:12px 0}
 .tests button{text-align:left;display:flex;justify-content:space-between;gap:10px}
 .tests small{color:var(--mute);white-space:nowrap;flex:none}
+.ctx{margin:10px 0;padding:8px 12px;background:color-mix(in srgb,var(--olive) 10%,transparent);border-radius:10px;font-size:15px}.ctx summary{cursor:pointer;font-weight:600;min-height:28px}.ctx p{margin:6px 0 2px}
 .avs{margin:10px 0;padding:8px 12px;border-left:4px solid var(--ochre);background:color-mix(in srgb,var(--ochre) 12%,transparent);border-radius:0 8px 8px 0;font-size:14px}
 .lnk{display:block;width:100%;margin-top:10px;background:transparent;border:1px dashed var(--line);color:var(--ink);text-align:left;font-size:15px;min-height:44px}
 .spk{font-size:14px;min-height:36px;padding:4px 12px;margin:2px 0 6px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
@@ -188,6 +190,7 @@ details.sec summary{cursor:pointer;color:var(--olive);font-weight:600;margin-top
 <div class="label">Qué preguntas</div><div class="chips" id="tModo"></div>
 <div class="label">Origen</div><div class="chips" id="tOrig"></div>
 <button class="go" id="tGo">Empezar test</button>
+<div id="supBox"></div>
 <div id="ofBox"></div>
 </section>
 
@@ -386,8 +389,10 @@ const TN=Object.keys(TEMAS).map(Number);
 Q.forEach(q=>{if(typeof q[5]==="number"&&!q.fix){const c=q[5],o=q[3];{const [k,n]=q[0].split("_"),ts=(typeof TESTS!=="undefined"&&TESTS[k]);const src=`Pregunta ${n} del ${ts?ts[1]:"test de la academia"}.`;q[4]=q[4]?q[4]+" · "+src:src}q.fix=o.map((_,i)=>i===c?0:i<c?i+1:i);q[3]=[o[c],...o.filter((_,i)=>i!==c)]}});
 const tKey=id=>/^4a\d+$/.test(id)?"4a":id.split("_")[0];
 /* Exámenes oficiales: las anuladas, las de normativa anterior y las de temas aún sin resumen no entran en «Hoy», ni en los simulacros, ni en los tests generales. */
-const act=x=>!!TEMAS[x[1]]&&!x.old&&!x.anu;
+const act=x=>!!TEMAS[x[1]]&&!x.sup&&!x.old&&!x.anu;
 const origOk=x=>sel.tO==="of"?!!x.ofi:act(x)&&(sel.tO==="all"||(sel.tO==="ac"?isAc(x):!isAc(x)&&!x.ofi));
+const qTag=(x,txt)=>x.sup?`<span class="tag tm" style="--tc:var(--olive)">Supuesto ${x.sup} · caso ${x.caso} de 5${x[1]?" · Tema "+x[1]:""}</span>`:tTag(x[1],txt);
+const ctxBox=x=>x.sup?`<details class="ctx"${x.first?" open":""}><summary>${x.first?"El caso":"Ver el caso otra vez"}</summary><p>${esc(x.ctx)}</p></details>`:"";
 const aviso=x=>x.anu?'<p class="avs">Pregunta anulada en el examen. Sirve para practicar, pero no la des por buena.</p>':x.old?'<p class="avs">Normativa o dato anterior: responde según la norma que cita la pregunta.</p>':"";
 const isAc=x=>x[0].startsWith("ac")||/^4a\d+$/.test(x[0]);
 const optOrder=q=>q.fix?q.fix.slice():shuf(q[3].map((_,k)=>k));
@@ -444,7 +449,7 @@ function refresh(){
   let ok=0,ko=0;it.forEach(x=>{const s=st[x[0]];if(s){ok+=s.ok;ko+=s.ko}});
   return `<div class="prow"><h3>${esc(TEMAS[tm])}</h3><div class="pbar"><i style="width:${m*100/n}%;background:var(--ok)"></i><i style="width:${l*100/n}%;background:var(--ochre)"></i><i style="width:${f*100/n}%;background:var(--ko)"></i></div><div class="leg"><span>${m} dominadas · ${l} aprendiendo · ${f} por reforzar · ${n-m-l-f} sin ver</span><span>${ok+ko?Math.round(ok*100/(ok+ko))+" % de aciertos":"sin respuestas aún"}</span></div></div>`}).join("");
  $("#exHist").innerHTML=ex.length?`<div class="scroll"><table><tr><th>Fecha</th><th>Preg.</th><th>Bien</th><th>Mal</th><th>Blanco</th><th>Nota /120</th></tr>${ex.slice(-10).reverse().map(e=>`<tr><td>${new Date(e.t).toLocaleDateString("es-ES",{day:"numeric",month:"short"})}</td><td>${e.n}</td><td>${e.a}</td><td>${e.e}</td><td>${e.b}</td><td class="${e.s>=60?"pass":"nopass"}">${fmt(e.s)}</td></tr>`).join("")}</table></div>`:`<p class="lead">Aún no has hecho ningún simulacro.</p>`;
- drawWeak();drawOf();
+ drawWeak();drawSup();drawOf();
 }
 
 /* chips */
@@ -459,7 +464,7 @@ function drawChips(){chips("#tTema","tT",temaOpts);chips("#tNum","tN",[[10,"10"]
  $("#sTemas").innerHTML=TN.map(n=>`<button class="chip st" data-t="${n}" aria-pressed="${simT.has(n)}">Tema ${n}</button>`).join("");
  chips("#sOpc","sO",[["3","Solo de 3 opciones (como el examen)"],["all","Todas (también las de 4 de la academia)"]]);const P=simPool();chips("#sNum","sN",[[30,"30"],[50,"50"],[100,"100 (examen)"],[999,`Todas (${P.length})`]]);const n=Math.min(sel.sN,P.length);
  drawTema();$("#simInfo").textContent=P.length?`${n} preguntas de ${simT.size===TN.length?"todos los temas":"los temas "+[...simT].sort((a,b)=>a-b).join(", ")} · ${Math.round(n*1.2)} minutos (1,2 min por pregunta, como en el examen).`:"Elige al menos un tema.";$("#sGo").disabled=!P.length}
-document.addEventListener("click",e=>{const t=e.target.closest(".chip.st");if(t){const n=+t.dataset.t;simT.has(n)?simT.delete(n):simT.add(n);try{localStorage.setItem("amaSimTemas",JSON.stringify([...simT]))}catch(_){}drawChips();return}const b=e.target.closest(".chip");if(b){const k=b.dataset.k,v=b.dataset.v;sel[k]=isNaN(v)?v:+v;drawChips()}});
+document.addEventListener("click",e=>{const t=e.target.closest(".chip.st");if(t){const n=+t.dataset.t;simT.has(n)?simT.delete(n):simT.add(n);try{localStorage.setItem("amaSimTemas",JSON.stringify([...simT]))}catch(_){}drawChips();return}const b=e.target.closest(".chip");if(b&&b.dataset.k){const k=b.dataset.k,v=b.dataset.v;sel[k]=isNaN(v)?v:+v;drawChips()}});
 
 /* temario */
 const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>");
@@ -603,9 +608,9 @@ $("#quit").onclick=()=>tab(curTab());
 function show(){const it=ses.items[ses.i],n=ses.items.length;
  $("#pb").style.width=(ses.i*100/n)+"%";$("#pTxt").textContent=`${ses.i+1} de ${n}`;
  if(it.k){showK(it);return}
- const isQ=Array.isArray(it[3]),tag=tTag(it[1],it.ofi?"examen oficial":isQ?"test":"tarjeta");
+ const isQ=Array.isArray(it[3]),tag=qTag(it,it.ofi?"examen oficial":isQ?"test":"tarjeta");
  if(isQ){const ops=optOrder(it).map(k=>({t:it[3][k],k}));
-  $("#stage").innerHTML=`<div class="q">${tag}${aviso(it)}<h3>${esc(it[2])}</h3><div class="opts">${ops.map((o,j)=>`<button class="opt" data-k="${o.k}"><b>${L[j]}</b><span>${esc(o.t)}</span></button>`).join("")}</div><div id="fb"></div></div>`;
+  $("#stage").innerHTML=`<div class="q">${tag}${ctxBox(it)}${aviso(it)}<h3>${esc(it[2])}</h3><div class="opts">${ops.map((o,j)=>`<button class="opt" data-k="${o.k}"><b>${L[j]}</b><span>${esc(o.t)}</span></button>`).join("")}</div><div id="fb"></div></div>`;
   $("#stage").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=b.dataset.k==="0";
    $("#stage").querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.k==="0")x.classList.add("ok")});if(!ok)b.classList.add("ko");
    if(!ok){grade(it[0],false);ses.fails.push(it)}
@@ -640,6 +645,9 @@ $("#cGo").onclick=()=>{if(sel.cM==="cifra"){const it=K.filter(x=>!sel.cT||x[1]==
  const it=C.filter(x=>!sel.cT||x[1]===sel.cT);const d=it.filter(x=>due(x[0])||!st[x[0]]);startSes(shuf(d.length?d:it))};
 /* exámenes oficiales */
 const ofPool=k=>{const [a,b]=k.split(":");return Q.filter(q=>q.ofi&&(a==="t"?q[1]===+b:q.ofi===b))};
+function drawSup(){if(typeof SUPS==="undefined"||!$("#supBox"))return;
+ $("#supBox").innerHTML=`<h3 class="ph" style="margin-top:32px">Supuestos prácticos</h3><p class="lead">Cuatro supuestos de la academia (2025), con cinco casos y 28 preguntas cada uno. Mezclan todo el temario, también temas que aún no has dado. Si uno se te hace largo, hazlo por casos.</p>${Object.entries(SUPS).map(([s,d])=>{const P=Q.filter(q=>q.sup==s),h=P.filter(q=>st[q[0]]).length;return `<div class="tests"><button data-sup="${s}:0"><span><b>Supuesto ${s}</b><br><small style="white-space:normal">${esc(d)}</small></span><small>${h?h+" de ":""}${P.length} ${h?"hechas":"preguntas"}</small></button></div><div class="chips">${[1,2,3,4,5].map(c=>`<button class="chip" style="min-height:44px" data-sup="${s}:${c}">Caso ${c}</button>`).join("")}</div>`}).join("")}`}
+document.addEventListener("click",e=>{const x=e.target.closest("[data-sup]");if(!x)return;const [s,c]=x.dataset.sup.split(":").map(Number);startSes(Q.filter(q=>q.sup===s&&(!c||q.caso===c)))});
 function drawOf(){if(typeof EXOF==="undefined"||!$("#ofBox"))return;
  const b=(k,l)=>{const P=ofPool(k),h=P.filter(q=>st[q[0]]).length;return P.length?`<button data-of="${k}"><span>${esc(l)}</span><small>${h?h+" de ":""}${P.length} ${h?"hechas":"preguntas"}</small></button>`:""};
  const T=[...new Set(Q.filter(q=>q.ofi).map(q=>q[1]))].sort((x,y)=>x-y),n=Q.filter(q=>q.ofi).length;
