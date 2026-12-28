@@ -644,18 +644,18 @@ R[6]=`## 1. Concepto, tipos y competencias
 ## 6. Reglamento: procedimientos de defensa
 | Procedimiento | Inicio | Claves | Plazo |
 |---|---|---|---|
-| **Clasificación** | De oficio, **Viceconsejero** | Operaciones anunciadas en el **BOP 20 días** antes; información pública **1 mes + 20 días**; BOJA | **18 meses** (caducidad) |
+| **Clasificación** | De oficio, **Viceconsejero** | Operaciones anunciadas en el **BOP 20 días** antes; información pública de **1 mes** en el **BOP y la web** de la Consejería (alegaciones en ese mes) y **15 días** para los interesados notificados (Decreto-ley 3/2024); BOJA | **18 meses** (caducidad) |
 | **Deslinde** | De oficio o **a instancia** (presupuesto y tasa) | Amojonamiento provisional; anotación marginal; informe del **Gabinete Jurídico** | **18 meses** · urgencia: mitad · **abreviado: 9 meses** (conformidad de todos) |
 | **Amojonamiento** | **Delegado** | Notificación **15 días** antes; las **coordenadas absolutas** valen como amojonamiento | — |
 | **Recuperación** | **Delegado** (de oficio o a instancia) | **En cualquier momento**; alegaciones 15 días; apercibimiento de **1 mes** para cesar | **6 meses** |
 | **Desafectación** | De oficio, **Viceconsejero** | Excepcional; pasa a **bien patrimonial** (Inventario General) | 12 meses → **10 meses** (Ley 9/2001) |
-| **Modificación del trazado** | De oficio o a instancia | Información pública 1 mes + 20 días; el nuevo trazado se considera **clasificado y deslindado** | **12 meses** |
+| **Modificación del trazado** | De oficio o a instancia | Información pública de **1 mes** (BOP y web; Decreto-ley 3/2024); el nuevo trazado se considera **clasificado y deslindado** | **12 meses** |
 - Ampliación de plazos: como máximo la **mitad** del plazo inicial.
 
 ## 7. Reglamento: planeamiento, ocupaciones y usos
 - **Planeamiento** (art. 39): las vías pueden ser **suelo no urbanizable de especial protección** o **sistema general de espacios libres** (no computan para el estándar). Informe de la Consejería al planeamiento general en **1 mes**; en obras públicas, **15 días**.
 - **LISTA (Ley 7/2021, DA 4.ª)**: **desafectación implícita** de tramos con características de **suelo urbano** a la entrada en vigor de la LOUA y clasificados como urbanos; también en el **Hábitat Rural Diseminado**. Instrucción en **9 meses**, información pública de 20 días.
-- **Ocupaciones**: solicitud razonada + **aseguramiento de daños ambientales**; el Ayuntamiento es interesado; resuelve el **Delegado** en **6 meses** (silencio **desestimatorio**). **Renovación**: pedirla **4 meses** antes; se resuelve en **3 meses**.
+- **Ocupaciones**: solicitud razonada + **aseguramiento de daños ambientales**; el Ayuntamiento es interesado; resuelve el **Delegado** en **6 meses** (silencio **desestimatorio**). Si la ocupación se integra en un procedimiento de **prevención ambiental**, la audiencia y la información pública siguen esa normativa (art. 48.1, Decreto-ley 3/2024). **Renovación**: pedirla **4 meses** antes; se resuelve en **3 meses**.
 - **Usos compatibles**: autorización si alteran las características físicas de la vía (**2 meses**, desestimatorio). Exentos de autorización para circular con vehículos: **titulares de explotaciones colindantes y sus trabajadores**.
 - **Usos complementarios** (incluye el **cicloturismo**): autorización del Delegado si es **actividad colectiva y organizada** (pedirla **15 días** antes); con equipamientos, informe del Ayuntamiento en **10 días**; deben ser **desmontables**.
 - Las vías deben estar **libres de cerramientos y obstáculos** (art. 54.3). Por **Orden del Consejero** se pueden restringir usos por ecosistemas sensibles, riesgo de incendio o especies protegidas.
@@ -663,7 +663,7 @@ R[6]=`## 1. Concepto, tipos y competencias
 
 ## 8. Planificación: PMA, PFA y Plan de Recuperación
 - **PMA Horizonte 2017**: vías pecuarias en el **Área 3** (Gestión integral del medio natural) y el **Área 5** (Sostenibilidad urbana). Clasificados 35.922,41 km; en 2010 se deslindaron 846,34 km.
-- **Plan Forestal Andaluz**: consolidación de la propiedad pública (montes y vías pecuarias); 2 de sus 16 objetivos se refieren a las vías. Vigente: **Adecuación Horizonte 2030** (Tema 5).
+- **PFA Horizonte 2030** (epígrafe sustituido en febrero de 2024): objetivos generales **6** (infraestructura verde y **conectividad ecológica**, con las vías pecuarias) y **9** (**defender el patrimonio forestal y de vías pecuarias**). **Programa operativo específico 7 (Defensa del patrimonio forestal)**: línea 2, ordenación y recuperación de las vías pecuarias y del dominio público hidráulico; directriz 4, impulsar el **Plan de Ordenación y Recuperación de las Vías Pecuarias**. **POT 1** (biodiversidad, geodiversidad y conectividad): directriz 3, infraestructura verde.
 - **Plan para la Recuperación y Ordenación de la Red de Vías Pecuarias**: **Acuerdo de 27 de marzo de 2001** (inicio: Orden de 16/10/1998; DA 3.ª del Reglamento). Objetivo: **definir la Red Andaluza** (vías recuperables con potencial para algún uso) y sus prioridades.
 - Usos: **agrario** (ganadería trashumante, itinerante, comunicaciones agrarias) · **turístico-recreativo** (romerías, cabalgada, senderismo, cicloturismo) · **ecológico** (corredores para el **lince** y conexión de espacios naturales).
 - **Red Básica**: 33.071 km de partida → **31.746 km** (se excluyen solapes con infraestructuras y embalses y tramos sin continuidad). **Red Andaluza: 25.200 km** (1.113 km en poblaciones).
