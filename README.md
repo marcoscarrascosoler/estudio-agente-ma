@@ -5,6 +5,7 @@ App de estudio para la oposición de Agente de Medio Ambiente de la Junta de And
 - `index.html`: la app.
 - `data.js`: el contenido (temas, preguntas y tarjetas).
 - `academia.js`: tests de la academia.
+- `comunes.js`: temas comunes del acceso libre (101 a 115 = Común 1 a 15), con sus preguntas propias y oficiales.
 - `oficiales.js`: preguntas de exámenes oficiales de la Junta, por convocatoria y tema.
 - `supuestos.js`: supuestos prácticos de la academia, por casos.
 - `sw.js` y `manifest.webmanifest`: instalación en el móvil y uso sin conexión.
